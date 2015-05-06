@@ -18,6 +18,15 @@ Assets will often emerge as you progress through the following steps.
 * [OWASP Threat Model Information](https://www.owasp.org/index.php/Application_Threat_Modeling#Threat_Model_Information)
 * [OWASP External Dependencies](https://www.owasp.org/index.php/Application_Threat_Modeling#External_Dependencies)
 * [OWASP Entry Points](https://www.owasp.org/index.php/Application_Threat_Modeling#Entry_Points)
+
+ I also like to abstract things a bit here and think about some of the entities that could be risky to the target business.
+
+
+
+
+ Then think about some of the relationships the target business depends on... how they could be leaking IP.
+
+
 * [MS 5. Document the Threats](https://msdn.microsoft.com/en-us/library/ff648644.aspx#c03618429_010)
 * [OWASP Risk Rating Methodology](https://www.owasp.org/index.php/OWASP_Risk_Rating_Methodology) Used in my talk ["Does Your Cloud Solution Look Like a Mushroom"](https://speakerdeck.com/binarymist/does-your-cloud-solution-look-like-a-mushroom) on slides
  * Likelihood "Threat Agent Factors"
