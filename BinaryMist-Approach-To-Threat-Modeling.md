@@ -23,7 +23,8 @@ Assets will often emerge as you progress through the following steps.
 
  ![threat agents opponents](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatAgents.png)
 
- Then think about some of the relationships the target business depends on... how they could be leaking IP.
+ Then think about some of the relationships the target business depends on...  
+How they could be leaking IP.
 
  ![how might your threat agents gain access](BinaryMist-Approach-To-Threat-Modeling-Assets/LikelihoodAndImpact.png)
 
@@ -32,11 +33,17 @@ Assets will often emerge as you progress through the following steps.
  * Likelihood "Threat Agent Factors"
  * Likelihood "Vulnerability Factors"
  * Impact    "Technical Factors"
- * Impact    "Business Factors"
+ * Impact    "Business Factors"  
+
+  and the [Intel Threat Agent Library](http://www.sbs.ox.ac.uk/cybersecurity-capacity/system/files/Intel%20-%20Threat%20Agent%20Library%20Helps%20Identify%20Information%20Security%20Risks.pdf)
 * [OWASP Threat Analysis](https://www.owasp.org/index.php/Application_Threat_Modeling#Threat_Analysis)
 * [OWASP Ranking of Threats](https://www.owasp.org/index.php/Application_Threat_Modeling#Ranking_of_Threats)
 * [MS 6. Rate the Threats](https://msdn.microsoft.com/en-us/library/ff648644.aspx#c03618429_011)  Used in my talk ["Does Your Cloud Solution Look Like a Mushroom"](https://speakerdeck.com/binarymist/does-your-cloud-solution-look-like-a-mushroom) on slide
  * Risk = Likelihood * Impact
+* Just as you would with any development features, create Product Backlog Items (PBI's) and order based on highest scoring risks.
+
+ ![what to fix first](BinaryMist-Approach-To-Threat-Modeling-Assets/BobTheBuilder.png)
+
 
 ### 3. SSM Countermeasures
 * [OWASP Countermeasure Identification](https://www.owasp.org/index.php/Application_Threat_Modeling#Countermeasure_Identification)
