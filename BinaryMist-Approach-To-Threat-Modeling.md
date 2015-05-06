@@ -5,12 +5,13 @@ The crux of the Bruce Schneier Sensible Security Model (SSM) can be found [here]
 
 Although not specifically refereed to in this model, the [bsimm](https://www.bsimm.com/online/) resources are very helpful.
 
-### SSM Asset Identification
+### 1. SSM Asset Identification
 * [MS 1. Identify Assets](https://msdn.microsoft.com/en-us/library/ff648644.aspx#c03618429_006)
 * [OWASP Asseets](https://www.owasp.org/index.php/Application_Threat_Modeling#Assets)
+
 Assets will often emerge as you progress through the following steps.
 
-### SSM Identify Risks
+### 2. SSM Identify Risks
 * [MS 2. Create an Architecture Overview](https://msdn.microsoft.com/en-us/library/ff648644.aspx#c03618429_007)
 * [MS 3. Decompose the Application](https://msdn.microsoft.com/en-us/library/ff648644.aspx#c03618429_008)
 * [MS 4. Identify the Threats](https://msdn.microsoft.com/en-us/library/ff648644.aspx#c03618429_009)
@@ -18,19 +19,23 @@ Assets will often emerge as you progress through the following steps.
 * [OWASP External Dependencies](https://www.owasp.org/index.php/Application_Threat_Modeling#External_Dependencies)
 * [OWASP Entry Points](https://www.owasp.org/index.php/Application_Threat_Modeling#Entry_Points)
 * [MS 5. Document the Threats](https://msdn.microsoft.com/en-us/library/ff648644.aspx#c03618429_010)
-* [OWASP Risk Rating Methodology](https://www.owasp.org/index.php/OWASP_Risk_Rating_Methodology)
+* [OWASP Risk Rating Methodology](https://www.owasp.org/index.php/OWASP_Risk_Rating_Methodology) Used in my talk ["Does Your Cloud Solution Look Like a Mushroom"](https://speakerdeck.com/binarymist/does-your-cloud-solution-look-like-a-mushroom) on slides
+ * Likelihood "Threat Agent Factors"
+ * Likelihood "Vulnerability Factors"
+ * Impact    "Technical Factors"
+ * Impact    "Business Factors"
 * [OWASP Threat Analysis](https://www.owasp.org/index.php/Application_Threat_Modeling#Threat_Analysis)
 * [OWASP Ranking of Threats](https://www.owasp.org/index.php/Application_Threat_Modeling#Ranking_of_Threats)
 * [MS 6. Rate the Threats](https://msdn.microsoft.com/en-us/library/ff648644.aspx#c03618429_011)   
 
-### SSM Countermeasures
+### 3. SSM Countermeasures
 * [OWASP Countermeasure Identification](https://www.owasp.org/index.php/Application_Threat_Modeling#Countermeasure_Identification)
 * [MS STRIDE provides countermeasures to identified threats](https://msdn.microsoft.com/en-us/library/ff648641.aspx#c02618429_005)
 * [MS Threats and Countermeasures](https://msdn.microsoft.com/en-us/library/ff648641.aspx)
 
-### SSM Risks that Solution Causes
+### 4. SSM Risks that Solution Causes
 * Take some from my Saturn slides.
 
 
-### SSM Costs and Trade-offs
+### 5. SSM Costs and Trade-offs
 * Take some from my Saturn slides.
