@@ -6,8 +6,8 @@ The crux of the Bruce Schneier Sensible Security Model (SSM) can be found [here]
 Although not specifically refereed to in this model, the [bsimm](https://www.bsimm.com/online/) resources are very helpful.
 
 ### SSM Asset Identification
-*[MS 1. Identify Assets](https://msdn.microsoft.com/en-us/library/ff648644.aspx#c03618429_006)
-*[OWASP Asseets](https://www.owasp.org/index.php/Application_Threat_Modeling#Assets)
+* [MS 1. Identify Assets](https://msdn.microsoft.com/en-us/library/ff648644.aspx#c03618429_006)
+* [OWASP Asseets](https://www.owasp.org/index.php/Application_Threat_Modeling#Assets)
 Assets will often emerge as you progress through the following steps.
 
 ### SSM Identify Risks
