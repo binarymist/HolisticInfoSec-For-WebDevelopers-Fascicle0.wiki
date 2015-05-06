@@ -20,9 +20,12 @@ Assets will often emerge as you progress through the following steps.
 * [OWASP Entry Points](https://www.owasp.org/index.php/Application_Threat_Modeling#Entry_Points)
 
  I also like to abstract things a bit here and think about some of the entities that could be risky to the target business.
-![threat agents opponents](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatAgents.png)
+
+ ![threat agents opponents](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatAgents.png)
+
  Then think about some of the relationships the target business depends on... how they could be leaking IP.
 
+ ![how might your threat agents gain access](BinaryMist-Approach-To-Threat-Modeling-Assets/LikelihoodAndImpact.png)
 
 * [MS 5. Document the Threats](https://msdn.microsoft.com/en-us/library/ff648644.aspx#c03618429_010)
 * [OWASP Risk Rating Methodology](https://www.owasp.org/index.php/OWASP_Risk_Rating_Methodology) Used in my talk ["Does Your Cloud Solution Look Like a Mushroom"](https://speakerdeck.com/binarymist/does-your-cloud-solution-look-like-a-mushroom) on slides
