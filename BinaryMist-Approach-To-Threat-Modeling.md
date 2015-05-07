@@ -102,10 +102,6 @@ Todo
 
 ![10,000' view of Web Application Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000WebApp.gif)
 
-Todo
-
-![red green refactor](BinaryMist-Approach-To-Threat-Modeling-Assets/red_green_refactor.jpg)
-
 ### Web Application
 
 
