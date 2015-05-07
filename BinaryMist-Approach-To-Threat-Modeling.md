@@ -7,7 +7,7 @@ Although not specifically refereed to in this model, the [bsimm](https://www.bsi
 
 ## Starting with the 30,000' view
 
-![30,000' view](BinaryMist-Approach-To-Threat-Modeling-Assets/30000View.png)
+![30,000' view](BinaryMist-Approach-To-Threat-Modeling-Assets/30000View.gif)
 
 ### 1. SSM Asset Identification
 * [MS 1. Identify Assets](https://msdn.microsoft.com/en-us/library/ff648644.aspx#c03618429_006)
@@ -74,35 +74,35 @@ Now that we've iterated on the 30,000' view, lets start honing in on the specifi
 
 ## 10'000' view and lower
 
-![10,000' view of Physical Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000Physical.png)
+![10,000' view of Physical Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000Physical.gif)
 
 Todo
 
-![10,000' view of IoT Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000IoT.png)
+![10,000' view of IoT Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000IoT.gif)
 
 Todo
 
-![10,000' view of Mobile Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000Mobile.png)
+![10,000' view of Mobile Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000Mobile.gif)
 
 Todo
 
-![10,000' view of People Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000People.png)
+![10,000' view of People Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000People.gif)
 
 Todo
 
-![10,000' view of Cloud and In-house Cloud Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000Cloud.png)
+![10,000' view of Cloud and In-house Cloud Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000Cloud.gif)
 
 Todo
 
-![10,000' view of VPS Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000VPS.png)
+![10,000' view of VPS Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000VPS.gif)
 
 Todo
 
-![10,000' view of Network Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000Network.png)
+![10,000' view of Network Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000Network.gif)
 
 Todo
 
-![10,000' view of Web Application Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000WebApp.png)
+![10,000' view of Web Application Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000WebApp.gif)
 
 Todo
 
