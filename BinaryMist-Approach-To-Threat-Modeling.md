@@ -5,6 +5,10 @@ The crux of the Bruce Schneier Sensible Security Model (SSM) can be found [here]
 
 Although not specifically refereed to in this model, the [bsimm](https://www.bsimm.com/online/) resources are very helpful.
 
+## Starting with the 30,000' view
+
+![30,000' view](BinaryMist-Approach-To-Threat-Modeling-Assets/30000View.png)
+
 ### 1. SSM Asset Identification
 * [MS 1. Identify Assets](https://msdn.microsoft.com/en-us/library/ff648644.aspx#c03618429_006)
 * [OWASP Asseets](https://www.owasp.org/index.php/Application_Threat_Modeling#Assets)
@@ -43,6 +47,7 @@ How they could be leaking IP.
 * Just as you would with any development features, create Product Backlog Items (PBI's) and order based on highest scoring risks.
 
  ![what to fix first](BinaryMist-Approach-To-Threat-Modeling-Assets/BobTheBuilder.png)
+ <!---This is where the images live: https://raw.githubusercontent.com/wiki/binarymist/HolisticInfoSec-For-WebDevelopers/BinaryMist-Approach-To-Threat-Modeling-Assets/BobTheBuilder.png-->
 
 
 ### 3. SSM Countermeasures
@@ -64,3 +69,40 @@ Really dependent on the solution.
 Really dependent on the solution.
 
 Counter-Measures costs - vs - Breach Costs
+
+Now that we've iterated on the 30,000' view, lets start honing in on the specific areas at a 10,000' view and lower...
+
+## 10'000' view and lower
+
+![10,000' view of Physical Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000Physical.png)
+
+Todo
+
+![10,000' view of IoT Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000IoT.png)
+
+Todo
+
+![10,000' view of Mobile Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000Mobile.png)
+
+Todo
+
+![10,000' view of People Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000People.png)
+
+Todo
+
+![10,000' view of Cloud and In-house Cloud Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000Cloud.png)
+
+Todo
+
+![10,000' view of VPS Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000VPS.png)
+
+Todo
+
+![10,000' view of Network Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000Network.png)
+
+Todo
+
+![10,000' view of Web Application Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000WebApp.png)
+
+Todo
+
