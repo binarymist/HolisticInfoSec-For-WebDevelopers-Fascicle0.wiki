@@ -51,8 +51,16 @@ How they could be leaking IP.
 * [MS Threats and Countermeasures](https://msdn.microsoft.com/en-us/library/ff648641.aspx)
 
 ### 4. SSM Risks that Solution Causes
-* Take some from my Saturn slides.
+> An exercise for the reader.
+Really dependent on the solution.
+
+* Make sure before you test that you have written permission for all the areas that your about to test, documenting what could possibly go wrong.
+* Make sure you have backups and that they work.
+
 
 
 ### 5. SSM Costs and Trade-offs
-* Take some from my Saturn slides.
+> An exercise for the reader.
+Really dependent on the solution.
+
+Counter-Measures costs - vs - Breach Costs
