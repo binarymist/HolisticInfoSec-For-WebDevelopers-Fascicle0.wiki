@@ -3,7 +3,7 @@ The crux of the Bruce Schneier Sensible Security Model (SSM) can be found [here]
 "MS" identifies a Microsoft resource.
 "OWASP" identifies a "Open Web Application Security Project" resource.
 
-Although not specifically refereed to in this model, the [bsimm](https://www.bsimm.com/online/) resources are very helpful.
+Although not specifically referred to in this model, the [bsimm](https://www.bsimm.com/online/) resources are very helpful.
 
 ## Starting with the 30,000' view
 
