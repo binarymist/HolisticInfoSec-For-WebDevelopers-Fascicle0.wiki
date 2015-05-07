@@ -135,9 +135,40 @@ Dibbe Edwards [discusses](https://soundcloud.com/owasp-podcast/dibbe-edwards-dev
 
 This can be costly, so by automating as much as possible, including high level scans, it leaves the developers to do what they do best. Get creative.
 
+############################################
+
+### SSM Asset Identification
+Take results from [higher level Asset Identification](#1-ssm-asset-identification). Remove any that are not applicable. Add any newly applicable.
+
+### SSM Identify Risks
+Go through same process as we did at the [top level](#2-ssm-identify-risks), but for Web Application.
+* WebRTC http://blog.beefproject.com/2015/01/hooked-browser-meshed-networks-with.html  
+  http://blog.beefproject.com/2015/01/hooked-browser-meshed-networks-with_26.html
+* [MS Application Threats and Countermeasures](https://msdn.microsoft.com/en-us/library/ff648641.aspx#c02618429_008)
+
+### SSM Countermeasures   
+* Sanitising User Input Todo:
+* Untrusted Crypto (Web Crypto API). Is this really a good idea?
+ * https://www.hackinparis.com/node/309
+ * http://tonyarcieri.com/whats-wrong-with-webcrypto
+* AppSensor: Todo
+* [Defeating XSS with CSP](http://www.slideshare.net/fmarier/owaspnzday2012): Todo
+* Subresource Integrity. Also check the http://www.w3.org/TR/SRI/ Todo
+* HTTP Strict Transport Security Preload Todo
+
+* [MS Application Threats and Countermeasures](https://msdn.microsoft.com/en-us/library/ff648641.aspx#c02618429_008)
+* WAF's Todo: Take from blog posts + etc.
+
+### SSM Risks that Solution Causes
+> Are there any? If so what are they?
+
+### SSM Costs and Trade-offs
+> An exercise for the reader. What are they?
 
 
-#### Resources
+
+
+#### Additional Resources
 
 * [MS Security Development Lifecycle](http://www.microsoft.com/en-us/SDL/process/design.aspx) is actually pretty good.
 * Although not specifically referred to in this model, the [Building Security In Maturity Model (BSIMM)](https://www.bsimm.com/online/) resources are very helpful. They don't really tell you how to implement secure software, but they do provide scales to measure the maturity of your development processes on many dimensions.
