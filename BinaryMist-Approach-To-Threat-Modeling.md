@@ -109,7 +109,35 @@ Todo
 ### Web Application
 
 
+#### Security Test-Driven Development (STDD)
 
+![red green refactor](BinaryMist-Approach-To-Threat-Modeling-Assets/red_green_refactor.jpg)
+
+What's so good about STDD and SBDD (B's Behaviour) is that it roles up Specifications, Design, Implementation and Verification all into one process. Driving development with tests is not about testing right? It's about creating code that's testable. Testable code is inherently well designed and gives us the ability to reason about the state at any given time.  
+OpenSSL Heartbleed and Apples Goto Fail could have been prevented if (S)TDD was used. Check out Mike Bland's [excellent study and POC](http://martinfowler.com/articles/testing-culture.html).
+
+You're chosen BDD framework of choice (language specific), putting legs to your test conditions with automatible "Given, When, Then's".
+
+Selenium 2 (WebDriver) for UI tests.
+
+OWASP ZAP API
+
+Todo: Lets show how this is done.
+
+#### Code Review
+
+#### Consuming Open Source
+
+Governance around which open source libraries you can use.  
+Legal review: checking licenses, scanning the code for vulns, manual code review.  
+Should be a list containing all the libraries you can use. If not on the list, make request and it should go through the same process.  
+Once the libraries are in your product they should become as part of your own code so that they get the same rigor over them as any of your other code.  
+There needs to be automated validation that runs over the code base to check that nothing that's not on the approved list is included.  
+Dibbe Edwards [discusses](https://soundcloud.com/owasp-podcast/dibbe-edwards-devops-and-open-source-at-ibm) how they do it at IBM.
+      
+#### Hand-crafted Penetration Testing
+
+This can be costly, so by automating as much as possible, including high level scans, it leaves the developers to do what they do best. Get creative.
 
 
 
