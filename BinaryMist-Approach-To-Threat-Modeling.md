@@ -9,7 +9,7 @@ Traditionally security has often been applied at the end of projects where it's 
 
 Moving much of the focus of labour intensive and costly security assessments and tests being performed by deeply specialised security consultants to automated approaches that can be crafted by the Development Team within each Sprint.
 
-The processes and practices I'm going to introduce will help you reduce (the most likely to be compromised) security defects at the earliest possible point in time. Right where they are introduced. Iterate on Design -> Build -> Break, at every point of the development life cycle. Including within each Sprint for each Product Backlog Item (PBI) that's pulled into work in progress (WIP). We become good at what we do by failing fast in development, fixing it, then trying again. This same strategy applies to all areas of life.  
+The processes and practices I'm going to introduce will help you reduce (the most likely to be compromised (thus removing wasted effort)) security defects at the earliest possible point in time. Right where they are introduced. Iterate on Design -> Build -> Break, at every point of the development life cycle. Including within each Sprint for each Product Backlog Item (PBI) that's pulled into work in progress (WIP). We become good at what we do by failing fast in development, fixing it, then trying again. This same strategy applies to all areas of life.  
 > Don't wait until you're on the stage, where the cost of your mistakes are at their highest.
 
 <br>
@@ -97,7 +97,9 @@ Really dependent on the solution.
 
 Counter-Measures costs - vs - Breach Costs
 
-Now that we've iterated on the 30,000' view, lets start honing in on the specific areas at a 10,000' view and lower...
+Now that we've iterated on the 30,000' view, lets start honing in on the specific areas at a 10,000' view and lower.  
+One of the defining factors between the 30,000' and 10,000' views is when the process is carried out. The 30,000' should be carried out up front and possibly at intervals during product development.  
+The 10,000' view should be carried out each Sprint for each PBI as it's pulled into WIP.
 
 ## 10'000' view and lower
 
@@ -137,21 +139,12 @@ Go through same process as we did at the [top level](#2-ssm-identify-risks), but
 * [MS Network Threats and Countermeasures](https://msdn.microsoft.com/en-us/library/ff648641.aspx#c02618429_006)
 * For infrastructure scanning use OpenVAS which is a free fork from Nessus after the tool went proprietary in 2005. Todo
 * Discuss common network vulnerabilities and mitigations. Todo  
-  NID/PS's, Routing configurations
+  NID/PS's, Routing configurations, all my documented
+* [MiTM with ARP spoofing](http://blog.binarymist.net/2015/04/25/web-server-log-management/#mitm) Todo  
+  [With TLS](http://frishit.com/tag/ettercap/) + provide [mitigations](http://www.jaringankita.com/blog/defense-arp-spoofing)
 
 ### 3. SSM Countermeasures   
-* Sanitising User Input Todo:
-* Untrusted Crypto (Web Crypto API). Is this really a good idea? Todo
- * https://www.hackinparis.com/node/309
- * http://tonyarcieri.com/whats-wrong-with-webcrypto
-* AppSensor: Todo
-* [Defeating XSS with CSP](http://www.slideshare.net/fmarier/owaspnzday2012): Todo
-* Subresource Integrity. Also check the http://www.w3.org/TR/SRI/ Todo
-* HTTP Strict Transport Security Preload Todo
-
-* [MS Application Threats and Countermeasures](https://msdn.microsoft.com/en-us/library/ff648641.aspx#c02618429_008)
-* WAF's Todo: Take from blog posts + etc.
-
+* [MS Network Threats and Countermeasures](https://msdn.microsoft.com/en-us/library/ff648641.aspx#c02618429_006)
 ### 4. SSM Risks that Solution Causes
 > Are there any? If so what are they?
 
@@ -206,8 +199,6 @@ Go through same process as we did at the [top level](#2-ssm-identify-risks), but
 * [MS Application Threats and Countermeasures](https://msdn.microsoft.com/en-us/library/ff648641.aspx#c02618429_008)
 * WebRTC Todo http://blog.beefproject.com/2015/01/hooked-browser-meshed-networks-with.html  
   http://blog.beefproject.com/2015/01/hooked-browser-meshed-networks-with_26.html
-* [MiTM with ARP spoofing](http://blog.binarymist.net/2015/04/25/web-server-log-management/#mitm) Todo  
-  [With TLS](http://frishit.com/tag/ettercap/) + provide [mitigations](http://www.jaringankita.com/blog/defense-arp-spoofing)
 
 ### 3. SSM Countermeasures   
 * Sanitising User Input Todo:
