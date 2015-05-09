@@ -127,16 +127,17 @@ Many times physical security is good, but it's compromised by the people problem
 
 I'm also a qualified carpenter and as part of my job when I was practicing was often required to break into buildings when tenants had done the runner, so I know a few things about physical security as well. Even when doors and windows are locked, their security is fairly simple to compromise without damaging anything. Funnily enough, it was seldom required to force latches, bump or pick locks. There is always a path of least resistance, the lowest hanging fruit, because people are always the weakest link in any security solution.
 
-We see the same analogy of the candy bar (fortress) running through many areas of security.  
+1. We see the same analogy of the candy bar (fortress) running through many areas of security.  
 “Many organizations still adopt a fortress mentality, where everyone on the outside is bad and stuff on the inside is less dangerous,” said Brian Krebs (@briankrebs), author of the Krebs on Security blog. “Years of experience has taught us that the biggest problems often stem from the fact that once something gets through the outer defenses, it’s often a cakewalk to move around the internal network unimpeded.”  
 We not only see this principle applied to physical security, but also to many enterprise (and other) networks.  
 I take the approach of [hardening every layer](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#fire-walling) as though all other layers are weak and easily compromised.
-
-* Open doors, open windows. Uninteresting right, because there seems to be little challenge to mitigate. So little challenge that the vulnerability often gets ignored. Believe it or not, but it's often the cleaners responsibility to lock doors, windows and set alarms. It's also easy to clone RFID tags. Grab your self a cleaners uniform and you've got access to just about everything. It really is that simple.  
+2. Open doors, open windows. Uninteresting right, because there seems to be little challenge to mitigate. So little challenge that the vulnerability often gets ignored. Believe it or not, but it's often the cleaners responsibility to lock doors, windows and set alarms. It's also easy to clone RFID tags. Grab your self a cleaners uniform and you've got access to just about everything. It really is that simple.  
 Many places I've worked in have had double latched windows only single latched when I do the rounds just before I leave. It's very easy to pry a double latch window open from the outside that is single latched.
-* Computers logged in, not locked and even screens still turned on. Often with very sensitive material clearly displayed on the screens. This is very common. Again physical security is rendered useless due to the people problem.
-* Filing cabinets and other cupboards left unlocked or locked and keys or combinations put in obvious places.
-* Then there's all the RFID cards, tags for accessing buildings. Again, relatively easily exploitable with [readers and cloners](http://proxmark3.com/products/PM3KIT/) which you can buy for varying prices or build your own.
+3. Computers logged in, not locked and even screens still turned on. Often with very sensitive material clearly displayed on the screens. This is very common. Again physical security is rendered useless due to the people problem.
+4. Filing cabinets and other cupboards left unlocked or locked and keys or combinations put in obvious places.
+5. Then there's all the RFID cards, tags for accessing buildings. Again, relatively easily exploitable with [readers and cloners](http://proxmark3.com/products/PM3KIT/) which you can buy for varying prices or build your own.
+
+Of course there are many more, but I'm running out of time, so I'm going to move on and hopefully come back to this.
 
 ### 3. SSM Countermeasures
 
