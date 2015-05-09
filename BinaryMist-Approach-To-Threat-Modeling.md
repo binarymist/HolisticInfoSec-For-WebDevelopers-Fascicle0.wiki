@@ -109,11 +109,45 @@ The 10,000' view should be carried out each Sprint for each PBI as it's pulled i
 
 As I'm sure you're aware, there are many books and resources devoted entirely to each of the following sections. At this stage, most of my recent experience has been around [Cloud/VPS](#cloud), [Network](#network) and [Web Applications](#web-application). I cut my teeth as a tester and software engineer in Mobile, but that was from 2002 - 2005. Technology has changed since then. The mistakes we're still making haven't.
 
+The content in each of the following sections is going to be a little thin for starters. This is going to be a (WIP) living document.
+
 <!--- Physical -->
 <a name="physical"/>
 ![10,000' view of Physical Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000Physical.gif)
 
-_Todo_
+The area of physical security is often over looked, especially by technical people, although in most cases, it's the easiest and simplest to circumvent and also the easiest and simplest to mitigate.
+
+### 1. SSM Asset Identification
+Take results from [higher level Asset Identification](#1-ssm-asset-identification). Remove any that are not applicable. Add any newly discovered.
+
+### 2. SSM Identify Risks
+You can take the same process that we did at the [top level](#2-ssm-identify-risks), but abstract the ideas and then solidify them on physical components. Some of the ideas will work, some wont.
+
+Many times physical security is good, but it's compromised by the people problem. My wife used to do a lot of commercial cleaning and every night she would come home with new stories about how people were the weakest link when it came to security. Most of the time when physical security is breached there actually is no security, because **people** have failed the design.
+
+I'm also a qualified carpenter and as part of my job when I was practicing was often required to break into buildings when tenants had done the runner, so I know a few things about physical security as well. Even when doors and windows are locked, their security is fairly simple to compromise without damaging anything. Funnily enough, it was seldom required to force latches, bump or pick locks. There is always a path of least resistance, the lowest hanging fruit, because people are always the weakest link in any security solution.
+
+We see the same analogy of the candy bar (fortress) running through many areas of security.  
+“Many organizations still adopt a fortress mentality, where everyone on the outside is bad and stuff on the inside is less dangerous,” said Brian Krebs (@briankrebs), author of the Krebs on Security blog. “Years of experience has taught us that the biggest problems often stem from the fact that once something gets through the outer defenses, it’s often a cakewalk to move around the internal network unimpeded.”  
+We not only see this principle applied to physical security, but also to many enterprise (and other) networks.  
+I take the approach of [hardening every layer](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#fire-walling) as though all other layers are weak and easily compromised.
+
+* Open doors, open windows. Uninteresting right, because there seems to be little challenge to mitigate. So little challenge that the vulnerability often gets ignored. Believe it or not, but it's often the cleaners responsibility to lock doors, windows and set alarms. It's also easy to clone RFID tags. Grab your self a cleaners uniform and you've got access to just about everything. It really is that simple.  
+Many places I've worked in have had double latched windows only single latched when I do the rounds just before I leave. It's very easy to pry a double latch window open from the outside that is single latched.
+* Computers logged in, not locked and even screens still turned on. Often with very sensitive material clearly displayed on the screens. This is very common. Again physical security is rendered useless due to the people problem.
+* Filing cabinets and other cupboards left unlocked or locked and keys or combinations put in obvious places.
+* Then there's all the RFID cards, tags for accessing buildings. Again, relatively easily exploitable with [readers and cloners](http://proxmark3.com/products/PM3KIT/) which you can buy for varying prices or build your own.
+
+### 3. SSM Countermeasures
+
+
+### 4. SSM Risks that Solution Causes
+> Are there any? If so what are they?
+
+### 5. SSM Costs and Trade-offs
+> An exercise for the reader. What are they?
+
+
 <!--- IoT -->
 <a name="iot"/>
 ![10,000' view of IoT Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000IoT.gif)
@@ -128,6 +162,26 @@ _Todo_
 <a name="people"/>
 ![10,000' view of People Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000People.gif)
 
+Like the section on [Physical](#physical) security, the people problem is often over looked, not only by technical people this time, but by all. It's generally fairly easy to exploit and reasonably simple to craft attacks by any proficient social engineer. Although not quite as easy and simple as walking through the front door that's left open, with a little patience and the right frame of mind, the majority of people can be played successfully.
+
+As with many other attacks, this is often one that is a component of a larger planned attack.
+
+### 1. SSM Asset Identification
+Take results from [higher level Asset Identification](#1-ssm-asset-identification). Remove any that are not applicable. Add any newly discovered.
+
+### 2. SSM Identify Risks
+You can take the same process that we did at the [top level](#2-ssm-identify-risks), but abstract the ideas and then solidify them on physical components. Some of the ideas will work, some wont.
+
+If you took the people out of the security equation, there would be no insecurities. People are the source of (I'm fairly sure) all of the security issues we face today. So realistically, this is where we need to focus most of our attention. Education, establishing cultures of people that understand the issues, are prepared to and expect to be played and can and do react appropriately. 
+
+### 3. SSM Countermeasures
+
+
+### 4. SSM Risks that Solution Causes
+> Are there any? If so what are they?
+
+### 5. SSM Costs and Trade-offs
+> An exercise for the reader. What are they?
 
 <!--- cloud -->
 <a name="cloud"/>
@@ -143,7 +197,7 @@ See [VPS](#vps), as it's similar enough for intents and purposes.
 I usually advocate bringing VPS(s) in-house where you have control.
 
 ### 1. SSM Asset Identification
-Take results from [higher level Asset Identification](#1-ssm-asset-identification). Remove any that are not applicable. Add any newly applicable.
+Take results from [higher level Asset Identification](#1-ssm-asset-identification). Remove any that are not applicable. Add any newly discovered.
 
 ### 2. SSM Identify Risks
 Go through same process as we did at the [top level](#2-ssm-identify-risks), but for your VPS(s).
@@ -186,7 +240,7 @@ _Todo_: Populate from my cloud talk based on own infrastructure
 ![10,000' view of Network Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000Network.gif)
 
 ### 1. SSM Asset Identification
-Take results from [higher level Asset Identification](#1-ssm-asset-identification). Remove any that are not applicable. Add any newly applicable.
+Take results from [higher level Asset Identification](#1-ssm-asset-identification). Remove any that are not applicable. Add any newly discovered.
 
 ### 2. SSM Identify Risks
 Go through same process as we did at the [top level](#2-ssm-identify-risks), but for the network.
@@ -206,6 +260,10 @@ Go through same process as we did at the [top level](#2-ssm-identify-risks), but
 ### 5. SSM Costs and Trade-offs
 > An exercise for the reader. What are they?
 
+## Wireless
+A really large can of worms
+
+_Todo_
 
 <!--- Web Application -->
 <a name="web-application"/>
@@ -250,13 +308,15 @@ Some developers gravitate toward security more than others, so it's important to
  2. mentor and pass on their knowledge and passion to others
 
 ### 1. SSM Asset Identification
-Take results from [higher level Asset Identification](#1-ssm-asset-identification). Remove any that are not applicable. Add any newly applicable.
+Take results from [higher level Asset Identification](#1-ssm-asset-identification). Remove any that are not applicable. Add any newly discovered.
 
 ### 2. SSM Identify Risks
 Go through same process as we did at the [top level](#2-ssm-identify-risks), but for Web Application.
 * [MS Application Threats and Countermeasures](https://msdn.microsoft.com/en-us/library/ff648641.aspx#c02618429_008)
 * WebRTC _Todo_ http://blog.beefproject.com/2015/01/hooked-browser-meshed-networks-with.html  
   http://blog.beefproject.com/2015/01/hooked-browser-meshed-networks-with_26.html
+* SQLi: One of the simplest and quickest vulnerabilities to fix, yet it's still top of the hit lists.  
+  _Todo_: Lets hammer this home some more.
 
 ### 3. SSM Countermeasures   
 * Sanitising User Input _Todo_:
