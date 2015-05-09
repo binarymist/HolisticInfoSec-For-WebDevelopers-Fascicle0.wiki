@@ -101,7 +101,7 @@ This is really dependent on the solution(s) you discover.
 
 Counter-Measures costs - vs - Breach Costs
 
-## 10'000' view and lower
+## 10,000' view and lower
 
 Now that we've iterated on the 30,000' view, lets start honing in on the specific areas at a 10,000' view and lower.  
 One of the defining factors between the 30,000' and 10,000' views is **when** the process is carried out. The 30,000' should be carried out up front and possibly at intervals during product development.  
@@ -125,10 +125,12 @@ _Todo_
 
 ![10,000' view of Cloud and In-house Cloud Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000Cloud.gif)
 
-_Todo_
+See [VPS](#vps).
 
 <!--- VPS -->
+<a name="vps"></a>
 ![10,000' view of VPS Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000VPS.gif)
+
 I usually advocate bringing VPS(s) in-house where you have control.
 
 ### 1. SSM Asset Identification
