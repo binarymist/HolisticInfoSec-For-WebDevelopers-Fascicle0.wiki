@@ -83,8 +83,10 @@ How they could be leaking IP.
 * [MS Threats and Countermeasures](https://msdn.microsoft.com/en-us/library/ff648641.aspx)
 
 ### 4. SSM Risks that Solution Causes
-> An exercise for the reader.
-Really dependent on the solution.
+I'm not here to do the work for you, but rather to help you do it.
+> Give a man a fish and feed him for a day. Teach a man to fish and feed him for life
+
+This is really dependent on the solution(s) you discover.
 
 * Make sure before you test that you have written permission for all the areas that your about to test, documenting what could possibly go wrong.
 * Make sure you have backups and that they work.
@@ -92,8 +94,10 @@ Really dependent on the solution.
 
 
 ### 5. SSM Costs and Trade-offs
-> An exercise for the reader.
-Really dependent on the solution.
+I'm not here to do the work for you, but rather to help you do it.
+> Give a man a fish and feed him for a day. Teach a man to fish and feed him for life
+
+This is really dependent on the solution(s) you discover.
 
 Counter-Measures costs - vs - Breach Costs
 
@@ -105,27 +109,66 @@ The 10,000' view should be carried out each Sprint for each PBI as it's pulled i
 
 ![10,000' view of Physical Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000Physical.gif)
 
-Todo
+_Todo_
 
 ![10,000' view of IoT Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000IoT.gif)
 
-Todo
+_Todo_
 
 ![10,000' view of Mobile Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000Mobile.gif)
 
-Todo
+_Todo_
 
 ![10,000' view of People Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000People.gif)
 
-Todo
+_Todo_
 
 ![10,000' view of Cloud and In-house Cloud Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000Cloud.gif)
 
-Todo
+_Todo_
 
+<!--- VPS -->
 ![10,000' view of VPS Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000VPS.gif)
+I usually advocate bringing VPS(s) in-house where you have control.
 
-Todo
+### 1. SSM Asset Identification
+Take results from [higher level Asset Identification](#1-ssm-asset-identification). Remove any that are not applicable. Add any newly applicable.
+
+### 2. SSM Identify Risks
+Go through same process as we did at the [top level](#2-ssm-identify-risks), but for your VPS(s).
+* [MS Host Threats and Countermeasures](https://msdn.microsoft.com/en-us/library/ff648641.aspx#c02618429_007)
+
+In terms of security, unless your provider is [Swiss](http://www.computerweekly.com/news/2240187513/Is-Switzerland-turning-into-a-cloud-haven-in-the-wake-of-Prism-scandal), you give up so much when you forfeit your system(s) to an external provider. I cover this in my talk ["Does Your Cloud Solution Look Like a Mushroom"](http://blog.binarymist.net/presentations-publications/#does-your-cloud-solution-look-like-a-mushroom).
+
+* If you don't own your VPS(s), you will have very limited security, visibility and control over the infrastructure.
+* Limited (at best) visibility into any hardening process your CSP takes. Essentially you "Get what you're given".
+* Cloud and hosting providers are in many cases forced by governments and other agencies to give up your secrets. It's very common place now and you may not even know it’s happened. Swiss providers may be the exception here.
+* What control do you have that if you're data in the cloud has been compromised you actually know about it and can invoke your incident response team(s) and procedures?
+* Cloud and hosting providers are readily giving up your secrets to government organisations and the highest bidders. In many cases you won't know about it.
+* Your provider may go out of business and you may get little notice of this.
+* Providers are outsourcing their outsourced services to several providers deep. They don't even have visibility themselves. Control is lost.
+* > distribution = > attack surface. Where is your data? Where are your VM images running from? Further distributed on iSCSI targets? Where are the targets?
+* Your provider knows little (at best) about your domain, how you operate, or what you have running on their system(s). How are they supposed to protect you if they have no knowledge of your domain?
+
+### 3. SSM Countermeasures
+* [MS Host Threats and Countermeasures](https://msdn.microsoft.com/en-us/library/ff648641.aspx#c02618429_007)
+
+Bringing your VPS(s) in-house provides all the flexibility/power required to mitigate just about all the risks due to outsourcing to a cloud or hosting provider. Cloud offerings are often more expensive in monetary terms for medium to large environment.
+
+
+_Todo_: Populate from my cloud talk based on own infrastructure
+
+### 4. SSM Risks that Solution Causes
+> Are there any? If so what are they?
+
+* Just beware that if your intending to break the infrastructure or even what's running on your VPS(s) if they're hosted on someone else's infrastructure, that you make sure you have all the tests you intend to carry out documented including what could possibly go wrong, accepted and signed by your provider. Good luck with this. That's why I usually recommend self hosting.
+* Keep in mind: that if you don't break your system(s), someone else will.
+* Possible time constraints: It takes time to find skilled workers, gain expertise, setup and configure.
+* Many of the points I've raised around VPS hardening require maintenance.
+
+### 5. SSM Costs and Trade-offs
+> An exercise for the reader. What are they?
+
 
 
 <!--- Network -->
@@ -137,14 +180,15 @@ Take results from [higher level Asset Identification](#1-ssm-asset-identificatio
 ### 2. SSM Identify Risks
 Go through same process as we did at the [top level](#2-ssm-identify-risks), but for the network.
 * [MS Network Threats and Countermeasures](https://msdn.microsoft.com/en-us/library/ff648641.aspx#c02618429_006)
-* For infrastructure scanning use OpenVAS which is a free fork from Nessus after the tool went proprietary in 2005. Todo
-* Discuss common network vulnerabilities and mitigations. Todo  
+* For infrastructure scanning use OpenVAS which is a free fork from Nessus after the tool went proprietary in 2005. _Todo_
+* Discuss common network vulnerabilities and mitigations. _Todo_  
   NID/PS's, Routing configurations, all my documented
-* [MiTM with ARP spoofing](http://blog.binarymist.net/2015/04/25/web-server-log-management/#mitm) Todo  
+* [MiTM with ARP spoofing](http://blog.binarymist.net/2015/04/25/web-server-log-management/#mitm) _Todo_  
   [With TLS](http://frishit.com/tag/ettercap/) + provide [mitigations](http://www.jaringankita.com/blog/defense-arp-spoofing)
 
-### 3. SSM Countermeasures   
+### 3. SSM Countermeasures
 * [MS Network Threats and Countermeasures](https://msdn.microsoft.com/en-us/library/ff648641.aspx#c02618429_006)
+
 ### 4. SSM Risks that Solution Causes
 > Are there any? If so what are they?
 
@@ -172,7 +216,7 @@ Selenium 2 (WebDriver) for UI tests.
 
 OWASP ZAP API
 
-Todo: Lets show how this is done.
+_Todo_: Lets show how this is done.
 
 #### Code Review
 
@@ -189,7 +233,9 @@ Dibbe Edwards [discusses](https://soundcloud.com/owasp-podcast/dibbe-edwards-dev
 
 As previously discussed, this can be costly when performed late in a projects life cycle, so by automating as much as possible, including high level scans which help to identify starting points to attack, it leaves the developers to do what they do best. Get creative. There is no reason why developers can not take even some of the manual penetration testing effort on as part of their daily development practices. In fact in most teams I've lead, this has been exactly how we've worked.  
 
-Some developers gravitate toward security more than others, so it's important to have at least a none zero number of developers with a security focus within each team to take the lead on the security front, mentor and pass on their passion to others.
+Some developers gravitate toward security more than others, so it's important to have at least a none zero number of developers with a security focus within each team to:
+ 1. take the lead on the security front
+ 2. mentor and pass on their knowledge and passion to others
 
 ### 1. SSM Asset Identification
 Take results from [higher level Asset Identification](#1-ssm-asset-identification). Remove any that are not applicable. Add any newly applicable.
@@ -197,21 +243,21 @@ Take results from [higher level Asset Identification](#1-ssm-asset-identificatio
 ### 2. SSM Identify Risks
 Go through same process as we did at the [top level](#2-ssm-identify-risks), but for Web Application.
 * [MS Application Threats and Countermeasures](https://msdn.microsoft.com/en-us/library/ff648641.aspx#c02618429_008)
-* WebRTC Todo http://blog.beefproject.com/2015/01/hooked-browser-meshed-networks-with.html  
+* WebRTC _Todo_ http://blog.beefproject.com/2015/01/hooked-browser-meshed-networks-with.html  
   http://blog.beefproject.com/2015/01/hooked-browser-meshed-networks-with_26.html
 
 ### 3. SSM Countermeasures   
-* Sanitising User Input Todo:
-* Untrusted Crypto (Web Crypto API). Is this really a good idea? Todo
+* Sanitising User Input _Todo_:
+* Untrusted Crypto (Web Crypto API). Is this really a good idea? _Todo_
  * https://www.hackinparis.com/node/309
  * http://tonyarcieri.com/whats-wrong-with-webcrypto
-* AppSensor: Todo
-* [Defeating XSS with CSP](http://www.slideshare.net/fmarier/owaspnzday2012): Todo
-* Subresource Integrity. Also check the http://www.w3.org/TR/SRI/ Todo
-* HTTP Strict Transport Security Preload Todo
+* AppSensor: Refer to presentation slide
+* [Defeating XSS with CSP](http://www.slideshare.net/fmarier/owaspnzday2012): _Todo_
+* Subresource Integrity. Also check the http://www.w3.org/TR/SRI/ _Todo_
+* HTTP Strict Transport Security Preload _Todo_
 
 * [MS Application Threats and Countermeasures](https://msdn.microsoft.com/en-us/library/ff648641.aspx#c02618429_008)
-* WAF's Todo: Take from blog posts + etc.
+* WAF's _Todo_: Take from blog posts + etc.
 
 ### 4. SSM Risks that Solution Causes
 > Are there any? If so what are they?
