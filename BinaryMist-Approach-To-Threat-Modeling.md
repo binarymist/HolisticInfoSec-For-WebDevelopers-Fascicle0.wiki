@@ -27,16 +27,20 @@ _At this stage a lot of the content is in an external presentation to be deliver
 
 ![30,000' view](BinaryMist-Approach-To-Threat-Modeling-Assets/30000View.gif)
 
+This modeling process should be performed by a collection of the following people:
+ 1. Deeply technical (software expert (developer/engineer)). I specifically don't mention tester(s) here, as testing is the job of the developer. The developer is responsible for delivering high quality working code every Sprint.
+ 2. Network expert(s)
+ 3. Domain expert(s) 
+ 4. The person solely responsible for the project or product being delivered
+ 5. Person(s) with security specialisations in the areas involved in the finished product. Remember you need to step back in order for your peripheral vision to kick in.
+
+Having this process performed by a team brings out the best in everyone. There are of course times when it's more effective to break out and work alone for a period of time.
+
 ### 1. SSM Asset Identification
 * [MS 1. Identify Assets](https://msdn.microsoft.com/en-us/library/ff648644.aspx#c03618429_006)
 * [OWASP Asseets](https://www.owasp.org/index.php/Application_Threat_Modeling#Assets)
 
-Assets will often emerge as you progress through the following steps. This modeling process should be performed by a collection of:
-1. Deeply technical people (software expert (developer/engineer)). I specifically don't mention tester(s) here, as testing is the job of the developer. The developer is responsible for delivering high quality working code every Sprint.
-2. Network expert(s)
-3. Domain expert(s)
-4. The person solely responsible for the project or product being delivered
-5. Person(s) with security specialisations in the areas involved in the finished product. Remember you need to step back in order for your peripheral vision to kick in.
+Assets will often emerge as you progress through the following steps.
 
 ### 2. SSM Identify Risks
 * [MS 2. Create an Architecture Overview](https://msdn.microsoft.com/en-us/library/ff648644.aspx#c03618429_007)
@@ -129,9 +133,11 @@ Todo
 Take results from [higher level Asset Identification](#1-ssm-asset-identification). Remove any that are not applicable. Add any newly applicable.
 
 ### 2. SSM Identify Risks
-Go through same process as we did at the [top level](#2-ssm-identify-risks), but for Web Application.
-* [MS Application Threats and Countermeasures](https://msdn.microsoft.com/en-us/library/ff648641.aspx#c02618429_008)
+Go through same process as we did at the [top level](#2-ssm-identify-risks), but for the network.
+* [MS Network Threats and Countermeasures](https://msdn.microsoft.com/en-us/library/ff648641.aspx#c02618429_006)
 * For infrastructure scanning use OpenVAS which is a free fork from Nessus after the tool went proprietary in 2005. Todo
+* Discuss common network vulnerabilities and mitigations. Todo  
+  NID/PS's, Routing configurations
 
 ### 3. SSM Countermeasures   
 * Sanitising User Input Todo:
@@ -189,6 +195,7 @@ Dibbe Edwards [discusses](https://soundcloud.com/owasp-podcast/dibbe-edwards-dev
 #### Hand-crafted Penetration Testing
 
 As previously discussed, this can be costly when performed late in a projects life cycle, so by automating as much as possible, including high level scans which help to identify starting points to attack, it leaves the developers to do what they do best. Get creative. There is no reason why developers can not take even some of the manual penetration testing effort on as part of their daily development practices. In fact in most teams I've lead, this has been exactly how we've worked.  
+
 Some developers gravitate toward security more than others, so it's important to have at least a none zero number of developers with a security focus within each team to take the lead on the security front, mentor and pass on their passion to others.
 
 ### 1. SSM Asset Identification
