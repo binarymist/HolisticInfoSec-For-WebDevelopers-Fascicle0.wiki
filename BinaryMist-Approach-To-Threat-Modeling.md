@@ -31,7 +31,12 @@ _At this stage a lot of the content is in an external presentation to be deliver
 * [MS 1. Identify Assets](https://msdn.microsoft.com/en-us/library/ff648644.aspx#c03618429_006)
 * [OWASP Asseets](https://www.owasp.org/index.php/Application_Threat_Modeling#Assets)
 
-Assets will often emerge as you progress through the following steps.
+Assets will often emerge as you progress through the following steps. This modeling process should be performed by a collection of:
+1. Deeply technical people (software expert (developer/engineer)). I specifically don't mention tester(s) here, as testing is the job of the developer. The developer is responsible for delivering high quality working code every Sprint.
+2. Network expert(s)
+3. Domain expert(s)
+4. The person solely responsible for the project or product being delivered
+5. Person(s) with security specialisations in the areas involved in the finished product. Remember you need to step back in order for your peripheral vision to kick in.
 
 ### 2. SSM Identify Risks
 * [MS 2. Create an Architecture Overview](https://msdn.microsoft.com/en-us/library/ff648644.aspx#c03618429_007)
@@ -126,10 +131,7 @@ Take results from [higher level Asset Identification](#1-ssm-asset-identificatio
 ### 2. SSM Identify Risks
 Go through same process as we did at the [top level](#2-ssm-identify-risks), but for Web Application.
 * [MS Application Threats and Countermeasures](https://msdn.microsoft.com/en-us/library/ff648641.aspx#c02618429_008)
-* WebRTC Todo http://blog.beefproject.com/2015/01/hooked-browser-meshed-networks-with.html  
-  http://blog.beefproject.com/2015/01/hooked-browser-meshed-networks-with_26.html
-* [MiTM with ARP spoofing](http://blog.binarymist.net/2015/04/25/web-server-log-management/#mitm) Todo  
-  [With TLS](http://frishit.com/tag/ettercap/) + provide [mitigations](http://www.jaringankita.com/blog/defense-arp-spoofing)
+* For infrastructure scanning use OpenVAS which is a free fork from Nessus after the tool went proprietary in 2005. Todo
 
 ### 3. SSM Countermeasures   
 * Sanitising User Input Todo:
