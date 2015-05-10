@@ -53,14 +53,13 @@ Assets will often emerge as you progress through the following steps.
  I also like to abstract things a bit here and think about some of the entities that could be risky to the target business.
 
 <a name="threat-agents"/>
- ![threat agents opponents](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatAgents.png)
-Much of the content in the above cloud was taken from the Intel Threat Agent Library (TAL)
+ ![threat agents opponents](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatAgents.gif)
 
  Then think about some of the relationships the target business depends on...  
 How they could be leaking IP.
 
 <a name="likelihood-and-impact"/>
- ![how might your threat agents gain access](BinaryMist-Approach-To-Threat-Modeling-Assets/LikelihoodAndImpact.png)
+ ![how might your threat agents gain access](BinaryMist-Approach-To-Threat-Modeling-Assets/LikelihoodAndImpact.gif)
 
 <a name="ms-5-document-the-threats"/>
 * [MS 5. Document the Threats](https://msdn.microsoft.com/en-us/library/ff648644.aspx#c03618429_010)
