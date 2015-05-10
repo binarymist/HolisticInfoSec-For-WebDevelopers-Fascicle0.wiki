@@ -52,23 +52,31 @@ Assets will often emerge as you progress through the following steps.
 
  I also like to abstract things a bit here and think about some of the entities that could be risky to the target business.
 
+<a name="threat-agents"/>
  ![threat agents opponents](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatAgents.png)
+Much of the content in the above cloud was taken from the Intel Threat Agent Library (TAL)
 
  Then think about some of the relationships the target business depends on...  
 How they could be leaking IP.
 
+<a name="likelihood-and-impact"/>
  ![how might your threat agents gain access](BinaryMist-Approach-To-Threat-Modeling-Assets/LikelihoodAndImpact.png)
 
+<a name="ms-5-document-the-threats"/>
 * [MS 5. Document the Threats](https://msdn.microsoft.com/en-us/library/ff648644.aspx#c03618429_010)
+<a name="owasp-risk-rating-methodology"/>
 * [OWASP Risk Rating Methodology](https://www.owasp.org/index.php/OWASP_Risk_Rating_Methodology) Used in my talk ["Does Your Cloud Solution Look Like a Mushroom"](https://speakerdeck.com/binarymist/does-your-cloud-solution-look-like-a-mushroom) on slides
  * Likelihood "Threat Agent Factors"
  * Likelihood "Vulnerability Factors"
  * Impact    "Technical Factors"
  * Impact    "Business Factors"  
 
+<a name="intel-threat-agent-library"/>
   and the [Intel Threat Agent Library](http://www.sbs.ox.ac.uk/cybersecurity-capacity/system/files/Intel%20-%20Threat%20Agent%20Library%20Helps%20Identify%20Information%20Security%20Risks.pdf)
 * [OWASP Threat Analysis](https://www.owasp.org/index.php/Application_Threat_Modeling#Threat_Analysis)
+<a name="owasp-ranking-of-threats"/>
 * [OWASP Ranking of Threats](https://www.owasp.org/index.php/Application_Threat_Modeling#Ranking_of_Threats)
+<a name="ms-6-rate-the-threats"/>
 * [MS 6. Rate the Threats](https://msdn.microsoft.com/en-us/library/ff648644.aspx#c03618429_011)  Used in my talk ["Does Your Cloud Solution Look Like a Mushroom"](https://speakerdeck.com/binarymist/does-your-cloud-solution-look-like-a-mushroom) on slide
  * Risk = Likelihood * Impact
 * Just as you would with any development features, create Product Backlog Items (PBI's) and order based on highest scoring risks.
@@ -90,8 +98,6 @@ This is really dependent on the solution(s) you discover.
 
 * Make sure before you test that you have written permission for all the areas that your about to test, documenting what could possibly go wrong.
 * Make sure you have backups and that they work.
-
-
 
 ### 5. SSM Costs and Trade-offs
 I'm not here to do the work for you, but rather to help you do it.
@@ -158,18 +164,6 @@ Of course there are many more, but I'm running out of time, so I'm going to move
 As part of Identify Risks, you'll need to apply the ranking techniques discussed in order to decide the Likelihood, Impact on what's important to your business and all the other factors that the threat modeling techniques walk you through.  
 You can then use your ranking as input to the Countermeasures step. Thus helping you decide which, if any countermeasures are worth implementing.
 
-
-
-
-
-
-
-
-
-
-
-
-
 ### 4. SSM Risks that Solution Causes
 > Are there any? If so what are they?
 
@@ -191,7 +185,9 @@ _Todo_
 <a name="people"/>
 ![10,000' view of People Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000People.gif)
 
-Like the section on [Physical](#physical) security, the people problem is often over looked, not only by technical people this time, but by all. It's generally fairly easy to exploit and reasonably simple to craft attacks by any proficient social engineer. Although not quite as easy and simple as walking through the front door that's left open, with a little patience and the right frame of mind, the majority of people can be played successfully.
+Like the section on [Physical](#physical) security, the people problem is often over-looked, not only by technical people this time, but by all. It's generally fairly easy to exploit and reasonably simple to craft attacks by any proficient social engineer. Although not quite as easy and simple as walking through the front door that's left open. With a little patience, practice and the right frame of mind, the majority of people can be played successfully, even those that are very aware.
+
+Why is it often over-looked? I think it's because many of us don't like to put the spot-light on ourselves and look deep inside to try and find what makes us tick, what our flaws look like, why they exist, how we can re-architect the affected areas and in some cases work around them, but being aware of them. There is often real pain when we start poking and prodding at our inner weak areas.
 
 As with many other attacks, this is often one that is a component of a larger planned attack.
 
@@ -199,9 +195,33 @@ As with many other attacks, this is often one that is a component of a larger pl
 Take results from [higher level Asset Identification](#1-ssm-asset-identification). Remove any that are not applicable. Add any newly discovered.
 
 ### 2. SSM Identify Risks
-You can take the same process that we did at the [top level](#2-ssm-identify-risks), but abstract the ideas and then solidify them on physical components. Some of the ideas will work, some wont.
+Risks based on the failures of people present a very different set of attack vectors than any others mentioned in this material. People are both complex, complicated and our personalities are full of faults just waiting to be compromised, thus the approach at finding vulnerabilities is quite different.  
+You can still use some of the processes from [2. SSM Identify Risks](#2-ssm-identify-risks), but the outcomes can look quite different.  
+I find the [Threat agents cloud](#threat-agents) and [Likelihood and impact](#likelihood-and-impact) still quite useful. Also [MS 5. Document the Threats](#ms-5-document-the-threats) and the [OWASP Risk Rating Methodology](#owasp-risk-rating-methodology) as it's technology agnostic. Also the [intel-threat-agent-library](#intel-threat-agent-library), as from memory I think my "Threat agents cloud" was created using it.
+
+[OWASP Ranking of Threats](#owasp-ranking-of-threats)
+[MS 6. Rate the Threats](#ms-6-rate-the-threats)  and DREAD to a degree.
+
+take the same process that we did at the [top level](#2-ssm-identify-risks), but abstract the ideas and then solidify them on physical components. Some of the ideas will work, some wont.
+
+
+
+
+
+
+
+
+
+
 
 If you took the people out of the security equation, there would be no insecurities. People are the source of (I'm fairly sure) all of the security issues we face today. So realistically, this is where we need to focus most of our attention. Education, establishing cultures of people that understand the issues, are prepared to and expect to be played and can and do react appropriately. 
+
+   People are the strongest point in a security process, they are often also the weakest.
+   Todo: provide examples
+
+   Social Engineering: Perhaps discuss some social engineering tactics. Two effective ways at getting into a work premisis.
+      Mingle in with a crowd of people returning from a lunch break. You'll always get through the locked front door.
+      Wait in the car park until you see someone close to the front door (inside or outside) and carry a large heavy looking box toward the door. They will 99% of the time open the door for you.
 
 ### 3. SSM Countermeasures
 
