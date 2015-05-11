@@ -139,8 +139,8 @@ We not only see this principle applied to networks, but also physical security.
 2. Open doors, open windows. Uninteresting right, because there seems to be little challenge to mitigate. So little challenge that the vulnerability often gets ignored. Believe it or not, but it's often the cleaners responsibility to lock doors, windows and set alarms. I've discussed some of these types of threat agents [here](http://blog.binarymist.net/2012/11/04/sanitising-user-input-from-browser-part-1/#threat-agents). It's also easy to clone RFID tags. Grab your self a cleaners uniform and you've got access to just about everything. It really is that simple.  
 Many places I've worked in have had double latched windows only single latched when I do the rounds just before I leave. It's very easy to pry a double latch window open from the outside that is single latched.
 3. Computers logged in, not locked and even screens still turned on. Often with very sensitive material clearly displayed on the screens. This is very common. Again physical security is rendered useless due to the people problem.
-4. Filing cabinets and other cupboards left unlocked or locked and keys or combinations put in obvious places.
-5. Then there's all the RFID cards, tags for accessing buildings, elevators, car parks, etc. Again, relatively easily exploitable with [readers and cloners](http://proxmark3.com/products/PM3KIT/) which you can buy for varying prices or build your own.
+4. Then there's all the RFID cards, tags for accessing buildings, elevators, car parks, etc. Again, relatively easily exploitable with [readers and cloners](http://proxmark3.com/products/PM3KIT/) which you can buy for varying prices or build your own.
+5. Filing cabinets and other cupboards left unlocked or locked and keys or combinations put in obvious places.
 
 Of course there are many more, but I'm running out of time, so I'm going to move on for now and hopefully come back to this.
 
@@ -152,7 +152,7 @@ Of course there are many more, but I'm running out of time, so I'm going to move
  3. Creating a [culture](http://blog.binarymist.net/2014/04/26/culture-in-the-work-place/) that thinks about security and includes it as part of who they are
  4. Test your workers. Measure the results. Make sure your investment is falling on fertile ground and actually taking root. Adjust your training and change techniques to address weak areas. Measure again. Keep iterating on this.
 3. Again simple stuff, but from my experience, if your organisation falls into this bucket, until an attacker takes advantage of this, management seems blissfully unaware. So... If you see it, put your [change agent skills](http://blog.binarymist.net/2014/04/26/culture-in-the-work-place/#effecting-change) to work. This can take significant cultural change. Be patient and make that change move from ground up. It doesn't matter where you sit in the organisations hierarchy. If you don't really know where to start, I'd recommend grabbing a copy of [Fearless Change](http://blog.binarymist.net/2013/06/22/ideas-for-more-effective-meetings-and-presentations/). It's not about meetings and presentations by the way. I've gained a lot of insight on how to gently change organisations and bring big improvements in many areas. I'd also recommend [Nonviolent Communication](http://en.wikipedia.org/wiki/Nonviolent_Communication) by Marshall Rosenberg.
-5. There are at least a couple of strategies to deal with RFID tag cloning
+4. There are at least a couple of strategies to deal with RFID tag cloning
  1. Preventative.
     1. Multi-factor authentication. Fingerprint, PIN nuber or some other type of mechanism to verify that the person swiping the card/tag is actually the owner of it.
     2. There are all sorts of methods that the chip manufacturers and security community are using to make the cloning more costly in terms of time and effort.
@@ -160,6 +160,7 @@ Of course there are many more, but I'm running out of time, so I'm going to move
  2. Detecting, reacting when it does happen. Methods such as:
     1. writing a new random number on the tag's memory every time it's scanned. When a tag is scanned with the same id as another tag that's been issued a new random number which is also recorded by the back-end, the back-end knows there is a duplicate tag.
     2. Video surveillance of the area where front-end (tag) to back-end (reader) are made
+5. Education. Test that the education is taking effect.
 
 Keep in mind though, as Bruce Schneier said: Detection works where prevention fails and detection is of no use without response.  
 As part of Identify Risks, you'll need to apply the ranking techniques discussed in order to decide the Likelihood, Impact on what's important to your business and all the other factors that the threat modeling techniques walk you through.  
@@ -205,9 +206,6 @@ I find the [Threat agents cloud](#threat-agents) and [Likelihood and impact](#li
 
 People are the strongest point in a security process, they are often also the weakest.
 
-
-   Todo: provide examples
-
 <a name="people-identify-risks-phone-calls"/>
 #### Phone calls  
 It's very easy to do this one, also with very little risk. Plus the social engineer (SE) can practice, practice, practice until they get the results they're looking for. If at first they don't succeed, then they can simply hangup and try again in a few days. Each attempt improving on what let them down last time.  
@@ -215,9 +213,20 @@ As mentioned in Bruce Schneier's Beyond Fear: Convicted hacker Kevin Mitnick tes
 2000 about social engineering. “I was so successful in that line of attack that I rarely had to resort to a technical attack,” he said. “Companies can spend **millions of dollars toward technological protections**, and that’s wasted if somebody can basically call someone on the telephone and either convince them to do something on the computer that lowers the computer’s defenses or reveals the information they were seeking.”  
 The government that imprisoned Kevin Mitnick for nearly five years, later [sought his advice](http://www.politechbot.com/p-00969.html) about how to keep its own networks safe from intruders.
 
+<a name="people-identify-risks-favour-for-a-favour"/>
+#### Favour for a Favour
+These attacks are the easiest to carry out on:
+* new people
+* people with limited computer knowledge and skills, as they probably won't realise what value exists on the computer or network for the person that's just apparently helped them out
 
+<a name="people-identify-risks-the-new-employee"/>
+#### The new employee
+New employees won't intuitively know a lot of people in the organisation yet. They won't yet understand the hierarchical relationships and processes. They won't be aware of the security policies and culture in force. They'll be as keen as can be to make good impressions with everyone they relate with.
 
- 
+<a name="people-identify-risks-we-have-a-problem"/>
+#### We Have a Problem
+An excellent way of gaining additional trust is to fix the problem that doesn't exist. Lead the victim to believe that there's a problem that will stop them from getting there work done in some way. Request a little information. Fix the problem that never existed. Victim verifies that there is no longer a problem. Request additional sensitive information. Using the fact that you just did a favour for the victim to elicit what you're after.
+
 Two effective ways at getting into a work premises.
 1. Mingle in with a crowd of people returning from a lunch break. You'll always get through the locked front door.
 2. Wait in the car park until you see someone close to the front door (inside or outside) and carry a large heavy **looking** box toward the door. 99% of the time, they will open the door for you. Just make sure you have thought about all possible questions that may get fired at you and have well researched answers ready to respond with.
@@ -229,29 +238,40 @@ Two effective ways at getting into a work premises.
 Focus on the low hanging fruit. Social Engineering attacks via phone calls is definitely one of the lowest. Using the output from the various risk rating and ranking of threats from [2 SSM Identify Risks](#2-ssm-identify-risks) will help you realise this.  
 Make sure that people being trusted are trustworthy. Test them. Most attacks target trusted people because they have something of value. Make sure the amount of value they have access to is in proportion to how trustworthy they actually are. Don't assume. Educate (train) and test employees. Make sure they are well compensated. Do what ever it takes to keep their levels of passion and engagement high. People with these qualities will be far more likely to succeed in recognising and warding off attacks.
 
+<a name="people-countermeasures-favour-for-a-favour"/>
+#### Favour for a Favour
+If someone you don't know does you a favour then asks for a favour. You're probably being played. Get suspicious. Start thinking hard about what they're actually asking for. 
 
+<a name="people-countermeasures-the-new-employee"/>
+#### The new employee
+All employees must be educated in that they should never reveal their passwords. It doesn't matter who to. If a password is asked for, suspicions should be instantly raised to finding out the identity of the requester, as they're obviously malicious or extremely in-informed. This is often a good candidate to practise reverse social engineering on the requester, finding out as much about the person and what they're after as possible without raising suspicions that their disguise has been identified.
+
+<a name="people-countermeasures-we-have-a-problem"/>
+#### We Have a Problem
+Many of the social engineering attacks put a focus on a problem that doesn't exist, but sounds very real. If the pretend problem could stop the victim from getting their work done, that'll provide more leverage and more willingness on the part of the victim to give up sensitive data that they otherwise wouldn't.
+
+<br>
+
+Creating an organisation wide single point of contact that can process all security related concerns will help to see when an attack is in progress, as in most cases, the attacker(s) will be making multiple attempts to preload and elicit sensitive information. Often from multiple targets. Emphasise that employees should contact that single point at even the slightest feeling of something being a bit suspicious.
 
 If you took the people out of the security equation, there would be no insecurities. People are the source of (I'm fairly sure) all of the security issues we face today. So realistically, this is where we need to focus most of our attention. Education, establishing cultures of people that understand the issues, are prepared to and expect to be played and can and do react appropriately. 
 
 
 ### 4. SSM Risks that Solution Causes
-> Are there any? If so what are they?
+Often the modern thinking is that we can replace flawed people with technology. People are resilient and dynamic. They can spot a threat they've never seen before and defend against it. Computers can only defend against what they've been programmed to defend against. Technological defenses are brittle. It's the role of technology to support humans to make good decisions.
 
-Often the modern thinking is that we can replace flawed people with technology. People are resilient and dynamic. They can spot a threat they've never seen before and defend against it. Computers can only defend against what they've been programmed to defend against. Technological defenses are brittle. It's the role of technology to support humans to make good decisions.  
+Employees can get complacent with training, unless they are faced with very real simulations. Get creative, establish a base line training for all and additional training for areas of specialisation and extra trust. 
 
 ### 5. SSM Costs and Trade-offs
 > An exercise for the reader. What are they?
 
 ### Additional Resources
-Books
+The following books have been influential for me and the above content should reflect that. They are very insightful and well worth the investment.
 * The Social Engineer's Playbook: A Practical Guide to Pretexting by Jeremiah Talamantes
 * Social Engineering: The Art of Human Hacking by Christopher Hadnagy
+* The Art Of Deception by Kevin Mitnick
 * Chapter 10 of Beyond Fear by Bruce Schneier
 * Gray Hat Hacking The Ethical Hacker's Handbook
-* The Art Of Deception by Kevin Mitnick
-
-
-
 
 <!--- cloud -->
 <a name="cloud"/>
