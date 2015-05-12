@@ -133,6 +133,7 @@ Many times physical security is good, but it's compromised by the people problem
 
 I'm also a qualified carpenter and as part of my job when I was practicing was often required to break into buildings when tenants had done the runner, so I know a few things about physical security as well. Even when doors and windows are locked, their security is fairly simple to compromise without damaging anything. Funnily enough, it was seldom required to force latches, bump or pick locks. There is always a path of least resistance, the lowest hanging fruit, because people are always the weakest link in any security solution.
 
+![Easy Widespread Easy Severe](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/easy-widespread-easy-severe.png)
 1. We see the same analogy of the candy bar (fortress) running through many areas of security.  
 “_Many organizations still adopt a fortress mentality, where everyone on the outside is bad and stuff on the inside is less dangerous_,” said Brian Krebs, author of the Krebs on Security blog. “_Years of experience has taught us that the biggest problems often stem from the fact that once something gets through the outer defenses, it’s often a cakewalk to move around the internal network unimpeded._”  
 We not only see this principle applied to networks, but also physical security.  
@@ -145,7 +146,8 @@ Many places I've worked in have had double latched windows only single latched w
 Of course there are many more, but I'm running out of time, so I'm going to move on for now and hopefully come back to this.
 
 ### 3. SSM Countermeasures
-1. BinaryMist takes the approach of [De-perimeterisation](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#fire-walling). That's   not relying on network firewalls, LAN segmentation [hardening every layer](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#fire-walling) (defense in depth) as though all other layers are weak and easily compromised. I've [blogged](http://blog.binarymist.net/2012/11/04/sanitising-user-input-from-browser-part-1/#defense-in-depth) and [spoken](http://blog.binarymist.net/presentations-publications/#whats-our-software-doing-with-all-that-user-input) about this on many occasions.
+![Prevention AVERAGE](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionAVERAGE.png)
+1. Harden internal attack vectors. BinaryMist takes the approach of [De-perimeterisation](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#fire-walling). That's   not relying on network firewalls, LAN segmentation [hardening every layer](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#fire-walling) (defense in depth) as though all other layers are weak and easily compromised. I've [blogged](http://blog.binarymist.net/2012/11/04/sanitising-user-input-from-browser-part-1/#defense-in-depth) and [spoken](http://blog.binarymist.net/presentations-publications/#whats-our-software-doing-with-all-that-user-input) about this on many occasions.
 2. Most of what you can do here comes down to the people problem:
  1. Educating your workers
  2. Providing them with visibility as to who is allowed access to where, times that they are likely to be at the premises
