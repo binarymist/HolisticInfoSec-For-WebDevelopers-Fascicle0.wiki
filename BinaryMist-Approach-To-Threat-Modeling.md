@@ -229,6 +229,7 @@ New employees won't intuitively know a lot of people in the organisation yet. Th
 An excellent way of gaining additional trust is to fix the problem that doesn't exist. Lead the victim to believe that there's a problem that will stop them from getting there work done in some way. Request a little information. Fix the problem that never existed. Victim verifies that there is no longer a problem. Request additional sensitive information. Using the fact that you just did a favour for the victim to elicit what you're after.
 
 Two effective ways at getting into a work premises.
+
 1. Mingle in with a crowd of people returning from a lunch break. You'll always get through the locked front door.
 2. Wait in the car park until you see someone close to the front door (inside or outside) and carry a large heavy **looking** box toward the door. 99% of the time, they will open the door for you. Just make sure you have thought about all possible questions that may get fired at you and have well researched answers ready to respond with.
 
@@ -303,7 +304,7 @@ In terms of security, unless your provider is [Swiss](http://www.computerweekly.
 * Cloud and hosting providers are readily giving up your secrets to government organisations and the highest bidders. In many cases you won't know about it.
 * Your provider may go out of business and you may get little notice of this.
 * Providers are outsourcing their outsourced services to several providers deep. They don't even have visibility themselves. Control is lost.
-* > distribution = > attack surface. Where is your data? Where are your VM images running from? Further distributed on iSCSI targets? Where are the targets?
+* \> distribution = > attack surface. Where is your data? Where are your VM images running from? Further distributed on iSCSI targets? Where are the targets?
 * Your provider knows little (at best) about your domain, how you operate, or what you have running on their system(s). How are they supposed to protect you if they have no knowledge of your domain?
 
 ### 3. SSM Countermeasures
