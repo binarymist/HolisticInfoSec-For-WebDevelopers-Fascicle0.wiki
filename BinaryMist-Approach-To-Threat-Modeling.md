@@ -83,6 +83,7 @@ How they could be leaking IP.
  ![what to fix first](BinaryMist-Approach-To-Threat-Modeling-Assets/BobTheBuilder.png)
  <!---This is where the images live: https://raw.githubusercontent.com/wiki/binarymist/HolisticInfoSec-For-WebDevelopers/BinaryMist-Approach-To-Threat-Modeling-Assets/BobTheBuilder.png-->
 
+Keep your eye on the [vulnerability advisories](https://web.nvd.nist.gov/view/vuln/search)
 
 ### 3. SSM Countermeasures
 * [OWASP Countermeasure Identification](https://www.owasp.org/index.php/Application_Threat_Modeling#Countermeasure_Identification)
@@ -90,13 +91,13 @@ How they could be leaking IP.
 * [MS Threats and Countermeasures](https://msdn.microsoft.com/en-us/library/ff648641.aspx)
 
 ### 4. SSM Risks that Solution Causes
-I'm not here to do the work for you, but rather to help you do it.
-> Give a man a fish and feed him for a day. Teach a man to fish and feed him for life
 
 This is really dependent on the solution(s) you discover.
 
 * Make sure before you test that you have written permission for all the areas that your about to test, documenting what could possibly go wrong.
 * Make sure you have backups and that they work.
+* Complacency?
+* Spending too much on technological solutions and ignoring the fact that the person on the front desk can easily be tricked to reveal information an attacker needs or lower the defenses of a computer system. See the section on [People](#people).
 
 ### 5. SSM Costs and Trade-offs
 I'm not here to do the work for you, but rather to help you do it.
@@ -138,8 +139,8 @@ We not only see this principle applied to networks, but also physical security.
 2. Open doors, open windows. Uninteresting right, because there seems to be little challenge to mitigate. So little challenge that the vulnerability often gets ignored. Believe it or not, but it's often the cleaners responsibility to lock doors, windows and set alarms. I've discussed some of these types of threat agents [here](http://blog.binarymist.net/2012/11/04/sanitising-user-input-from-browser-part-1/#threat-agents). It's also easy to clone RFID tags. Grab your self a cleaners uniform and you've got access to just about everything. It really is that simple.  
 Many places I've worked in have had double latched windows only single latched when I do the rounds just before I leave. It's very easy to pry a double latch window open from the outside that is single latched.
 3. Computers logged in, not locked and even screens still turned on. Often with very sensitive material clearly displayed on the screens. This is very common. Again physical security is rendered useless due to the people problem.
-4. Filing cabinets and other cupboards left unlocked or locked and keys or combinations put in obvious places.
-5. Then there's all the RFID cards, tags for accessing buildings, elevators, car parks, etc. Again, relatively easily exploitable with [readers and cloners](http://proxmark3.com/products/PM3KIT/) which you can buy for varying prices or build your own.
+4. Then there's all the RFID cards, tags for accessing buildings, elevators, car parks, etc. Again, relatively easily exploitable with [readers and cloners](http://proxmark3.com/products/PM3KIT/) which you can buy for varying prices or build your own.
+5. Filing cabinets and other cupboards left unlocked or locked and keys or combinations put in obvious places.
 
 Of course there are many more, but I'm running out of time, so I'm going to move on for now and hopefully come back to this.
 
@@ -151,7 +152,7 @@ Of course there are many more, but I'm running out of time, so I'm going to move
  3. Creating a [culture](http://blog.binarymist.net/2014/04/26/culture-in-the-work-place/) that thinks about security and includes it as part of who they are
  4. Test your workers. Measure the results. Make sure your investment is falling on fertile ground and actually taking root. Adjust your training and change techniques to address weak areas. Measure again. Keep iterating on this.
 3. Again simple stuff, but from my experience, if your organisation falls into this bucket, until an attacker takes advantage of this, management seems blissfully unaware. So... If you see it, put your [change agent skills](http://blog.binarymist.net/2014/04/26/culture-in-the-work-place/#effecting-change) to work. This can take significant cultural change. Be patient and make that change move from ground up. It doesn't matter where you sit in the organisations hierarchy. If you don't really know where to start, I'd recommend grabbing a copy of [Fearless Change](http://blog.binarymist.net/2013/06/22/ideas-for-more-effective-meetings-and-presentations/). It's not about meetings and presentations by the way. I've gained a lot of insight on how to gently change organisations and bring big improvements in many areas. I'd also recommend [Nonviolent Communication](http://en.wikipedia.org/wiki/Nonviolent_Communication) by Marshall Rosenberg.
-5. There are at least a couple of strategies to deal with RFID tag cloning
+4. There are at least a couple of strategies to deal with RFID tag cloning
  1. Preventative.
     1. Multi-factor authentication. Fingerprint, PIN nuber or some other type of mechanism to verify that the person swiping the card/tag is actually the owner of it.
     2. There are all sorts of methods that the chip manufacturers and security community are using to make the cloning more costly in terms of time and effort.
@@ -159,7 +160,9 @@ Of course there are many more, but I'm running out of time, so I'm going to move
  2. Detecting, reacting when it does happen. Methods such as:
     1. writing a new random number on the tag's memory every time it's scanned. When a tag is scanned with the same id as another tag that's been issued a new random number which is also recorded by the back-end, the back-end knows there is a duplicate tag.
     2. Video surveillance of the area where front-end (tag) to back-end (reader) are made
+5. Education. Test that the education is taking effect.
 
+Keep in mind though, as Bruce Schneier said: Detection works where prevention fails and detection is of no use without response.  
 As part of Identify Risks, you'll need to apply the ranking techniques discussed in order to decide the Likelihood, Impact on what's important to your business and all the other factors that the threat modeling techniques walk you through.  
 You can then use your ranking as input to the Countermeasures step. Thus helping you decide which, if any countermeasures are worth implementing.
 
@@ -184,11 +187,13 @@ _Todo_
 <a name="people"/>
 ![10,000' view of People Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000People.gif)
 
-Like the section on [Physical](#physical) security, the people problem is often over-looked, not only by technical people this time, but by all. It's generally fairly easy to exploit and reasonably simple to craft attacks by any proficient social engineer. Although not quite as easy and simple as walking through the front door that's left open. With a little patience, practice and the right frame of mind, the majority of people can be played successfully, even those that are very aware.
+Like the section on [Physical](#physical) security, the people problem is often over-looked, not only by technical people this time, but by all. For a proficient social engineer, it's generally fairly easy to craft and execute attacks. Although not quite as easy and simple as walking through the front door that's left open. With a little patience, practice and the right frame of mind, the majority of people can be played successfully, even those that are very aware.
 
-Why is it often over-looked? I think it's because many of us don't like to put the spot-light on ourselves and look deep inside to try and find what makes us tick, what our flaws look like, why they exist, how we can re-architect the affected areas and in some cases work around them, but being aware of them. There is often real pain when we start poking and prodding at our inner weak areas.
+Why is it often over-looked? A couple of reasons I can think of.
+1. It's too simple
+2. Many of us don't like to put the spot-light on ourselves and look deep inside to try and find what makes us tick, what our flaws look like, why they exist, how we can re-architect the affected areas and in some cases work around them, but being aware of them. There is often real pain when we start poking and prodding at our inner weak areas.
 
-As with many other attacks, this is often one that is a component of a larger planned attack.
+As with many other attacks, this is often one that is a key component of a larger attack. 
 
 ### 1. SSM Asset Identification
 Take results from [higher level Asset Identification](#1-ssm-asset-identification). Remove any that are not applicable. Add any newly discovered.
@@ -196,40 +201,77 @@ Take results from [higher level Asset Identification](#1-ssm-asset-identificatio
 ### 2. SSM Identify Risks
 Risks based on the failures of people present a very different set of attack vectors than any others mentioned in this material. People are both complex, complicated and our personalities are full of faults just waiting to be compromised, thus the approach at finding vulnerabilities is quite different.  
 You can still use some of the processes from [2. SSM Identify Risks](#2-ssm-identify-risks), but the outcomes can look quite different.  
-I find the [Threat agents cloud](#threat-agents) and [Likelihood and impact](#likelihood-and-impact) still quite useful. Also [MS 5. Document the Threats](#ms-5-document-the-threats) and the [OWASP Risk Rating Methodology](#owasp-risk-rating-methodology) as it's technology agnostic. Also the [intel-threat-agent-library](#intel-threat-agent-library), as from memory I think my "Threat agents cloud" was created using it.
+I find the [Threat agents cloud](#threat-agents) and [Likelihood and impact](#likelihood-and-impact) diagrams still quite useful. Also [MS 5. Document the Threats](#ms-5-document-the-threats), [OWASP Risk Rating Methodology](#owasp-risk-rating-methodology) and the [intel-threat-agent-library](#intel-threat-agent-library) as they're technology agnostic.  
+[OWASP Ranking of Threats](#owasp-ranking-of-threats), [MS 6. Rate the Threats](#ms-6-rate-the-threats)  and DREAD to a degree are useful.
 
-[OWASP Ranking of Threats](#owasp-ranking-of-threats)
-[MS 6. Rate the Threats](#ms-6-rate-the-threats)  and DREAD to a degree.
+People are the strongest point in a security process, they are often also the weakest.
 
-take the same process that we did at the [top level](#2-ssm-identify-risks), but abstract the ideas and then solidify them on physical components. Some of the ideas will work, some wont.
+<a name="people-identify-risks-phone-calls"/>
+#### Phone calls  
+It's very easy to do this one, also with very little risk. Plus the social engineer (SE) can practice, practice, practice until they get the results they're looking for. If at first they don't succeed, then they can simply hangup and try again in a few days. Each attempt improving on what let them down last time.  
+As mentioned in Bruce Schneier's Beyond Fear: Convicted hacker Kevin Mitnick testified before Congress in
+2000 about social engineering. “I was so successful in that line of attack that I rarely had to resort to a technical attack,” he said. “Companies can spend **millions of dollars toward technological protections**, and that’s wasted if somebody can basically call someone on the telephone and either convince them to do something on the computer that lowers the computer’s defenses or reveals the information they were seeking.”  
+The government that imprisoned Kevin Mitnick for nearly five years, later [sought his advice](http://www.politechbot.com/p-00969.html) about how to keep its own networks safe from intruders.
 
+<a name="people-identify-risks-favour-for-a-favour"/>
+#### Favour for a Favour
+These attacks are the easiest to carry out on:
+* new people
+* people with limited computer knowledge and skills, as they probably won't realise what value exists on the computer or network for the person that's just apparently helped them out
 
+<a name="people-identify-risks-the-new-employee"/>
+#### The new employee
+New employees won't intuitively know a lot of people in the organisation yet. They won't yet understand the hierarchical relationships and processes. They won't be aware of the security policies and culture in force. They'll be as keen as can be to make good impressions with everyone they relate with.
 
+<a name="people-identify-risks-we-have-a-problem"/>
+#### We Have a Problem
+An excellent way of gaining additional trust is to fix the problem that doesn't exist. Lead the victim to believe that there's a problem that will stop them from getting there work done in some way. Request a little information. Fix the problem that never existed. Victim verifies that there is no longer a problem. Request additional sensitive information. Using the fact that you just did a favour for the victim to elicit what you're after.
 
-
-
-
-
-
-
-
-If you took the people out of the security equation, there would be no insecurities. People are the source of (I'm fairly sure) all of the security issues we face today. So realistically, this is where we need to focus most of our attention. Education, establishing cultures of people that understand the issues, are prepared to and expect to be played and can and do react appropriately. 
-
-   People are the strongest point in a security process, they are often also the weakest.
-   Todo: provide examples
-
-   Social Engineering: Perhaps discuss some social engineering tactics. Two effective ways at getting into a work premisis.
-      Mingle in with a crowd of people returning from a lunch break. You'll always get through the locked front door.
-      Wait in the car park until you see someone close to the front door (inside or outside) and carry a large heavy looking box toward the door. They will 99% of the time open the door for you.
+Two effective ways at getting into a work premises.
+1. Mingle in with a crowd of people returning from a lunch break. You'll always get through the locked front door.
+2. Wait in the car park until you see someone close to the front door (inside or outside) and carry a large heavy **looking** box toward the door. 99% of the time, they will open the door for you. Just make sure you have thought about all possible questions that may get fired at you and have well researched answers ready to respond with.
 
 ### 3. SSM Countermeasures
 
+<a name="people-countermeasures-phone-calls"/>
+#### Phone calls
+Focus on the low hanging fruit. Social Engineering attacks via phone calls is definitely one of the lowest. Using the output from the various risk rating and ranking of threats from [2 SSM Identify Risks](#2-ssm-identify-risks) will help you realise this.  
+Make sure that people being trusted are trustworthy. Test them. Most attacks target trusted people because they have something of value. Make sure the amount of value they have access to is in proportion to how trustworthy they actually are. Don't assume. Educate (train) and test employees. Make sure they are well compensated. Do what ever it takes to keep their levels of passion and engagement high. People with these qualities will be far more likely to succeed in recognising and warding off attacks.
+
+<a name="people-countermeasures-favour-for-a-favour"/>
+#### Favour for a Favour
+If someone you don't know does you a favour then asks for a favour. You're probably being played. Get suspicious. Start thinking hard about what they're actually asking for. 
+
+<a name="people-countermeasures-the-new-employee"/>
+#### The new employee
+All employees must be educated in that they should never reveal their passwords. It doesn't matter who to. If a password is asked for, suspicions should be instantly raised to finding out the identity of the requester, as they're obviously malicious or extremely in-informed. This is often a good candidate to practise reverse social engineering on the requester, finding out as much about the person and what they're after as possible without raising suspicions that their disguise has been identified.
+
+<a name="people-countermeasures-we-have-a-problem"/>
+#### We Have a Problem
+Many of the social engineering attacks put a focus on a problem that doesn't exist, but sounds very real. If the pretend problem could stop the victim from getting their work done, that'll provide more leverage and more willingness on the part of the victim to give up sensitive data that they otherwise wouldn't.
+
+<br>
+
+Creating an organisation wide single point of contact that can process all security related concerns will help to see when an attack is in progress, as in most cases, the attacker(s) will be making multiple attempts to preload and elicit sensitive information. Often from multiple targets. Emphasise that employees should contact that single point at even the slightest feeling of something being a bit suspicious.
+
+If you took the people out of the security equation, there would be no insecurities. People are the source of (I'm fairly sure) all of the security issues we face today. So realistically, this is where we need to focus most of our attention. Education, establishing cultures of people that understand the issues, are prepared to and expect to be played and can and do react appropriately. 
+
 
 ### 4. SSM Risks that Solution Causes
-> Are there any? If so what are they?
+Often the modern thinking is that we can replace flawed people with technology. People are resilient and dynamic. They can spot a threat they've never seen before and defend against it. Computers can only defend against what they've been programmed to defend against. Technological defenses are brittle. It's the role of technology to support humans to make good decisions.
+
+Employees can get complacent with training, unless they are faced with very real simulations. Get creative, establish a base line training for all and additional training for areas of specialisation and extra trust. 
 
 ### 5. SSM Costs and Trade-offs
 > An exercise for the reader. What are they?
+
+### Additional Resources
+The following books have been influential for me and the above content should reflect that. They are very insightful and well worth the investment.
+* The Social Engineer's Playbook: A Practical Guide to Pretexting by Jeremiah Talamantes
+* Social Engineering: The Art of Human Hacking by Christopher Hadnagy
+* The Art Of Deception by Kevin Mitnick
+* Chapter 10 of Beyond Fear by Bruce Schneier
+* Gray Hat Hacking The Ethical Hacker's Handbook
 
 <!--- cloud -->
 <a name="cloud"/>
@@ -338,14 +380,10 @@ _Todo_: Lets show how this is done.
 
 #### Code Review
 
-#### Consuming Open Source
+https://github.com/RetireJS/retire.js
+http://retire.insecurity.today/
 
-Governance around which open source libraries you can use.  
-Legal review: checking licenses, scanning the code for vulns, manual code review.  
-Should be a list containing all the libraries you can use. If not on the list, make request and it should go through the same process.  
-Once the libraries are in your product they should become as part of your own code so that they get the same rigor over them as any of your other code.  
-There needs to be automated validation that runs over the code base to check that nothing that's not on the approved list is included.  
-Dibbe Edwards [discusses](https://soundcloud.com/owasp-podcast/dibbe-edwards-devops-and-open-source-at-ibm) how they do it at IBM.
+
       
 #### Hand-crafted Penetration Testing
 
@@ -366,7 +404,20 @@ Go through same process as we did at the [top level](#2-ssm-identify-risks), but
 * SQLi: One of the simplest and quickest vulnerabilities to fix, yet it's still top of the hit lists.  
   _Todo_: Lets hammer this home some more.
 
-### 3. SSM Countermeasures   
+<a name="web-application-identify-risks-consuming-open-source"/>
+#### Consuming Open Source
+
+This is where A9 (Using Components with Known Vulnerabilities) of the 2013 OWASP Top 10 comes in.
+Governance around which open source libraries you can use.  
+Legal review: checking licenses, scanning the code for vulns, manual code review.  
+Should be a list containing all the libraries you can use. If not on the list, make request and it should go through the same process.  
+Once the libraries are in your product they should become as part of your own code so that they get the same rigor over them as any of your other code.  
+There needs to be automated validation that runs over the code base to check that nothing that's not on the approved list is included.  
+Dibbe Edwards [discusses](https://soundcloud.com/owasp-podcast/dibbe-edwards-devops-and-open-source-at-ibm) how they do it at IBM.  
+
+
+### 3. SSM Countermeasures
+* For NodeJS developers: Keep your eye on the [nodesecurity advisories](https://nodesecurity.io/advisories)
 * Sanitising User Input _Todo_:
 * Untrusted Crypto (Web Crypto API). Is this really a good idea? _Todo_
  * https://www.hackinparis.com/node/309
@@ -378,6 +429,10 @@ Go through same process as we did at the [top level](#2-ssm-identify-risks), but
 
 * [MS Application Threats and Countermeasures](https://msdn.microsoft.com/en-us/library/ff648641.aspx#c02618429_008)
 * WAF's _Todo_: Take from blog posts + etc.
+
+<a name="web-application-countermeasures-consuming-open-source"/>
+#### Consuming Open Source
+Leverage RetireJS
 
 ### 4. SSM Risks that Solution Causes
 > Are there any? If so what are they?
