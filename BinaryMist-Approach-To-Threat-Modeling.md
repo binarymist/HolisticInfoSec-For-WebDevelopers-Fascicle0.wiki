@@ -147,6 +147,7 @@ Of course there are many more, but I'm running out of time, so I'm going to move
 
 ### 3. SSM Countermeasures
 ![Prevention AVERAGE](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionAVERAGE.png)
+
 1. Harden internal attack vectors. BinaryMist takes the approach of [De-perimeterisation](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#fire-walling). That's   not relying on network firewalls, LAN segmentation [hardening every layer](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#fire-walling) (defense in depth) as though all other layers are weak and easily compromised. I've [blogged](http://blog.binarymist.net/2012/11/04/sanitising-user-input-from-browser-part-1/#defense-in-depth) and [spoken](http://blog.binarymist.net/presentations-publications/#whats-our-software-doing-with-all-that-user-input) about this on many occasions.
 2. Most of what you can do here comes down to the people problem:
  1. Educating your workers
