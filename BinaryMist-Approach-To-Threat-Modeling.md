@@ -235,6 +235,10 @@ _Todo_
 ![10,000' view of Mobile Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000Mobile.gif)
 
 _Todo_
+Some resources to start with:  
+https://bluebox.com/business/bluebox-and-nist-addressing-mobile-threats/  
+https://media.blackhat.com/bh-us-12/Briefings/C_Miller/BH_US_12_Miller_NFC_attack_surface_WP.pdf
+
 <!--- People -->
 <a name="people"/>
 ![10,000' view of People Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000People.gif)
@@ -260,14 +264,18 @@ I find the [Threat agents cloud](#threat-agents) and [Likelihood and impact](#li
 People are the strongest point in a security process, they are often also the weakest.
 
 <a name="people-identify-risks-phone-calls"/>
-#### Phone calls  
-It's very easy to do this one, also with very little risk. Plus the social engineer (SE) can practice, practice, practice until they get the results they're looking for. If at first they don't succeed, then they can simply hangup and try again in a few days. Each attempt improving on what let them down last time.  
+#### Phone calls
+![Average Common Average Severe](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/average-common-average-severe.png)
+
+With practice this can become reasonably easy to pull off, also with very little risk. Plus the social engineer (SE) can practice, practice, practice until they get the results they're looking for. If at first they don't succeed, then they can simply hangup and try again in a few days. Each attempt improving on what let them down last time.  
 As mentioned in Bruce Schneier's Beyond Fear: Convicted hacker Kevin Mitnick testified before Congress in
 2000 about social engineering. “I was so successful in that line of attack that I rarely had to resort to a technical attack,” he said. “Companies can spend **millions of dollars toward technological protections**, and that’s wasted if somebody can basically call someone on the telephone and either convince them to do something on the computer that lowers the computer’s defenses or reveals the information they were seeking.”  
 The government that imprisoned Kevin Mitnick for nearly five years, later [sought his advice](http://www.politechbot.com/p-00969.html) about how to keep its own networks safe from intruders.
 
 <a name="people-identify-risks-favour-for-a-favour"/>
 #### Favour for a Favour
+![Easy Common Average Severe](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/easy-common-average-severe.png)
+
 These attacks are the easiest to carry out on:
 
 * new people
@@ -275,18 +283,26 @@ These attacks are the easiest to carry out on:
 
 <a name="people-identify-risks-the-new-employee"/>
 #### The new employee
+![Easy Common Average Severe](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/easy-common-average-severe.png)
+
 New employees won't intuitively know a lot of people in the organisation yet. They won't yet understand the hierarchical relationships and processes. They won't be aware of the security policies and culture in force. They'll be as keen as can be to make good impressions with everyone they relate with.
 
 <a name="people-identify-risks-we-have-a-problem"/>
 #### We Have a Problem
+![Average Common Average Severe](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/average-common-average-severe.png)
+
 An excellent way of gaining additional trust is to fix the problem that doesn't exist. Lead the victim to believe that there's a problem that will stop them from getting there work done in some way. Request a little information. Fix the problem that never existed. Victim verifies that there is no longer a problem. Request additional sensitive information. Using the fact that you just did a favour for the victim to elicit what you're after.
 
 <a name="people-identify-risks-its-just-the-cleaner"/>
 #### It's Just the Cleaner
-Grab your self a cleaners uniform and you've got access to just about everything. It really is that simple.
+![Easy Common Easy Severe](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/easy-common-easy-severe.png)
+
+Grab your self a cleaners uniform and you've got access to just about everything within an organisation. It really is that simple. Often when my wife was doing commercial cleaning and she walked into a room at 20:00 - 21:00 with a few developers left working away. They would sometimes be surprised because they hadn't been told that the cleaners were comming, let-a-lone, who they were. The response would usually go something like "Oh, it's just the cleaners". Why? Because they had their free pass... a cleaners uniform, maybe a broom or vacume cleaner or mop.
 
 <a name="people-identify-risks-come-on-in-sir"/>
 #### Come On In Sir
+![Easy Common Easy Severe](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/easy-common-easy-severe.png)
+
 Two effective ways at getting into a work premises.
 
 1. Mingle in with a crowd of people returning from a lunch break. You'll always get through the locked front door.
@@ -296,30 +312,46 @@ Two effective ways at getting into a work premises.
 
 <a name="people-countermeasures-phone-calls"/>
 #### Phone calls
+![Difficult](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionDIFFICULT.png)
+
+Even the most technically and security focussed people can be played.
+
 Focus on the low hanging fruit. Social Engineering attacks via phone calls is definitely one of the lowest. Using the output from the various risk rating and ranking of threats from [2 SSM Identify Risks](#2-ssm-identify-risks) will help you realise this.  
 Make sure that people being trusted are trustworthy. Test them. Most attacks target trusted people because they have something of value. Make sure the amount of value they have access to is in proportion to how trustworthy they actually are. Don't assume. Educate (train) and test employees. Make sure they are well compensated. Do what ever it takes to keep their levels of passion and engagement high. People with these qualities will be far more likely to succeed in recognising and warding off attacks.
 
 <a name="people-countermeasures-favour-for-a-favour"/>
 #### Favour for a Favour
+![Average](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionAVERAGE.png)
+
 If someone you don't know does you a favour then asks for a favour. You're probably being played. Get suspicious. Start thinking hard about what they're actually asking for. 
 
 <a name="people-countermeasures-the-new-employee"/>
 #### The new employee
+![Average](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionAVERAGE.png)
+
 All employees must be educated in that they should never reveal their passwords. It doesn't matter who to. If a password is asked for, suspicions should be instantly raised to finding out the identity of the requester, as they're obviously malicious or extremely in-informed. This is often a good candidate to practise reverse social engineering on the requester, finding out as much about the person and what they're after as possible without raising suspicions that their disguise has been identified.
 
 <a name="people-countermeasures-we-have-a-problem"/>
 #### We Have a Problem
+![Average](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionAVERAGE.png)
+
 Many of the social engineering attacks put a focus on a problem that doesn't exist, but sounds very real. If the pretend problem could stop the victim from getting their work done, that'll provide more leverage and more willingness on the part of the victim to give up sensitive data that they otherwise wouldn't.
 
 <a name="people-countermeasures-its-just-the-cleaner"/>
 #### It's Just the Cleaner
-Providing them with visibility as to who is allowed access to where, times that they are likely to be at the premises
+![VeryEasy](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionVERYEASY.png)
+
+1. Think. Respect your workers. Provide them with the visibility as to who is allowed access to where and when.
+2. Train your workers
+3. Test them. Send some randome in without telling your workers and see what happens. Adjust your training to suite
 
 <a name="people-countermeasures-come-on-in-sir"/>
 #### Come On In Sir
-Train and test
+![Average](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionAVERAGE.png)
 
 <br>
+
+All of these attacks requre: Train -> Test -> Repeat
 
 Creating an organisation wide single point of contact that can process all security related concerns will help to see when an attack is in progress, as in most cases, the attacker(s) will be making multiple attempts to preload and elicit sensitive information. Often from multiple targets. Emphasise that employees should contact that single point at even the slightest feeling of something being a bit suspicious.
 
