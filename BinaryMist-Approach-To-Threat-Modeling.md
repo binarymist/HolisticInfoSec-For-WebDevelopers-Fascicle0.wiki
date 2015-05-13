@@ -134,7 +134,7 @@ Many times physical security is good, but it's compromised by the people problem
 I'm also a qualified carpenter and as part of my job when I was practicing was often required to break into buildings when tenants had done the runner, so I know a few things about physical security as well. Even when doors and windows are locked, their security is fairly simple to compromise without damaging anything. Funnily enough, it was seldom required to force latches, bump or pick locks. There is always a path of least resistance, the lowest hanging fruit, because people are always the weakest link in any security solution.
 
 <a name="physical-identify-risks-fortress-mentality"/>
-#### Fortress Mentality
+#### Fortress Mentality (bla)
 ![Easy Widespread Easy Severe](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/easy-widespread-easy-severe.png)
 
 We see the same analogy of the candy bar (fortress) running through many areas of security.  
