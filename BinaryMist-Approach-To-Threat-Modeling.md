@@ -710,6 +710,7 @@ Dynamic code analysis.
 Enforcing preconditions, postconditions and invariants in our routines.
 That's right, we can even employ this design principle in JavaScript. I wrote about DbC in a [previous post](http://blog.binarymist.net/2010/10/11/lsp-dbc-and-nets-support/#dbc) in regards to usage in .Net.  
 In JavaScript, I believe the DbC principle is even more important as part of adding discipline and keeping us on the straight and narrow. I believe DbC is the principle that helps us achieve the [Liskov Substitution Principle](http://blog.binarymist.net/2010/10/11/lsp-dbc-and-nets-support/#lsp), which is the 'L' in the SOLID design mnemonic. These are the offerings I've noticed:
+
 1. [ristretto-js](https://code.google.com/p/ristretto-js/w/list)
 2. [contract-js on NPM](https://www.npmjs.com/package/contracts-js)
  * [contract.js at home](http://www.contractsjs.org/)
@@ -807,6 +808,7 @@ for Enterprise Requirements](http://www.sans.org/reading-room/whitepapers/awaren
 For NodeJS developers: Keep your eye on the [nodesecurity advisories](https://nodesecurity.io/advisories)
 
 Leverage [**RetireJS**](https://github.com/RetireJS/retire.js) to help you work out JavaScript libraries with known vulnerabilities. RetireJS has:
+
 1. A command line scanner. Excellent for builds. Include it in one of your build definitions and let it do the work for you.
 2. A Chrome extension
 3. A Grunt plugin
