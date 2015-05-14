@@ -1,3 +1,5 @@
+For best results: To be consumed as part of the BinaryMist ltd workshop with other content supplied.
+
 Target Audience:
 * Software Architects
 * Software Developers/Engineers
@@ -229,6 +231,8 @@ You can then use your ranking as input to the Countermeasures step. Thus helping
 <a name="iot"/>
 ![10,000' view of IoT Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000IoT.gif)
 
+Bruce Schneier has good [insight](http://www.networkworld.com/article/2909212/security0/schneier-on-really-bad-iot-security-it-s-going-to-come-crashing-down.html) on the problems to come I believe.
+
 _Todo_
 <!--- Mobile -->
 <a name="mobile"/>
@@ -379,14 +383,89 @@ The following books have been influential for me and the above content should re
 <a name="cloud"/>
 ![10,000' view of Cloud and In-house Cloud Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000Cloud.gif)
 
-See [VPS](#vps), as it's similar enough for intents and purposes.
+See [VPS](#vps), as it has a lot of similarities due to the fact that in many cases your VPS may be one someone elses hardware and in their control.
 
+### 1. SSM Asset Identification
+Take results from [higher level Asset Identification](#1-ssm-asset-identification). Remove any that are not applicable. Add any newly discovered.
+
+<a name="cloud-identify-risks"/>
+### 2. SSM Identify Risks
+Go through same process as we did at the [top level](#2-ssm-identify-risks), but for your VPS(s).
+
+The following is an excellent set of ten must-answer questions from [DarkReading](http://www.darkreading.com/) to throw at your CSP as part of your threat modelling before (or even after) you sign their service agreement.  
+Most of these questions were already part of my [Cloud vs In-house talk](http://blog.binarymist.net/presentations-publications/#does-your-cloud-solution-look-like-a-mushroom) at Saturn before I saw them. I'd recommend using these as a basis for identifying risks that may be important for you to consider. Then you should be well armed to come up with countermeasures.
+
+#### Do You Keep a Signed Audit Trail of Which Users Performed What Actions When, Both Through Your UI & API?
+"_It's important to help protect against both mistaken and malicious actions when users know there is an audit trail, they will act with greater potential to detail, and also be dissuaded from using the platform as a vehicle for an attack. Having an audit trail is also helpful for troubleshooting purposes and root cause analysis._"
+
+-- Bernard Sanders, CTO, CloudBolt Software
+
+#### What is My Role & Your Role in the Protection of My Data?
+"_Understanding that enterprises have to play a critical role in protecting their own data and how that data is accessed, even if leveraging a cloud provider, is critical for risk management. Most cloud providers will require a shared responsibility for security and enterprises cannot assume the provider is liable for data breaches._"
+
+-- Rehan Jalil, CEO, Elastica
+
+#### Do You Encrypt All Data Transmissions, Including All Server-To-Server Data Transmissions, Within Data Centers?
+"_Security is only as strong as the weakest link. While it is very common to encrypt the traffic between the customer and the service provider in order to ensure integrity and confidentiality, it is less common for service providers to encrypt intra-server communications within the companies own perimeter. Too often attackers are able to exploit this type of weakness once a single breach in the perimeter has occurred._"
+
+-- Paul Hill, senior consultant, SystemExperts
+
+#### What Access do You Provide to Logs?
+"_As simple as it sounds, access to logs should be one of the top concerns when evaluating providers. End users are not going to get the rich log information set that they would get from the server in their data center as they will get from a cloud provider and the organization must carefully consider what information they will and will not obtain from the provider. While some information may not be relevant to the organization, it is possible that other critical pieces might not be revealed and if necessary the organization should try to negotiate relevant log access early on._"
+
+-- Rob Ayoub, research director, NSS Labs
+
+#### What is Your Termination or 'Exit Process' for Ensuring Successful Transition from your Services to an Alternative Offering?
+"_Let’s face it. Not all relationships can last forever. That said, companies need to review how to gracefully and effectively exit a relationship with a cloud provider. It’s important for organizations to have the following included in their contract with their cloud provider:_
+
+* _How the provider will assist with the transition, including providing the company’s data back to them or a third party in an effective manner._
+
+* _What the provider’s destruction or electronic shredding policies are so the company can have evidence that its data is no longer resident on the provider’s systems and, therefore, not subject to attack or e-discovery._
+
+* _That the provider has independent third parties that review and certify the efficacy of their exit procedures._"
+
+-- Renee Guttmann, vice president, Office of the CISO, Accuvant
+
+
+#### Where do Your Servers, Processes, & Data Physically Reside?
+"_Although cloud computing is often promoted as a borderless construct, cloud providers must house all of your organization’s processes and data in real countries, which have varying legal requirements for data privacy and security. Be aware of the requirements of both your home country and the country where your assets will be hosted._"
+
+-- Stephen Ellis, manager, iSIGHT Partners
+
+#### Who Can View Enterprise Data in the Cloud?
+"_Just like in an internal data center, there will be support staff who will maintain the cloud provider infrastructure. Understand which of these personnel can see your data. What internal controls are in place to prevent unauthorized viewing, copying or emailing of customer information?_"
+
+-- Danelle Au, vice president of strategy, Adallom
+
+#### What is Your Service Level Agreement (SLA) for Uptime?
+"_Many providers offer a 99.9% uptime, which equates to nearly 45 minutes of unscheduled downtime per month. Even when the SLA is breached, a 'credit' issued to your account is only a percentage of the monthly fee - not anywhere near to the downtime cost to your business. Selecting a cloud provider that offers the right uptime guarantee is critical in finding the right solution for your specific company’s needs._"
+
+-- Nick Zeigler, senior cloud architect, All Covered, a division of Konica Minolta Business Solutions
+
+#### Do you have ISO27001:2013 Certification? & if you do, What is Within its Scope?
+"_This question is aimed at finding out if a cloud provider has achieved a recognized information security standard and if their entire business is within the scope of the certification—in other words, their business systems and operations, and operational platforms, rather than just one or the other._"
+
+-- Orlando Scott-Cowley, cyber security specialist, Mimecast
+
+#### Do You Allow Customers to Perform Scheduled Penetration Tests of Either the Production Environment or a Designated Testing Environment?
+"_Penetration testing is a common method used by companies to ensure their systems are well defended from attacks. Cloud service providers that allow customers to perform such testing are willing to be transparent about their security practices and also likely to be confident that their systems are well secured._"
+
+--Paul Hill, senior consultant, SystemExperts
+
+### 3. SSM Countermeasures
+Once you have sprung the questions from above on your service provider, you will have a good set of answers that have feed into the process of [Identifying Risks](#cloud-identify-risks). Once you have defined the risks, the countermeasures will emerge
+
+### 4. SSM Risks that Solution Causes
+> Are there any? If so what are they?
+
+### 5. SSM Costs and Trade-offs
+> An exercise for the reader. What are they?
 
 <!--- VPS -->
 <a name="vps"/>
-![10,000' view of VPS Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000VPS.gif)
+[![10,000' view of VPS Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000VPS.gif)](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/)
 
-I usually advocate bringing VPS(s) in-house where you have control.
+I usually advocate bringing VPS(s) [in-house](http://blog.binarymist.net/2014/11/29/journey-to-self-hosting/) where you have control.
 
 ### 1. SSM Asset Identification
 Take results from [higher level Asset Identification](#1-ssm-asset-identification). Remove any that are not applicable. Add any newly discovered.
@@ -394,12 +473,18 @@ Take results from [higher level Asset Identification](#1-ssm-asset-identificatio
 ### 2. SSM Identify Risks
 Go through same process as we did at the [top level](#2-ssm-identify-risks), but for your VPS(s).
 * [MS Host Threats and Countermeasures](https://msdn.microsoft.com/en-us/library/ff648641.aspx#c02618429_007)
+* [MS Securing Your Web Server](https://msdn.microsoft.com/en-us/library/ff648653.aspx) This is Windows specific, but does offer some insight into technology agnostic risks and countermeasures.
+* [MS Securing Your Application Server](https://msdn.microsoft.com/en-us/library/ff648657.aspx) As above, Microsoft specific, but does provide some ideas for vendor agnostic concepts
+
+<a name="vps-identify-risks-forfeit-control-thus-security"/>
+#### Forfeit Control thus Security
+![Average WideSpread Average Severe](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/average-widespread-average-severe.png)
 
 In terms of security, unless your provider is [Swiss](http://www.computerweekly.com/news/2240187513/Is-Switzerland-turning-into-a-cloud-haven-in-the-wake-of-Prism-scandal), you give up so much when you forfeit your system(s) to an external provider. I cover this in my talk ["Does Your Cloud Solution Look Like a Mushroom"](http://blog.binarymist.net/presentations-publications/#does-your-cloud-solution-look-like-a-mushroom).
 
 * If you don't own your VPS(s), you will have very limited security, visibility and control over the infrastructure.
 * Limited (at best) visibility into any hardening process your CSP takes. Essentially you "Get what you're given".
-* Cloud and hosting providers are in many cases forced by governments and other agencies to give up your secrets. It's very common place now and you may not even know it’s happened. Swiss providers may be the exception here.
+* Cloud and hosting providers are in many cases forced by governments and other agencies to give up your secrets. It's very common place now and you may not even know that it has happened. Swiss providers may be the exception here.
 * What control do you have that if you're data in the cloud has been compromised you actually know about it and can invoke your incident response team(s) and procedures?
 * Cloud and hosting providers are readily giving up your secrets to government organisations and the highest bidders. In many cases you won't know about it.
 * Your provider may go out of business and you may get little notice of this.
@@ -407,13 +492,97 @@ In terms of security, unless your provider is [Swiss](http://www.computerweekly.
 * \> distribution = > attack surface. Where is your data? Where are your VM images running from? Further distributed on iSCSI targets? Where are the targets?
 * Your provider knows little (at best) about your domain, how you operate, or what you have running on their system(s). How are they supposed to protect you if they have no knowledge of your domain?
 
+<a name="vps-identify-risks-system-compromise"/>
+#### System Compromise
+
+This is pretty much a blanket heading. It really needs to be broken down more.  
+_Todo_
+
 ### 3. SSM Countermeasures
 * [MS Host Threats and Countermeasures](https://msdn.microsoft.com/en-us/library/ff648641.aspx#c02618429_007)
+* [MS Securing Your Web Server](https://msdn.microsoft.com/en-us/library/ff648653.aspx) This is Microsoft specific, but does offer some insight into technology agnostic risks and countermeasures
+* [MS Securing Your Application Server](https://msdn.microsoft.com/en-us/library/ff648657.aspx) As above, Microsoft specific, but does provide some ideas for vendor agnostic concepts
 
-Bringing your VPS(s) in-house provides all the flexibility/power required to mitigate just about all the risks due to outsourcing to a cloud or hosting provider. Cloud offerings are often more expensive in monetary terms for medium to large environment.
+<a name="vps-countermeasures-forfeit-control-thus-security"/>
+#### Forfeit Control thus Security
+![Average WideSpread Average Severe](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionEASY.png)
+
+Bringing your VPS(s) in-house provides all the flexibility/power required to mitigate just about all the risks due to outsourcing to a cloud or hosting provider. Cloud offerings are often more expensive in monetary terms for medium to large environments.
+
+#### Minimise Attack Surface by [Granular Partitioning](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#partitioning)
+![Average](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionAVERAGE.png)
+
+By creating many partitions and [applying the least privileges](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#lock-down-the-mounting-of-partitions) necessary to each in order to be useful, you're making it difficult for an attacker to carry out many malicious activities that they would otherwise be able to. This is where you play with your `/etc/fstab`
+
+This is a similar concept to tightly [constraining](http://blog.binarymist.net/2012/11/04/sanitising-user-input-from-browser-part-1/#minimising-the-attack-surface) input fields to only be able to accept structured data (names (alpha only) dates, social security numbers, zip codes, e-mail addresses, etc) rather than just leaving the input wide open to be able to enter any text.
 
 
-_Todo_: Populate from my cloud talk based on own infrastructure
+
+#### Minimise Attack Surface by Installing [Only what you Need](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#continuing-with-the-install)
+![VeryEasy](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionVERYEASY.png)
+
+This pretty much goes without saying I think, unless you're setting up a Windows server with "all the stuff" that you have no control over. Which is why I prefer UNIX based servers. I have all the control. If anything goes wrong, it's usually my own fault.
+
+#### Review Password Strategies
+![Easy](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionEASY.png)
+
+Make sure passwords are encrypted with an algorithm that will stand up to the types of attacks you anticipate. Details [here](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#passwords). 
+
+#### Disable Remote Root Logins
+![VeryEasy](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionVERYEASY.png)
+
+There are a handful of files to check & modify for [disabling root logins](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#disable-remote-root-logins).
+
+#### [Harden SSH](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#ssh)
+![VeryEasy](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionVERYEASY.png)
+
+There are a bunch of things you can do to minimise SSH being used as an attack vector.  
+Use Key-pairs, Long pass-phrases. Appropriate changes to `sshd_config` file.  
+AllowUsers.  
+Specify Host(s).  
+Consider non default port below 1025 that only root can bind to in order to stop the sshd being swapped.
+
+#### [Disable Boot Options](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#disable-boot-options)
+![VeryEasy](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionVERYEASY.png)
+
+Just another attack vector that should be removed
+
+#### Disable, Remove Services. Harden what's left
+![Easy](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionEASY.png)
+
+There are often a few services you can [disable](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#disable-services-we-dont-need) even on a bare bones Debian install and some that are just easier to [remove](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#remove-services). Then go through the process of [hardening](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#secure-services) what's left. Make sure you test before and after each service you attack. Watch the port being open/closed, etc.
+
+#### [Schedule Backups](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#scheduled-backups)
+![Easy](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionEASY.png)
+
+and make sure you can restore from them. Yes it's extra work, but work that will be invaluable if those backups don't restore.  
+Also consider setting up automatic updates.
+
+#### Host Intrusion Detection Systems (HIDS)
+![Average](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionAVERAGE.png)
+
+I recently performed an [in-depth evaluation](http://blog.binarymist.net/2015/05/30/evaluation-of-host-intrusion-detection-systems-hids/) of a couple of HIDS. The choice of which candidates to take into the second round came from my [initial evaluation](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#hids). 
+
+#### Logging and Alerting
+![Average](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionAVERAGE.png)
+
+I recently performed an [in-depth evaluation](http://blog.binarymist.net/2015/04/25/web-server-log-management/) of a small collection of logging and alerting offerings. The choice of which candidates to take into the second round came from my [initial evaluation](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#logging-alerting-and-monitoring).
+
+It's very important to make sure you have reliable and all-encompassing logging to an off-site location. This way attackers will have to also compromise that location in order to effectively [cover their tracks](http://www.win.tue.nl/~aeb/linux/hh/hh-13.html).
+
+#### Monitoring
+![Average](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionAVERAGE.png)
+
+I recently performed an [in-depth evaluation](http://blog.binarymist.net/2015/06/27/keeping-your-nodejs-web-app-running-on-production-linux/#the-following-are-better-suited-to-monitoring) of a collection of tools that one of their responsibilities was monitoring and performing actions on your processes and applications.
+1. Supervisor [evaluation](http://blog.binarymist.net/2015/06/27/keeping-your-nodejs-web-app-running-on-production-linux/#supervisor)
+2. Monit [evaluation](http://blog.binarymist.net/2015/06/27/keeping-your-nodejs-web-app-running-on-production-linux/#monit)
+ * [Deep dive](http://blog.binarymist.net/2015/06/27/keeping-your-nodejs-web-app-running-on-production-linux/#getting-started-with-monit) into Monit. What happens if the process we use to monitor stops working? [Keep Monit Alive](http://blog.binarymist.net/2015/06/27/keeping-your-nodejs-web-app-running-on-production-linux/#keep-monit-alive)
+3. Passenger [evaluation](http://blog.binarymist.net/2015/06/27/keeping-your-nodejs-web-app-running-on-production-linux/#passenger)
+
+#### Host Firewall
+![Easy](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionEASY.png)
+
+[This](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#fire-walling) is one of the last things you should look at. In fact, it's not really needed if you've taking the time to remove unnecessary services and harden what's left. If you use a host firewall keep your set of rules to a minimum to reduce confusion and increase legibility. Maintain both ingress & egress.
 
 ### 4. SSM Risks that Solution Causes
 > Are there any? If so what are they?
@@ -439,12 +608,31 @@ Go through same process as we did at the [top level](#2-ssm-identify-risks), but
 * [MS Network Threats and Countermeasures](https://msdn.microsoft.com/en-us/library/ff648641.aspx#c02618429_006)
 * For infrastructure scanning use OpenVAS which is a free fork from Nessus after the tool went proprietary in 2005. _Todo_
 * Discuss common network vulnerabilities and mitigations. _Todo_  
-  NID/PS's, Routing configurations, all my documented
+   Routing configurations, all my documented
 * [MiTM with ARP spoofing](http://blog.binarymist.net/2015/04/25/web-server-log-management/#mitm) _Todo_  
   [With TLS](http://frishit.com/tag/ettercap/) + provide [mitigations](http://www.jaringankita.com/blog/defense-arp-spoofing)
 
 ### 3. SSM Countermeasures
 * [MS Network Threats and Countermeasures](https://msdn.microsoft.com/en-us/library/ff648641.aspx#c02618429_006)
+
+#### Network Intrusion Detection Systems (NIDS)
+Similar to [HIDS](#host-intrusion-detection-systems-hids) but acting as a network spy with its network interface (NIC) in promiscuous mode, capturing all traffic crossing the specific network segment that the NIDS is on.
+
+As HIDS, NIDS also operate with signatures.
+1. String signatures look like known attack strings or sub-strings. "_For example, such a string signature in UNIX can be "cat "+ +" > /.rhosts" , which if executed, can cause the system to become extremely vulnerable to network attack._" 
+2. Port: "_Port signatures commonly probes for the connection setup attempts to well known, and frequently attacked ports. Obvious examples include telnet (TCP port 23), FTP (TCP port 21/20), SUNRPC (TCP/UDP port 111), and IMAP (TCP port 143). If these ports aren't being used by the site at a point in time, then the incoming packets directed to these ports are considered suspicious._"
+3. Header condition: "_Header signatures are designed to watch for dangerous or illegitimate combinations in packet headers fields. The most famous example is Winnuke, in which a packet's port field is NetBIOS port and one of the Urgent pointer, or Out Of Band pointer is set. In earlier version of Windows, this resulted in the "blue screen of death". Another well known such header signature is a TCP packet header in which both the SYN and FIN flags are set. This signifies that the requestor is attempting to start and stop a connection simultaneously._"
+
+Quotes from the excellent [Survey of Current Network Intrusion Detection Techniques](http://www1.cse.wustl.edu/~jain/cse571-07/ftp/ids/index.html)
+
+Some NIDS go further to not only detect but prevent. They are know as Network Intrusion Prevention Systems NIPS.
+
+It's a good idea to have both Host and Network IDS/IPS in place at a minimum. I personally like to have more than one tool doing the same job but with different areas of strength covering the weaker areas of its sibling. An example of this is with HIDS. Having one HIDS on the system it's protecting and another somewhere else on the network or even on another network completely looking into the host and performing its checks. This makes discoverability difficult for an attacker.
+
+#### Network Firewall/Router
+I don't trust commercial proprietary routers. I've seen too many vulnerabilities in them to take them seriously for any network I have control of. Yes open source hardware and software routers can and do have vulnerabilities, but they can be patched. There are a few good choices here. Some of which also come with enterprise support if you want it. This means the software and the hardware, if you choose to obtain the hardware as well is open to inspection. The vendor also supplies regular firmware updates which is crucial for there to be any hope of having a system that in some way resembles a device that places a priority on your networks security.
+
+Most closed routers suffer from the [same problems](https://securityevaluators.com/knowledge/case_studies/routers/soho_service_hacks.php) I illustrate on my blog. They have active unsecured services that have little to nothing to do with routing and in many cases, you can not [Disable](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#disable-services-we-dont-need), [Remove](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#remove-services), or [Harden](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#secure-services) them.
 
 ### 4. SSM Risks that Solution Causes
 > Are there any? If so what are they?
@@ -465,6 +653,10 @@ _Todo_
 
 Let's look at some of the practices we can use as developers to lift the level of security within our software.
 
+#### Architecture
+
+<br>
+
 #### Security Test-Driven Development (STDD)
 
 ![red green refactor](BinaryMist-Approach-To-Threat-Modeling-Assets/red_green_refactor.jpg)
@@ -472,20 +664,56 @@ Let's look at some of the practices we can use as developers to lift the level o
 What's so good about STDD and SBDD (B's Behaviour) is that it roles up Specifications, Design, Implementation and Verification all into one process. Driving development with tests is not about testing right? It's about creating code that's testable. Testable code is inherently well designed and gives us the ability to reason about the state at any given time.  
 OpenSSL Heartbleed and Apples Goto Fail could have been prevented if (S)TDD was used. Check out Mike Bland's [excellent study and POC](http://martinfowler.com/articles/testing-culture.html).
 
-You're chosen BDD framework of choice (language specific), putting legs to your test conditions with automatible "Given, When, Then's".
+You're chosen BDD framework of choice (language specific), putting legs to your test conditions with automatable "Given, When, Thens".
 
 Selenium 2 (WebDriver) for UI tests.
 
-OWASP ZAP API
+[OWASP ZAP API](https://www.owasp.org/index.php/OWASP_Zed_Attack_Proxy_Project). Comes [pre-installed on Kali](http://blog.binarymist.net/2014/03/29/up-and-running-with-kali-linux-and-friends/#zap) Linux
 
 _Todo_: Lets show how this is done.
 
+http://www.continuumsecurity.net/services.html#testing
+
+[BSIMM Security Testing](https://www.bsimm.com/online/ssdl/st/)
+
+
+
 #### Code Review
 
-https://github.com/RetireJS/retire.js
-http://retire.insecurity.today/
+[Coding standards and conventions](http://blog.binarymist.net/2012/12/19/javascript-coding-standards-and-guidelines/) to help remove some of the "wild west" attitudes and behaviours.
+   Decide how you're going to do things before you do them. Making sure whole team is on the same page.
 
+Automated and manual approaches.
 
+[BSIMM Code Review](https://www.bsimm.com/online/ssdl/cr/)
+
+#### Techniques for Asserting Discipline
+
+JavaScript is an inherently flexible and undisciplined language. This quality is a double edged sword. It provides us with extreme power and also allows us to slaughter ourselves. Discipline is very much needed in order to stay safe and be able to reason about our applications as they grow larger.
+
+I've been involved in many JavaScript project rescue missions where a development team can no longer understand what the monster they have created is doing, what state it is in and why? In almost all occasions, the developers on the team do not have a deep understanding of the language and often of any language. Because of this I always try and push the fact that JavaScript developers must do everything they can to understand the language. In most cases this means taking their learning home and getting intimate with JavaScripts beauty.
+
+Because of the distinct lack of discipline within JavaScript (unlike most other languages) I try and bring as much understanding around techniques that can help impose the extra rigour where and when it's needed. The beautiful thing about JavaScript is that when you really need to do something unconventional, you can, but I like to weigh up the trade-offs of either approach.
+
+Static code analysis. What do we have here and how much does it help?
+   What offerings do we currently have at our disposal and how much do they help us?
+   I'll walk through some of the offerings that provide insight into where our code is falling short and ideas on how we can improve the code.
+   Techniques and tools to assist with automating
+   (https://wiki.mozilla.org/Security/B2G/JavaScript_code_analysis)
+   (JSPrime: https://www.youtube.com/watch?v=Vk5SPGpqiLc)
+Dynamic code analysis.
+
+##### Desing by Contract (DbC)
+
+Enforcing preconditions, postconditions and invariants in our routines.
+That's right, we can even employ this design principle in JavaScript. I wrote about DbC in a [previous post](http://blog.binarymist.net/2010/10/11/lsp-dbc-and-nets-support/#dbc) in regards to usage in .Net.  
+In JavaScript, I believe the DbC principle is even more important as part of adding discipline and keeping us on the straight and narrow. I believe DbC is the principle that helps us achieve the [Liskov Substitution Principle](http://blog.binarymist.net/2010/10/11/lsp-dbc-and-nets-support/#lsp), which is the 'L' in the SOLID design mnemonic. These are the offerings I've noticed:
+1. [ristretto-js](https://code.google.com/p/ristretto-js/w/list)
+2. [contract-js on NPM](https://www.npmjs.com/package/contracts-js)
+ * [contract.js at home](http://www.contractsjs.org/)
+3. [contractual on NPM](https://www.npmjs.com/package/contractual)
+
+In many cases you can implement your cross cutting code contracts using AOP. This gets it out of your code, so that it's not in your face.
       
 #### Hand-crafted Penetration Testing
 
@@ -503,38 +731,88 @@ Go through same process as we did at the [top level](#2-ssm-identify-risks), but
 * [MS Application Threats and Countermeasures](https://msdn.microsoft.com/en-us/library/ff648641.aspx#c02618429_008)
 * WebRTC _Todo_ http://blog.beefproject.com/2015/01/hooked-browser-meshed-networks-with.html  
   http://blog.beefproject.com/2015/01/hooked-browser-meshed-networks-with_26.html
-* SQLi: One of the simplest and quickest vulnerabilities to fix, yet it's still top of the hit lists.  
+* SQLi:
+
+![Hands On Hack](BinaryMist-Approach-To-Threat-Modeling-Assets/HandsOnHack.png)
+
+ One of the simplest and quickest vulnerabilities to fix, yet it's still top of the hit lists.  
   _Todo_: Lets hammer this home some more.
 
-<a name="web-application-identify-risks-consuming-open-source"/>
-#### Consuming Open Source
+<a name="web-application-identify-risks-consuming-free-and-open-source"/>
+#### Consuming Free and Open Source
+![Average WideSpread Difficult Moderate](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/average-widespread-difficult-moderate.png)
 
-This is where A9 (Using Components with Known Vulnerabilities) of the 2013 OWASP Top 10 comes in.
-Governance around which open source libraries you can use.  
-Legal review: checking licenses, scanning the code for vulns, manual code review.  
-Should be a list containing all the libraries you can use. If not on the list, make request and it should go through the same process.  
-Once the libraries are in your product they should become as part of your own code so that they get the same rigor over them as any of your other code.  
-There needs to be automated validation that runs over the code base to check that nothing that's not on the approved list is included.  
-Dibbe Edwards [discusses](https://soundcloud.com/owasp-podcast/dibbe-edwards-devops-and-open-source-at-ibm) how they do it at IBM.  
+This is where [A9 (Using Components with Known Vulnerabilities)](https://www.owasp.org/index.php/Top_10_2013-A9-Using_Components_with_Known_Vulnerabilities) of the 2013 OWASP Top 10 comes in.
 
+We are consuming far more free and open source libraries than we have ever before. Much of the code we're pulling into out projects is never intentionally used, but is still adding surface area for attack. Much of it:
+* Is not tested (for what it should do and what it shouldn't do)
+* Is not reviewed evaluated
+* Is created by amateurs that could and do include vulnerabilities
+* Does not undergo the same requirement analysis, defining the scope, acceptance criteria, test conditions and sign off by a development team and product owner.
+
+Many vulnerabilities can hide in these external dependencies. It's not just one attack vector anymore, it provides the opportunity for many vulnerabilities to be sitting waiting to be exploited. If you don't find and deal with them, I can assure you, someone else will.
+
+See Justin Searls [talk](http://blog.testdouble.com/posts/2014-12-02-the-social-coding-contract.html) on consuming all the open source.
 
 ### 3. SSM Countermeasures
-* For NodeJS developers: Keep your eye on the [nodesecurity advisories](https://nodesecurity.io/advisories)
+
 * Sanitising User Input _Todo_:
 * Untrusted Crypto (Web Crypto API). Is this really a good idea? _Todo_
  * https://www.hackinparis.com/node/309
  * http://tonyarcieri.com/whats-wrong-with-webcrypto
-* AppSensor: Refer to presentation slide
+
 * [Defeating XSS with CSP](http://www.slideshare.net/fmarier/owaspnzday2012): _Todo_
 * Subresource Integrity. Also check the http://www.w3.org/TR/SRI/ _Todo_
 * HTTP Strict Transport Security Preload _Todo_
 
 * [MS Application Threats and Countermeasures](https://msdn.microsoft.com/en-us/library/ff648641.aspx#c02618429_008)
-* WAF's _Todo_: Take from blog posts + etc.
+* [Web Application Firewall (WAF)](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#wafs).  
+WAFs are similar to Intrusion Prevention Systems except they operate at the [Application Layer](http://en.wikipedia.org/wiki/Application_layer)(HTTP), Layer 7 of the [OSI model](http://en.wikipedia.org/wiki/OSI_model). So they understand the concerns of your web application at a technical level. WAFs protect your application against the likes of XSS, CSRF, SQLi, [Local File Inclusion (LFI)](https://www.owasp.org/index.php/Testing_for_Local_File_Inclusion), session hijacking, invalid requests (requests to things that don't exist (think 404)). WAFs sit in-line between a gateway and the web application. They run as a proxy. Either on the physical web server or on another network node, but only the traffic directed to the web application is inspected, where as an IDS/IPS inspects all network traffic passed through it's interfaces. WAFs use signatures that look like specific vulnerabilities to compare the network traffic targeting the web application and apply the associated rule(s) when matches are detected. Although not only limited to dealing with known signatures, some WAFs can detect and prevent attacks they haven't seen before like responses containing larger than specified payloads.
 
-<a name="web-application-countermeasures-consuming-open-source"/>
-#### Consuming Open Source
-Leverage RetireJS
+ 1. [Fusker](https://www.npmjs.com/package/fusker). Not sure if this is still actively maintained. At this point, there hasn't been any recent commits for about three years, but it does look like the best offering we have at this stage for NodeJS. So if your looking to help a security project out...
+ 2. [express-waf](https://www.npmjs.com/package/express-waf) has recent commits, but there is only a single developer working on it when I checked.
+ 3. [AppSensor](http://appsensor.org/) brings detection -> prevention to your domain level. The project defines a conceptual framework and methodology that offers prescriptive guidance to implement intrusion detection and automated response into your application. Providing attack awareness baked in, with real-time defences.  
+ Most applications today just take attacks & fall over. I've heard so many times we want our applications to fail securely when they get bad input.
+ Screw that. We don't want our applications being bullied and failing securely. We want them to not fail at all in production, but rather defend themselves.
+
+   AppSensor provides > 50 (signature based) detection points.
+Provides guidance on how to respond once attack identified.  
+Possible actions include:
+logging out the user,
+locking the account or notifying an administrator,
+more than a dozen response actions are described.
+
+
+
+
+<a name="web-application-countermeasures-consuming-free-and-open-source"/>
+#### Consuming Free and Open Source
+![Easy](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionEASY.png)
+
+Dibbe Edwards [discusses](https://soundcloud.com/owasp-podcast/dibbe-edwards-devops-and-open-source-at-ibm) some excellent initiatives on how they do it at IBM. I'll attempt to paraphrase some of them here:
+
+* Implement process and governance around which open source libraries you can use
+* Legal review: checking licenses
+* Scanning the code for vulnerabilities, manual and automated code review
+* Maintain a list containing all the libraries that have been approved for use.  
+If not on the list, make request and it should go through the same process.
+* Once the libraries are in your product they should become as part of your own code so that they get the same rigour over them as any of your other code written in-house.  
+* There needs to be automated process that runs over the code base to check that nothing that's not on the approved list is included.
+
+There's an excellent paper by the SANS Institute on [Security Concerns in Using Open Source Software
+for Enterprise Requirements](http://www.sans.org/reading-room/whitepapers/awareness/security-concerns-open-source-software-enterprise-requirements-1305) that is well worth a read. It confirms what the likes of IBM are doing in regards to their consumption of free and open source libraries
+
+For NodeJS developers: Keep your eye on the [nodesecurity advisories](https://nodesecurity.io/advisories)
+
+Leverage [**RetireJS**](https://github.com/RetireJS/retire.js) to help you work out JavaScript libraries with known vulnerabilities. RetireJS has:
+1. A command line scanner. Excellent for builds. Include it in one of your build definitions and let it do the work for you.
+2. A Chrome extension
+3. A Grunt plugin
+4. Burp and OWASP ZAP plugin
+
+Test your web site with the RetireJS [online tool](http://retire.insecurity.today/)
+
+For .Net developers, there is the likes of [OWASP **SafeNuGet**](https://github.com/OWASP/SafeNuGet)
 
 ### 4. SSM Risks that Solution Causes
 > Are there any? If so what are they?
