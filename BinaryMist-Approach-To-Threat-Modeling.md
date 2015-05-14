@@ -99,7 +99,7 @@ This is really dependent on the solution(s) you discover.
 * Make sure before you test that you have written permission for all the areas that your about to test, documenting what could possibly go wrong.
 * Make sure you have backups and that they work.
 * Complacency?
-* Spending too much on technological solutions and ignoring the fact that the person on the front desk can easily be tricked to reveal information an attacker needs or lower the defenses of a computer system. See the section on [People](#people).
+* Spending too much on technological solutions and ignoring the fact that the person on the front desk can easily be tricked to reveal information an attacker needs or lower the defences of a computer system. See the section on [People](#people).
 
 ### 5. SSM Costs and Trade-offs
 I'm not here to do the work for you, but rather to help you do it.
@@ -558,6 +558,7 @@ There are often a few services you can [disable](http://blog.binarymist.net/2014
 and make sure you can restore from them. Yes it's extra work, but work that will be invaluable if those backups don't restore.  
 Also consider setting up automatic updates.
 
+<a name="host-intrusion-detection-systems-hids"/>
 #### Host Intrusion Detection Systems (HIDS)
 ![Average](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionAVERAGE.png)
 
@@ -607,14 +608,159 @@ Take results from [higher level Asset Identification](#1-ssm-asset-identificatio
 ### 2. SSM Identify Risks
 Go through same process as we did at the [top level](#2-ssm-identify-risks), but for the network.
 * [MS Network Threats and Countermeasures](https://msdn.microsoft.com/en-us/library/ff648641.aspx#c02618429_006)
-* For infrastructure scanning use OpenVAS which is a free fork from Nessus after the tool went proprietary in 2005. _Todo_
-* Discuss common network vulnerabilities and mitigations. _Todo_  
-   Routing configurations, all my documented
-* [MiTM with ARP spoofing](http://blog.binarymist.net/2015/04/25/web-server-log-management/#mitm) _Todo_  
-  [With TLS](http://frishit.com/tag/ettercap/) + provide [mitigations](http://www.jaringankita.com/blog/defense-arp-spoofing)
+
+Network risks are obviously huge. I'm probably not even going to scratch the surface here at this stage. 
+
+<a name="network-identify-risks-spoofing"/>
+#### Spoofing
+
+Spoofing on a network is the act of an entity (often malicious(Mallory), [but not necessarily](http://blog.binarymist.net/2015/04/25/web-server-log-management/#mitm)) successfully masquerading/impersonating another (Bob) in order to receive information from Alice (sometimes via Eve) that should then reach Bob.
+
+The following are some of the different types of network spoofing 
+
+<a name="network-identify-risks-spoofing-ip"/>
+##### [IP](http://en.wikipedia.org/wiki/IP_address_spoofing)
+![Easy Common Average Severe](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/easy-common-average-severe.png)
+
+This is where a sending node will spoof its public IP address (not actually change its IP address) (by forging the header) to look like someone else's. When the message is received and a reply crafted, the entity creating the reply will look up its ARP table and send the reply to the impersonated entity because the MAC address is still associated with the IP address of the message it received. This sort of play is commonly used in Denial of Service (DoS) attacks, because the attacker does not need or want the response.  
+In a Distributed DoS (D-DoS) Often the attacker will impersonate the target (often a router or some server it want to be brought to its knees) and broadcast messages. The nodes that receive these messages consult their ARP tables looking up the spoofed IP address and find the targets associated MAC address and reply to it. This way the replies will be sourced from many nodes. Thus swamping the targets network interface.  
+Many load testing tools also use this technique to stress a server or application.
+
+<a name="network-identify-risks-spoofing-arp"/>
+##### ARP (Address Resolution Protocol)
+![Easy Common Average Severe](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/easy-common-average-severe.png)
+
+Taking the IP spoofing attack further. The MitM sends out ARP messages across the LAN to the target telling it that the legitimate IP address that the target associates with the MitM box has now changed to the routers IP address. This way when the target wants to send a message to say the router, it looks up its ARP table for the routers IP address in order to find its MAC address and now gets the MitM MAC address for the routers IP address, thus the targets ARP cache is said to be poisoned with the MitM MAC address. The target goes ahead and sends its messages to the MitM box which can do what ever it likes with the data. Choose to drop the message or to forward it on to the router in its original or altered state.  
+This attack only works on a LAN.  
+The attack is often used as a component of larger attacks, harvesting credentials, cookies, CSRF tokens, hijacking. Even using TLS, in many cases TLS can be [downgraded](network-identify-risks-tls-downgrade). 
+
+![Hands On Hack](BinaryMist-Approach-To-Threat-Modeling-Assets/HandsOnHack.png)
+
+* [MitM with ARP spoofing](http://blog.binarymist.net/2015/04/25/web-server-log-management/#mitm)
+* [With TLS](http://frishit.com/tag/ettercap/) + provide [mitigations](http://www.jaringankita.com/blog/defense-arp-spoofing)
+
+<a name="network-identify-risks-spoofing-dns"/>
+##### DNS
+![Difficult UnCommon Average Moderate](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/difficult-uncommon-average-severe.png)
+
+Affects any domain name lookup. That includes email.
+This type of attack could allow an intermediary to intercept and read all company emails for example. Completely destroying any competitive advantage. The victim may never know it's happened.  
+DNS spoofing refers to an end goal rather than a specific type of attack. There are many ways to spoof a name server.
+
+* Compromise the name server itself potentially through it's own vulnerabilities ([Kaminsky bug](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2008-1447) for example)
+* Poison the cache of the name server
+* Poison the cache of an upstream name server and wait for the downstream propagation
+* MitM attack
+
+[dnschef](http://www.question-defense.com/2012/12/14/dnschef-backtrack-privilege-escalation-spoofing-attacks-network-spoofing-dnschef) is a flexible spoofing tool. Would be interesting to test on the likes of Arpon and Unbound.
+
+<a name="network-identify-risks-spoofing-referrer"/>
+##### Referrer
+![Easy Common Average Moderate](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/easy-common-average-moderate.png)
+
+This comes under the [OWASP Top 10 A7 Missing Function Level Access Control](https://www.owasp.org/index.php/Top_10_2013-A7-Missing_Function_Level_Access_Control)
+
+Often websites will allow access to certain resources so long as the request was referred from a specific page defined by the `referer` header.  
+The referrer (spelled `referer`) field in HTTP requests can be intercepted and modified, so it's not a good idea to use it for authentication or authorisation.
+
+##### Caller ID
+
+<br>
+
+##### EMail Address
+
+<br>
+
+##### Website
+![Difficult Common Average Severe](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/difficult-common-average-severe.png)
+
+<!---Todo: Check out Subterfuge, mentioned in "Basic Security Testing With Kali Linux"-->
+<!---Todo: pg 160 of "The Hacker Playbook" could be worth demoing here-->
+An attacker can clone a legitimate website (with the likes of the Social Engineering Kit (SET)) and through [social engineering](#people), phishing, email spoofing or any other number of tricks coerce a victim to browse the spoofed website. Once on the spoofed website, the attacker can harvest credentials or carry out many other types of attacks against the non-suspecting user.
+
+Often a website is cloned that the victim visits regularly, which can even remove the need for social engineering, phishing, email spoofing. The victim visits the attackers cloned website due to ARP or DNS spoofing. The attacker can do any number of things at this point. Simply harvest credentials or launch many different types of attacks. For example Subterfuge to run a plethora of attacks against the victims browser through the likes of the Metasploit Browser AutoPwn module. If >0 attacks are successful, the attacker will usually get a remote command shell to the victims system. Then simply forward them onto the legitimate website without them even being aware of the attack.
+
+<a name="network-identify-risks-tls-downgrade"/>
+#### TLS Downgrade
+
+<a name="network-identify-risks-firewall-router"/>
+#### Firewall/Router
+
+Routing Configurations
+_Todo_
+
+
+
 
 ### 3. SSM Countermeasures
+
 * [MS Network Threats and Countermeasures](https://msdn.microsoft.com/en-us/library/ff648641.aspx#c02618429_006)
+
+<a name="network-countermeasures-spoofing"/>
+#### Spoofing
+
+<br>
+
+<a name="network-countermeasures-spoofing-ip"/>
+##### IP
+![Difficult](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionDIFFICULT.png)
+
+Filter incoming packets (ingress) that appear to come from an internal IP address at your perimeter.  
+Filter outgoing packets (egress) that appear to originate from an invalid local IP address.  
+Not relying on IP source address's for authentication (AKA trust relationships). I've seen this on quite a few occasions when I was younger and it didn't feel right, but I couldn't put my finger on why? Now it's obvious.
+
+<a name="network-countermeasures-spoofing-arp"/>
+##### ARP (Address Resolution Protocol)
+![Average](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionAVERAGE.png)
+
+Use spoofing detection software.  
+As ARP poisoning is quite noisy. The attacker continually sends [ARP packets](http://en.wikipedia.org/wiki/Address_Resolution_Protocol), IDS can detect and flag it. Then an IPS can deal with it.
+
+Tools such as free and open source [ArpON (ARP handler inspection)](http://arpon.sourceforge.net/) do the whole job plus a lot more.  
+There's also [ArpWatch](http://linux.die.net/man/8/arpwatch) and others.
+
+<a name="network-countermeasures-spoofing-dns"/>
+##### DNS
+![Average](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionAVERAGE.png)
+
+Many cache poisoning attacks can be prevented on DNS servers by being less trusting of the information passed to them by other DNS servers, and ignoring any DNS records passed back which are not directly relevant to the query.  
+DNS cache poisoning
+Origin authentication of DNS data
+Data integrity
+Authenticated denial of existence
+
+[DNS Security Extensions](http://www.dnssec.net/) does this for us. You'll probably need to configure it though on your name server(s). I did. Make sure your [Name Server](http://www.dnssec.net/software) supports DNSSEC.
+
+<a name="network-countermeasures-spoofing-referrer"/>
+##### Referrer
+![Easy](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionEASY.png)
+
+Deny all access by default. Require explicit grants to specific roles for access to every function. Implement checks in the controller and possibly the business logic also (defence in depth). Never trust the fact that certain resources appear to be hidden so a user wont be able to access them. 
+
+Check the [OWASP Failure to Restrict URL Access](https://www.owasp.org/index.php/Top_10_2007-Failure_to_Restrict_URL_Access) for countermeasures and the [Guide to Authorisation](https://www.owasp.org/index.php/Guide_to_Authorization).
+
+<a name="network-countermeasures-spoofing-caller-id"/>
+##### Caller ID
+
+<br>
+
+<a name="network-countermeasures-spoofing-email-address"/>
+##### EMail Address
+
+<br>
+
+<a name="network-countermeasures-spoofing-website"/>
+##### Website
+![Average](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionAVERAGE.png)
+
+There's nothing to stop someone cloning and hosting a website. The vital part to getting someone to visit an attackers illegitimate website is to either social engineer them to visit it, or just clone a website that you know they are likely to visit. An Intranet at your work place for example. Then you will need to carry out ARP and/or DNS spoofing. Again
+tools such as free and open source [ArpON (ARP handler inspection)](http://arpon.sourceforge.net/) cover website spoofing and a lot more.
+
+
+<a name="network-countermeasures-tls-downgrade"/>
+#### TLS Downgrade
+
+<br>
 
 #### Network Intrusion Detection Systems (NIDS)
 Similar to [HIDS](#host-intrusion-detection-systems-hids) but acting as a network spy with its network interface (NIC) in promiscuous mode, capturing all traffic crossing the specific network segment that the NIDS is on.
@@ -631,10 +777,15 @@ Some NIDS go further to not only detect but prevent. They are know as Network In
 
 It's a good idea to have both Host and Network IDS/IPS in place at a minimum. I personally like to have more than one tool doing the same job but with different areas of strength covering the weaker areas of its sibling. An example of this is with HIDS. Having one HIDS on the system it's protecting and another somewhere else on the network or even on another network completely looking into the host and performing its checks. This makes discoverability difficult for an attacker.
 
-#### Network Firewall/Router
+<a name="network-countermeasures-firewall-router"/>
+#### Firewall/Router
 I don't trust commercial proprietary routers. I've seen too many vulnerabilities in them to take them seriously for any network I have control of. Yes open source hardware and software routers can and do have vulnerabilities, but they can be patched. There are a few good choices here. Some of which also come with enterprise support if you want it. This means the software and the hardware, if you choose to obtain the hardware as well is open to inspection. The vendor also supplies regular firmware updates which is crucial for there to be any hope of having a system that in some way resembles a device that places a priority on your networks security.
 
 Most closed routers suffer from the [same problems](https://securityevaluators.com/knowledge/case_studies/routers/soho_service_hacks.php) I illustrate on my blog. They have active unsecured services that have little to nothing to do with routing and in many cases, you can not [Disable](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#disable-services-we-dont-need), [Remove](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#remove-services), or [Harden](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#secure-services) them.
+
+#### Vulnerability Scanners
+
+For infrastructure scanning use OpenVAS which is a free fork from Nessus after the tool went proprietary in 2005. _Todo_
 
 ### 4. SSM Risks that Solution Causes
 > Are there any? If so what are they?
