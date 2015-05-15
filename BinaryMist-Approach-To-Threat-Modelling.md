@@ -27,9 +27,9 @@ _At this stage a lot of the content is in an external presentation to be deliver
 
 ## Starting with the 30,000' view
 
-![30,000' view](BinaryMist-Approach-To-Threat-Modeling-Assets/30000View.gif)
+![30,000' view](BinaryMist-Approach-To-Threat-Modelling-Assets/30000View.gif)
 
-This modeling process should be performed by a collection of the following people:
+This modelling process should be performed by a collection of the following people:
  1. Deeply technical (software expert (developer/engineer)). I specifically don't mention tester(s) here, as testing is the job of the developer. The developer is responsible for delivering high quality working code every Sprint.
  2. Network expert(s)
  3. Domain expert(s) 
@@ -40,7 +40,7 @@ Having this process performed by a team brings out the best in everyone. There a
 
 ### 1. SSM Asset Identification
 * [MS 1. Identify Assets](https://msdn.microsoft.com/en-us/library/ff648644.aspx#c03618429_006)
-* [OWASP Asseets](https://www.owasp.org/index.php/Application_Threat_Modeling#Assets)
+* [OWASP Assets](https://www.owasp.org/index.php/Application_Threat_Modeling#Assets)
 
 Assets will often emerge as you progress through the following steps.
 
@@ -55,13 +55,13 @@ Assets will often emerge as you progress through the following steps.
  I also like to abstract things a bit here and think about some of the entities that could be risky to the target business.
 
 <a name="threat-agents"/>
- ![threat agents opponents](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatAgents.gif)
+ ![threat agents opponents](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatAgents.gif)
 
  Then think about some of the relationships the target business depends on...  
 How they could be leaking IP.
 
 <a name="likelihood-and-impact"/>
- ![how might your threat agents gain access](BinaryMist-Approach-To-Threat-Modeling-Assets/LikelihoodAndImpact.gif)
+ ![how might your threat agents gain access](BinaryMist-Approach-To-Threat-Modelling-Assets/LikelihoodAndImpact.gif)
 
 <a name="ms-5-document-the-threats"/>
 * [MS 5. Document the Threats](https://msdn.microsoft.com/en-us/library/ff648644.aspx#c03618429_010)
@@ -82,8 +82,8 @@ How they could be leaking IP.
  * Risk = Likelihood * Impact
 * Just as you would with any development features, create Product Backlog Items (PBI's) and order based on highest scoring risks.
 
- ![what to fix first](BinaryMist-Approach-To-Threat-Modeling-Assets/BobTheBuilder.png)
- <!---This is where the images live: https://raw.githubusercontent.com/wiki/binarymist/HolisticInfoSec-For-WebDevelopers/BinaryMist-Approach-To-Threat-Modeling-Assets/BobTheBuilder.png-->
+ ![what to fix first](BinaryMist-Approach-To-Threat-Modelling-Assets/BobTheBuilder.png)
+ <!---This is where the images live: https://raw.githubusercontent.com/wiki/binarymist/HolisticInfoSec-For-WebDevelopers/BinaryMist-Approach-To-Threat-Modelling-Assets/BobTheBuilder.png-->
 
 Keep your eye on the [vulnerability advisories](https://web.nvd.nist.gov/view/vuln/search)
 
@@ -121,7 +121,7 @@ The content in each of the following sections is going to be a little thin for s
 
 <!--- Physical -->
 <a name="physical"/>
-![10,000' view of Physical Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000Physical.gif)
+![10,000' view of Physical Security](BinaryMist-Approach-To-Threat-Modelling-Assets/10000Physical.gif)
 
 The area of physical security is often over looked, especially by technical people, although in most cases, it's the easiest and simplest to circumvent and also the easiest and simplest to mitigate.
 
@@ -133,11 +133,11 @@ You can take the same process that we did at the [top level](#2-ssm-identify-ris
 
 Many times physical security is good, but it's compromised by the people problem. My wife used to do a lot of commercial cleaning and every night she would come home with new stories about how people were the weakest link when it came to security. Most of the time when physical security is breached there actually is no security, because **people** have failed the design.
 
-I'm also a qualified carpenter and as part of my job when I was practicing was often required to break into buildings when tenants had done the runner, so I know a few things about physical security as well. Even when doors and windows are locked, their security is fairly simple to compromise without damaging anything. Funnily enough, it was seldom required to force latches, bump or pick locks. There is always a path of least resistance, the lowest hanging fruit, because people are always the weakest link in any security solution.
+I'm also a qualified carpenter and as part of my job when I was practising was often required to break into buildings when tenants had done the runner, so I know a few things about physical security as well. Even when doors and windows are locked, their security is fairly simple to compromise without damaging anything. Funnily enough, it was seldom required to force latches, bump or pick locks. There is always a path of least resistance, the lowest hanging fruit, because people are always the weakest link in any security solution.
 
 <a name="physical-identify-risks-fortress-mentality"/>
 #### Fortress Mentality
-![Easy Widespread Easy Severe](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/easy-widespread-easy-severe.png)
+![Easy Widespread Easy Severe](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/easy-widespread-easy-severe.png)
 
 We see the same analogy of the candy bar (fortress) running through many areas of security.  
 “_Many organizations still adopt a fortress mentality, where everyone on the outside is bad and stuff on the inside is less dangerous_,” said Brian Krebs, author of the Krebs on Security blog. “_Years of experience has taught us that the biggest problems often stem from the fact that once something gets through the outer defenses, it’s often a cakewalk to move around the internal network unimpeded._”  
@@ -145,25 +145,25 @@ We not only see this principle applied to networks, but also physical security.
 
 <a name="physical-identify-risks-internal-doors-and-cabinets-unlocked"/>
 #### Internal Doors and Cabinets Left Unlocked
-![Easy Common Easy Moderate](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/easy-common-easy-moderate.png)
+![Easy Common Easy Moderate](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/easy-common-easy-moderate.png)
 
 Filing cabinets and other cupboards left unlocked or locked and keys or combinations put in obvious places.
 
 <a name="physical-identify-risks-insecure-doors-windows"/>
 #### Insecure Doors and/or Windows
-![Easy Widespread Easy Severe](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/easy-widespread-easy-severe.png)
+![Easy Widespread Easy Severe](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/easy-widespread-easy-severe.png)
 
 Open doors, open windows. Uninteresting right, because there seems to be little challenge to mitigate. So little challenge that the vulnerability often gets ignored. Believe it or not, but it's often the cleaners responsibility to lock doors, windows and set alarms. I've discussed some of these types of threat agents [here](http://blog.binarymist.net/2012/11/04/sanitising-user-input-from-browser-part-1/#threat-agents). Many places I've worked in have had double latched windows only single latched when I do the rounds just before I leave. It's very easy to pry a double latch window open from the outside that is single latched.
 
 <a name="physical-identify-risks-computers-logged-in-unlocked"/>
 #### Computers Logged in and Unlocked
-![Easy Widespread Easy Severe](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/easy-widespread-easy-severe.png)
+![Easy Widespread Easy Severe](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/easy-widespread-easy-severe.png)
 
 Computers logged in, not locked and even screens still turned on. Often with very sensitive material clearly displayed on the screens. This is very common. Again physical security is rendered useless due to the people problem.
 
 <a name="physical-identify-risks-rfid"/>
 #### RFID Tags
-![Average Uncommon Easy Severe](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/average-uncommon-easy-severe.png)
+![Average Uncommon Easy Severe](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/average-uncommon-easy-severe.png)
 
 Then there's all the RFID cards, tags for accessing buildings, elevators, car parks, etc. Again, relatively easily exploitable with [readers and cloners](http://proxmark3.com/products/PM3KIT/) which you can buy for varying prices or build your own.
 
@@ -175,26 +175,26 @@ Of course there are many more, but I'm running out of time, so I'm going to move
 <a name="physical-countermeasures-fortress-mentality"/>
 
 #### Fortress Mentality
-![Average](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionAVERAGE.png)
+![Average](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionAVERAGE.png)
 
-Harden internal attack vectors. BinaryMist takes the approach of [De-perimeterisation](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#fire-walling). That's   not relying on network firewalls or LAN segmentation. [Hardening every layer](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#fire-walling) (defense in depth) as though all other layers are weak and easily compromised. I've [blogged](http://blog.binarymist.net/2012/11/04/sanitising-user-input-from-browser-part-1/#defense-in-depth) and [spoken](http://blog.binarymist.net/presentations-publications/#whats-our-software-doing-with-all-that-user-input) about this on many occasions.
+Harden internal attack vectors. BinaryMist takes the approach of [De-perimeterisation](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#fire-walling). That's   not relying on network firewalls or LAN segmentation. [Hardening every layer](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#fire-walling) (defence in depth) as though all other layers are weak and easily compromised. I've [blogged](http://blog.binarymist.net/2012/11/04/sanitising-user-input-from-browser-part-1/#defense-in-depth) and [spoken](http://blog.binarymist.net/presentations-publications/#whats-our-software-doing-with-all-that-user-input) about this on many occasions.
 
 <a name="physical-countermeasures-internal-doors-and-cabinets-unlocked"/>
 #### Internal Doors and Cabinets Left Unlocked
-![Easy](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionEASY.png)
+![Easy](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionEASY.png)
 
 1. Education
 2. Test that the education is taking effect.
 
 <a name="physical-countermeasures-insecure-doors-windows"/>
 #### Insecure Doors and/or Windows
-![Very Easy](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionVERYEASY.png)
+![Very Easy](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionVERYEASY.png)
 
 Similar to [Computers Logged in and Unlocked](#computers-logged-in-and-unlocked)
 
 <a name="physical-countermeasures-computers-logged-in-unlocked"/>
 #### Computers Logged in and Unlocked
-![Easy](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionEASY.png)
+![Easy](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionEASY.png)
 
 Most of what you can do here comes down to the people problem:
 
@@ -205,19 +205,19 @@ Most of what you can do here comes down to the people problem:
 
 <a name="physical-countermeasures-rfid"/>
 #### RFID Tags
-![Average](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionAVERAGE.png)
+![Average](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionAVERAGE.png)
 
 There are at least a couple of strategies to deal with RFID tag cloning
 
 1. Preventative.
-    1. Multi-factor authentication. Fingerprint, PIN nuber or some other type of mechanism to verify that the person swiping the card/tag is actually the owner of it.
+    1. Multi-factor authentication. Fingerprint, PIN number or some other type of mechanism to verify that the person swiping the card/tag is actually the owner of it.
     2. There are all sorts of methods that the chip manufacturers and security community are using to make the cloning more costly in terms of time and effort.
 2. Detecting, reacting when it does happen. Methods such as:
     1. writing a new random number on the tag's memory every time it's scanned. When a tag is scanned with the same id as another tag that's been issued a new random number which is also recorded by the back-end, the back-end knows there is a duplicate tag.
     2. Video surveillance of the area where front-end (tag) to back-end (reader) are made
 
 Keep in mind though, as Bruce Schneier said: "_Detection works where prevention fails and detection is of no use without response_."  
-As part of Identify Risks, you'll need to apply the ranking techniques discussed in order to decide the Likelihood, Impact on what's important to your business and all the other factors that the threat modeling techniques walk you through.  
+As part of Identify Risks, you'll need to apply the ranking techniques discussed in order to decide the Likelihood, Impact on what's important to your business and all the other factors that the threat modelling techniques walk you through.  
 You can then use your ranking as input to the Countermeasures step. Thus helping you decide which, if any countermeasures are worth implementing.
 
 ### 4. SSM Risks that Solution Causes
@@ -229,14 +229,14 @@ You can then use your ranking as input to the Countermeasures step. Thus helping
 
 <!--- IoT -->
 <a name="iot"/>
-![10,000' view of IoT Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000IoT.gif)
+![10,000' view of IoT Security](BinaryMist-Approach-To-Threat-Modelling-Assets/10000IoT.gif)
 
 Bruce Schneier has good [insight](http://www.networkworld.com/article/2909212/security0/schneier-on-really-bad-iot-security-it-s-going-to-come-crashing-down.html) on the problems to come I believe.
 
 _Todo_
 <!--- Mobile -->
 <a name="mobile"/>
-![10,000' view of Mobile Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000Mobile.gif)
+![10,000' view of Mobile Security](BinaryMist-Approach-To-Threat-Modelling-Assets/10000Mobile.gif)
 
 _Todo_
 Some resources to start with:  
@@ -245,7 +245,7 @@ https://media.blackhat.com/bh-us-12/Briefings/C_Miller/BH_US_12_Miller_NFC_attac
 
 <!--- People -->
 <a name="people"/>
-![10,000' view of People Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000People.gif)
+![10,000' view of People Security](BinaryMist-Approach-To-Threat-Modelling-Assets/10000People.gif)
 
 Like the section on [Physical](#physical) security, the people problem is often over-looked, not only by technical people this time, but by all. For a proficient social engineer, it's generally fairly easy to craft and execute attacks. Although not quite as easy and simple as walking through the front door that's left open. With a little patience, practice and the right frame of mind, the majority of people can be played successfully, even those that are very aware.
 
@@ -269,16 +269,25 @@ People are the strongest point in a security process, they are often also the we
 
 <a name="people-identify-risks-phone-calls"/>
 #### Phone calls
-![Average Common Average Severe](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/average-common-average-severe.png)
+![Average Common Average Severe](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/average-common-average-severe.png)
 
 With practice this can become reasonably easy to pull off, also with very little risk. Plus the social engineer (SE) can practice, practice, practice until they get the results they're looking for. If at first they don't succeed, then they can simply hangup and try again in a few days. Each attempt improving on what let them down last time.  
 As mentioned in Bruce Schneier's Beyond Fear: Convicted hacker Kevin Mitnick testified before Congress in
-2000 about social engineering. “I was so successful in that line of attack that I rarely had to resort to a technical attack,” he said. “Companies can spend **millions of dollars toward technological protections**, and that’s wasted if somebody can basically call someone on the telephone and either convince them to do something on the computer that lowers the computer’s defenses or reveals the information they were seeking.”  
+2000 about social engineering. “I was so successful in that line of attack that I rarely had to resort to a technical attack,” he said. “Companies can spend **millions of dollars toward technological protections**, and that’s wasted if somebody can basically call someone on the telephone and either convince them to do something on the computer that lowers the computers defences or reveals the information they were seeking.”  
 The government that imprisoned Kevin Mitnick for nearly five years, later [sought his advice](http://www.politechbot.com/p-00969.html) about how to keep its own networks safe from intruders.
+
+<a name="people-identify-risks-spoofing-caller-id"/>
+#### Spoofing Caller Id
+![Easy WideSpread Difficult Low](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/easy-widespread-difficult-low.png)
+
+This is arranging an impersonated identification (name or number) to be displayed on the receiving end of a phone that's in the state of receiving a call. The telephony providers don't perform authentication on whether the caller Id is valid or spoofed. To disambiguate, this is the caller Id and not the caller number.  
+This can be quite a useful confirmation for a social engineer to use as part of their pretexting. Caller Id spoofing has been around since at least 2004, with companies offering paid services like SpoofCard, SpoofTell, Jumblo and many more.
+
+Or you can DIY with the likes of [Asterisk](http://www.asterisk.org/get-started) an open source framework providing all the tools anyone would need to spoof caller Ids and much more.
 
 <a name="people-identify-risks-favour-for-a-favour"/>
 #### Favour for a Favour
-![Easy Common Average Severe](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/easy-common-average-severe.png)
+![Easy Common Average Severe](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/easy-common-average-severe.png)
 
 These attacks are the easiest to carry out on:
 
@@ -287,25 +296,25 @@ These attacks are the easiest to carry out on:
 
 <a name="people-identify-risks-the-new-employee"/>
 #### The new employee
-![Easy Common Average Severe](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/easy-common-average-severe.png)
+![Easy Common Average Severe](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/easy-common-average-severe.png)
 
 New employees won't intuitively know a lot of people in the organisation yet. They won't yet understand the hierarchical relationships and processes. They won't be aware of the security policies and culture in force. They'll be as keen as can be to make good impressions with everyone they relate with.
 
 <a name="people-identify-risks-we-have-a-problem"/>
 #### We Have a Problem
-![Average Common Average Severe](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/average-common-average-severe.png)
+![Average Common Average Severe](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/average-common-average-severe.png)
 
 An excellent way of gaining additional trust is to fix the problem that doesn't exist. Lead the victim to believe that there's a problem that will stop them from getting there work done in some way. Request a little information. Fix the problem that never existed. Victim verifies that there is no longer a problem. Request additional sensitive information. Using the fact that you just did a favour for the victim to elicit what you're after.
 
 <a name="people-identify-risks-its-just-the-cleaner"/>
 #### It's Just the Cleaner
-![Easy Common Easy Severe](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/easy-common-easy-severe.png)
+![Easy Common Easy Severe](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/easy-common-easy-severe.png)
 
-Grab your self a cleaners uniform and you've got access to just about everything within an organisation. It really is that simple. Often when my wife was doing commercial cleaning and she walked into a room at 20:00 - 21:00 with a few developers left working away. They would sometimes be surprised because they hadn't been told that the cleaners were comming, let-a-lone, who they were. The response would usually go something like "Oh, it's just the cleaners". Why? Because they had their free pass... a cleaners uniform, maybe a broom or vacume cleaner or mop.
+Grab your self a cleaners uniform and you've got access to just about everything within an organisation. It really is that simple. Often when my wife was doing commercial cleaning and she walked into a room at 20:00 - 21:00 with a few developers left working away. They would sometimes be surprised because they hadn't been told that the cleaners were coming, let-a-lone, who they were. The response would usually go something like "Oh, it's just the cleaners". Why? Because they had their free pass... a cleaners uniform, maybe a broom or vacuum cleaner or mop.
 
 <a name="people-identify-risks-come-on-in-sir"/>
 #### Come On In Sir
-![Easy Common Easy Severe](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/easy-common-easy-severe.png)
+![Easy Common Easy Severe](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/easy-common-easy-severe.png)
 
 Two effective ways at getting into a work premises.
 
@@ -316,54 +325,60 @@ Two effective ways at getting into a work premises.
 
 <a name="people-countermeasures-phone-calls"/>
 #### Phone calls
-![Difficult](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionDIFFICULT.png)
+![Difficult](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionDIFFICULT.png)
 
 Even the most technically and security focussed people can be played.
 
 Focus on the low hanging fruit. Social Engineering attacks via phone calls is definitely one of the lowest. Using the output from the various risk rating and ranking of threats from [2 SSM Identify Risks](#2-ssm-identify-risks) will help you realise this.  
 Make sure that people being trusted are trustworthy. Test them. Most attacks target trusted people because they have something of value. Make sure the amount of value they have access to is in proportion to how trustworthy they actually are. Don't assume. Educate (train) and test employees. Make sure they are well compensated. Do what ever it takes to keep their levels of passion and engagement high. People with these qualities will be far more likely to succeed in recognising and warding off attacks.
 
+<a name="people-countermeasures-spoofing-caller-id"/>
+#### Spoofing Caller Id
+![Average](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionDIFFICULT.png)
+
+Don't rely on caller Id. It's untrusted. I'm not aware of any way to successfully [detect](http://www.cse.sc.edu/~mustafah/download/cid_USC_CSE_TR-2013-001.pdf) caller Id spoofing before the call is answered.
+
 <a name="people-countermeasures-favour-for-a-favour"/>
 #### Favour for a Favour
-![Average](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionAVERAGE.png)
+![Average](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionAVERAGE.png)
 
 If someone you don't know does you a favour then asks for a favour. You're probably being played. Get suspicious. Start thinking hard about what they're actually asking for. 
 
 <a name="people-countermeasures-the-new-employee"/>
 #### The new employee
-![Average](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionAVERAGE.png)
+![Average](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionAVERAGE.png)
 
 All employees must be educated in that they should never reveal their passwords. It doesn't matter who to. If a password is asked for, suspicions should be instantly raised to finding out the identity of the requester, as they're obviously malicious or extremely in-informed. This is often a good candidate to practise reverse social engineering on the requester, finding out as much about the person and what they're after as possible without raising suspicions that their disguise has been identified.
 
 <a name="people-countermeasures-we-have-a-problem"/>
 #### We Have a Problem
-![Average](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionAVERAGE.png)
+![Average](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionAVERAGE.png)
 
 Many of the social engineering attacks put a focus on a problem that doesn't exist, but sounds very real. If the pretend problem could stop the victim from getting their work done, that'll provide more leverage and more willingness on the part of the victim to give up sensitive data that they otherwise wouldn't.
 
 <a name="people-countermeasures-its-just-the-cleaner"/>
 #### It's Just the Cleaner
-![VeryEasy](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionVERYEASY.png)
+![VeryEasy](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionVERYEASY.png)
 
 1. Think. Respect your workers. Provide them with the visibility as to who is allowed access to where and when.
 2. Train your workers
-3. Test them. Send some randome in without telling your workers and see what happens. Adjust your training to suite
+3. Test them. Send some random in without telling your workers and see what happens. Adjust your training to suite
 
 <a name="people-countermeasures-come-on-in-sir"/>
 #### Come On In Sir
-![Average](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionAVERAGE.png)
+![Average](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionAVERAGE.png)
 
 <br>
 
-All of these attacks requre: Train -> Test -> Repeat
+All of these attacks require: Train -> Test -> Repeat
 
-Creating an organisation wide single point of contact that can process all security related concerns will help to see when an attack is in progress, as in most cases, the attacker(s) will be making multiple attempts to preload and elicit sensitive information. Often from multiple targets. Emphasise that employees should contact that single point at even the slightest feeling of something being a bit suspicious.
+Creating an organisation wide single point of contact that can process all security related concerns will help to see when an attack is in progress, as in most cases, the attacker(s) will be making multiple attempts to pre-load and elicit sensitive information. Often from multiple targets. Emphasise that employees should contact that single point at even the slightest feeling of something being a bit suspicious.
 
 If you took the people out of the security equation, there would be no insecurities. People are the source of (I'm fairly sure) all of the security issues we face today. So realistically, this is where we need to focus most of our attention. Education, establishing cultures of people that understand the issues, are prepared to and expect to be played and can and do react appropriately. 
 
 
 ### 4. SSM Risks that Solution Causes
-Often the modern thinking is that we can replace flawed people with technology. People are resilient and dynamic. They can spot a threat they've never seen before and defend against it. Computers can only defend against what they've been programmed to defend against. Technological defenses are brittle. It's the role of technology to support humans to make good decisions.
+Often the modern thinking is that we can replace flawed people with technology. People are resilient and dynamic. They can spot a threat they've never seen before and defend against it. Computers can only defend against what they've been programmed to defend against. Technological defences are brittle. It's the role of technology to support humans to make good decisions.
 
 Employees can get complacent with training, unless they are faced with very real simulations. Get creative, establish a base line training for all and additional training for areas of specialisation and extra trust. 
 
@@ -381,9 +396,9 @@ The following books have been influential for me and the above content should re
 
 <!--- cloud -->
 <a name="cloud"/>
-![10,000' view of Cloud and In-house Cloud Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000Cloud.gif)
+![10,000' view of Cloud and In-house Cloud Security](BinaryMist-Approach-To-Threat-Modelling-Assets/10000Cloud.gif)
 
-See [VPS](#vps), as it has a lot of similarities due to the fact that in many cases your VPS may be one someone elses hardware and in their control.
+See [VPS](#vps), as it has a lot of similarities due to the fact that in many cases your VPS may be one someone else's hardware and in their control.
 
 ### 1. SSM Asset Identification
 Take results from [higher level Asset Identification](#1-ssm-asset-identification). Remove any that are not applicable. Add any newly discovered.
@@ -463,7 +478,7 @@ Once you have sprung the questions from above on your service provider, you will
 
 <!--- VPS -->
 <a name="vps"/>
-[![10,000' view of VPS Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000VPS.gif)](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/)
+[![10,000' view of VPS Security](BinaryMist-Approach-To-Threat-Modelling-Assets/10000VPS.gif)](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/)
 
 I usually advocate bringing VPS(s) [in-house](http://blog.binarymist.net/2014/11/29/journey-to-self-hosting/) where you have control.
 
@@ -478,7 +493,7 @@ Go through same process as we did at the [top level](#2-ssm-identify-risks), but
 
 <a name="vps-identify-risks-forfeit-control-thus-security"/>
 #### Forfeit Control thus Security
-![Average WideSpread Average Severe](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/average-widespread-average-severe.png)
+![Average WideSpread Average Severe](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/average-widespread-average-severe.png)
 
 In terms of security, unless your provider is [Swiss](http://www.computerweekly.com/news/2240187513/Is-Switzerland-turning-into-a-cloud-haven-in-the-wake-of-Prism-scandal), you give up so much when you forfeit your system(s) to an external provider. I cover this in my talk ["Does Your Cloud Solution Look Like a Mushroom"](http://blog.binarymist.net/presentations-publications/#does-your-cloud-solution-look-like-a-mushroom).
 
@@ -505,12 +520,12 @@ _Todo_
 
 <a name="vps-countermeasures-forfeit-control-thus-security"/>
 #### Forfeit Control thus Security
-![Average WideSpread Average Severe](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionEASY.png)
+![Average WideSpread Average Severe](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionEASY.png)
 
 Bringing your VPS(s) in-house provides all the flexibility/power required to mitigate just about all the risks due to outsourcing to a cloud or hosting provider. Cloud offerings are often more expensive in monetary terms for medium to large environments.
 
 #### Minimise Attack Surface by [Granular Partitioning](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#partitioning)
-![Average](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionAVERAGE.png)
+![Average](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionAVERAGE.png)
 
 By creating many partitions and [applying the least privileges](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#lock-down-the-mounting-of-partitions) necessary to each in order to be useful, you're making it difficult for an attacker to carry out many malicious activities that they would otherwise be able to. This is where you play with your `/etc/fstab`
 
@@ -519,22 +534,22 @@ This is a similar concept to tightly [constraining](http://blog.binarymist.net/2
 
 
 #### Minimise Attack Surface by Installing [Only what you Need](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#continuing-with-the-install)
-![VeryEasy](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionVERYEASY.png)
+![VeryEasy](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionVERYEASY.png)
 
 This pretty much goes without saying I think, unless you're setting up a Windows server with "all the stuff" that you have no control over. Which is why I prefer UNIX based servers. I have all the control. If anything goes wrong, it's usually my own fault.
 
 #### Review Password Strategies
-![Easy](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionEASY.png)
+![Easy](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionEASY.png)
 
 Make sure passwords are encrypted with an algorithm that will stand up to the types of attacks you anticipate. Details [here](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#passwords). 
 
 #### Disable Remote Root Logins
-![VeryEasy](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionVERYEASY.png)
+![VeryEasy](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionVERYEASY.png)
 
 There are a handful of files to check & modify for [disabling root logins](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#disable-remote-root-logins).
 
 #### [Harden SSH](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#ssh)
-![VeryEasy](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionVERYEASY.png)
+![VeryEasy](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionVERYEASY.png)
 
 There are a bunch of things you can do to minimise SSH being used as an attack vector.  
 Use Key-pairs, Long pass-phrases. Appropriate changes to `sshd_config` file.  
@@ -543,36 +558,36 @@ Specify Host(s).
 Consider non default port below 1025 that only root can bind to in order to stop the sshd being swapped.
 
 #### [Disable Boot Options](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#disable-boot-options)
-![VeryEasy](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionVERYEASY.png)
+![VeryEasy](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionVERYEASY.png)
 
 Just another attack vector that should be removed
 
 #### Disable, Remove Services. Harden what's left
-![Easy](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionEASY.png)
+![Easy](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionEASY.png)
 
 There are often a few services you can [disable](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#disable-services-we-dont-need) even on a bare bones Debian install and some that are just easier to [remove](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#remove-services). Then go through the process of [hardening](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#secure-services) what's left. Make sure you test before and after each service you attack. Watch the port being open/closed, etc.
 
 #### [Schedule Backups](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#scheduled-backups)
-![Easy](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionEASY.png)
+![Easy](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionEASY.png)
 
 and make sure you can restore from them. Yes it's extra work, but work that will be invaluable if those backups don't restore.  
 Also consider setting up automatic updates.
 
 <a name="host-intrusion-detection-systems-hids"/>
 #### Host Intrusion Detection Systems (HIDS)
-![Average](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionAVERAGE.png)
+![Average](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionAVERAGE.png)
 
 I recently performed an [in-depth evaluation](http://blog.binarymist.net/2015/05/30/evaluation-of-host-intrusion-detection-systems-hids/) of a couple of HIDS. The choice of which candidates to take into the second round came from my [initial evaluation](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#hids). 
 
 #### Logging and Alerting
-![Average](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionAVERAGE.png)
+![Average](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionAVERAGE.png)
 
 I recently performed an [in-depth evaluation](http://blog.binarymist.net/2015/04/25/web-server-log-management/) of a small collection of logging and alerting offerings. The choice of which candidates to take into the second round came from my [initial evaluation](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#logging-alerting-and-monitoring).
 
 It's very important to make sure you have reliable and all-encompassing logging to an off-site location. This way attackers will have to also compromise that location in order to effectively [cover their tracks](http://www.win.tue.nl/~aeb/linux/hh/hh-13.html).
 
 #### Monitoring
-![Average](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionAVERAGE.png)
+![Average](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionAVERAGE.png)
 
 I recently performed an [in-depth evaluation](http://blog.binarymist.net/2015/06/27/keeping-your-nodejs-web-app-running-on-production-linux/#the-following-are-better-suited-to-monitoring) of a collection of tools that one of their responsibilities was monitoring and performing actions on your processes and applications.
 
@@ -582,7 +597,7 @@ I recently performed an [in-depth evaluation](http://blog.binarymist.net/2015/06
 3. Passenger [evaluation](http://blog.binarymist.net/2015/06/27/keeping-your-nodejs-web-app-running-on-production-linux/#passenger)
 
 #### Host Firewall
-![Easy](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionEASY.png)
+![Easy](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionEASY.png)
 
 [This](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#fire-walling) is one of the last things you should look at. In fact, it's not really needed if you've taking the time to remove unnecessary services and harden what's left. If you use a host firewall keep your set of rules to a minimum to reduce confusion and increase legibility. Maintain both ingress & egress.
 
@@ -591,7 +606,7 @@ I recently performed an [in-depth evaluation](http://blog.binarymist.net/2015/06
 
 * Just beware that if your intending to break the infrastructure or even what's running on your VPS(s) if they're hosted on someone else's infrastructure, that you make sure you have all the tests you intend to carry out documented including what could possibly go wrong, accepted and signed by your provider. Good luck with this. That's why I usually recommend self hosting.
 * Keep in mind: that if you don't break your system(s), someone else will.
-* Possible time constraints: It takes time to find skilled workers, gain expertise, setup and configure.
+* Possible time constraints: It takes time to find skilled workers, gain expertise, set-up and configure.
 * Many of the points I've raised around VPS hardening require maintenance.
 
 ### 5. SSM Costs and Trade-offs
@@ -600,7 +615,7 @@ I recently performed an [in-depth evaluation](http://blog.binarymist.net/2015/06
 
 <!--- Network -->
 <a name="network"/>
-![10,000' view of Network Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000Network.gif)
+![10,000' view of Network Security](BinaryMist-Approach-To-Threat-Modelling-Assets/10000Network.gif)
 
 ### 1. SSM Asset Identification
 Take results from [higher level Asset Identification](#1-ssm-asset-identification). Remove any that are not applicable. Add any newly discovered.
@@ -620,28 +635,29 @@ The following are some of the different types of network spoofing
 
 <a name="network-identify-risks-spoofing-ip"/>
 ##### [IP](http://en.wikipedia.org/wiki/IP_address_spoofing)
-![Easy Common Average Severe](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/easy-common-average-severe.png)
+![Easy Common Average Severe](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/easy-common-average-severe.png)
 
-This is where a sending node will spoof its public IP address (not actually change its IP address) (by forging the header) to look like someone else's. When the message is received and a reply crafted, the entity creating the reply will look up its ARP table and send the reply to the impersonated entity because the MAC address is still associated with the IP address of the message it received. This sort of play is commonly used in Denial of Service (DoS) attacks, because the attacker does not need or want the response.  
+This is where a sending node will spoof its public IP address (not actually change its IP address) (by forging the header) to look like someone else's. When the message is received and a reply crafted, the entity creating the reply will look up its ARP table and send the reply to the impersonated entity because the MAC address is still associated with the IP address of the message it received. This sort of play is commonly used in Denial of Service (DoS) attacks, because the attacker does not need or want the response.
+
 In a Distributed DoS (D-DoS) Often the attacker will impersonate the target (often a router or some server it want to be brought to its knees) and broadcast messages. The nodes that receive these messages consult their ARP tables looking up the spoofed IP address and find the targets associated MAC address and reply to it. This way the replies will be sourced from many nodes. Thus swamping the targets network interface.  
 Many load testing tools also use this technique to stress a server or application.
 
 <a name="network-identify-risks-spoofing-arp"/>
 ##### ARP (Address Resolution Protocol)
-![Easy Common Average Severe](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/easy-common-average-severe.png)
+![Easy Common Average Severe](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/easy-common-average-severe.png)
 
 Taking the IP spoofing attack further. The MitM sends out ARP messages across the LAN to the target telling it that the legitimate IP address that the target associates with the MitM box has now changed to the routers IP address. This way when the target wants to send a message to say the router, it looks up its ARP table for the routers IP address in order to find its MAC address and now gets the MitM MAC address for the routers IP address, thus the targets ARP cache is said to be poisoned with the MitM MAC address. The target goes ahead and sends its messages to the MitM box which can do what ever it likes with the data. Choose to drop the message or to forward it on to the router in its original or altered state.  
 This attack only works on a LAN.  
 The attack is often used as a component of larger attacks, harvesting credentials, cookies, CSRF tokens, hijacking. Even using TLS, in many cases TLS can be [downgraded](network-identify-risks-tls-downgrade). 
 
-![Hands On Hack](BinaryMist-Approach-To-Threat-Modeling-Assets/HandsOnHack.png)
+![Hands On Hack](BinaryMist-Approach-To-Threat-Modelling-Assets/HandsOnHack.png)
 
 * [MitM with ARP spoofing](http://blog.binarymist.net/2015/04/25/web-server-log-management/#mitm)
-* [With TLS](http://frishit.com/tag/ettercap/) + provide [mitigations](http://www.jaringankita.com/blog/defense-arp-spoofing)
+* [With TLS](http://frishit.com/tag/ettercap/)
 
 <a name="network-identify-risks-spoofing-dns"/>
 ##### DNS
-![Difficult UnCommon Average Moderate](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/difficult-uncommon-average-severe.png)
+![Difficult UnCommon Average Moderate](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/difficult-uncommon-average-severe.png)
 
 Affects any domain name lookup. That includes email.
 This type of attack could allow an intermediary to intercept and read all company emails for example. Completely destroying any competitive advantage. The victim may never know it's happened.  
@@ -656,23 +672,29 @@ DNS spoofing refers to an end goal rather than a specific type of attack. There 
 
 <a name="network-identify-risks-spoofing-referrer"/>
 ##### Referrer
-![Easy Common Average Moderate](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/easy-common-average-moderate.png)
+![Easy Common Average Moderate](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/easy-common-average-moderate.png)
 
 This comes under the [OWASP Top 10 A7 Missing Function Level Access Control](https://www.owasp.org/index.php/Top_10_2013-A7-Missing_Function_Level_Access_Control)
 
 Often websites will allow access to certain resources so long as the request was referred from a specific page defined by the `referer` header.  
 The referrer (spelled `referer`) field in HTTP requests can be intercepted and modified, so it's not a good idea to use it for authentication or authorisation.
 
-##### Caller ID
+<a name="network-identify-risks-spoofing-email-address"/>
+##### E-Mail Address
+![Easy Widespread Average Severe](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/easy-widespread-average-moderate.png)
 
-<br>
+The act of creating and sending an email with a forged sender address.
+This is useful for spam campaigns sending large numbers of email and for social engineers often sending small numbers of email. The headers can be specified easily on the command line. The tools used essentially modify the headers: `From` and `Return-Path`.
 
-##### EMail Address
+Most people just assume that an email they've received came from the address it appears to be sent from. The Email headers are very easy to tamper with.
+Often other types of spoofing attacks are necessary in order to have the `From` and `Return-Path` set to an address that a victim recognises and trust rather than the attackers address or some other obviously obscure address.
 
-<br>
+There are also [on-line services](http://www.anonymailer.net/) that allow the sending of email and specifying any from address.
+
+Often the sender of a spoofed email will use a from address that you recognise in hope that you'll click on a link within the email thus satisfying their phish.
 
 ##### Website
-![Difficult Common Average Severe](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/difficult-common-average-severe.png)
+![Difficult Common Average Severe](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/difficult-common-average-severe.png)
 
 <!---Todo: Check out Subterfuge, mentioned in "Basic Security Testing With Kali Linux"-->
 <!---Todo: pg 160 of "The Hacker Playbook" could be worth demoing here-->
@@ -699,11 +721,9 @@ _Todo_
 <a name="network-countermeasures-spoofing"/>
 #### Spoofing
 
-<br>
-
 <a name="network-countermeasures-spoofing-ip"/>
 ##### IP
-![Difficult](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionDIFFICULT.png)
+![Difficult](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionDIFFICULT.png)
 
 Filter incoming packets (ingress) that appear to come from an internal IP address at your perimeter.  
 Filter outgoing packets (egress) that appear to originate from an invalid local IP address.  
@@ -711,7 +731,7 @@ Not relying on IP source address's for authentication (AKA trust relationships).
 
 <a name="network-countermeasures-spoofing-arp"/>
 ##### ARP (Address Resolution Protocol)
-![Average](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionAVERAGE.png)
+![Average](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionAVERAGE.png)
 
 Use spoofing detection software.  
 As ARP poisoning is quite noisy. The attacker continually sends [ARP packets](http://en.wikipedia.org/wiki/Address_Resolution_Protocol), IDS can detect and flag it. Then an IPS can deal with it.
@@ -719,9 +739,11 @@ As ARP poisoning is quite noisy. The attacker continually sends [ARP packets](ht
 Tools such as free and open source [ArpON (ARP handler inspection)](http://arpon.sourceforge.net/) do the whole job plus a lot more.  
 There's also [ArpWatch](http://linux.die.net/man/8/arpwatch) and others.
 
+Thoughts on [mitigations](http://www.jaringankita.com/blog/defense-arp-spoofing)
+
 <a name="network-countermeasures-spoofing-dns"/>
 ##### DNS
-![Average](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionAVERAGE.png)
+![Average](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionAVERAGE.png)
 
 Many cache poisoning attacks can be prevented on DNS servers by being less trusting of the information passed to them by other DNS servers, and ignoring any DNS records passed back which are not directly relevant to the query.  
 DNS cache poisoning
@@ -733,25 +755,47 @@ Authenticated denial of existence
 
 <a name="network-countermeasures-spoofing-referrer"/>
 ##### Referrer
-![Easy](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionEASY.png)
+![Easy](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionEASY.png)
 
 Deny all access by default. Require explicit grants to specific roles for access to every function. Implement checks in the controller and possibly the business logic also (defence in depth). Never trust the fact that certain resources appear to be hidden so a user wont be able to access them. 
 
 Check the [OWASP Failure to Restrict URL Access](https://www.owasp.org/index.php/Top_10_2007-Failure_to_Restrict_URL_Access) for countermeasures and the [Guide to Authorisation](https://www.owasp.org/index.php/Guide_to_Authorization).
 
-<a name="network-countermeasures-spoofing-caller-id"/>
-##### Caller ID
-
-<br>
-
 <a name="network-countermeasures-spoofing-email-address"/>
 ##### EMail Address
+![Difficult](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionDIFFICULT.png)
 
-<br>
+Spoofing of Email is hard to trace and stop.
+
+Key-pair encryption helps somewhat. The headers can still be spoofed, but the message can not, thus providing secrecy and authenticity:
+
+GPG/PGP (uses "web of trust" for key-pairs)
+    Application Layer
+    Used to encrypt an email message body, any file for that matter and also signing.    
+    Email headers not encrypted
+
+S/MIME (uses Certificate Authorities (CA's)(Can be in-house) TLS using PKI)
+    Application Layer
+    Used to encrypt an email message body and also signing
+    Email headers not encrypted
+
+The way the industry is going currently it's looking like the above (same) key-pair encryption will probably be replaced with Forward Secrecy who's key changes on each exchange.
+
+GPG and S/MIME are similar concepts. Both allow the consumer to encrypt things inside an email.
+
+I've noticed some confusion surrounding S/MIME vs TLS.
+TLS works at the transport & session layer as opposed to S/MIME at the Application Layer. The only similarity I see is that they both use CA's.
+
+* Adjust your spam filters
+* Read your message headers and trace IP addresses, although any decent self respecting spammer or social engineer is going to be using proxies.
+* Don't click links or execute files from unsolicited emails even if the email appears to be from someone you know. It may not be.
+* Make sure your mail provider is using [Domain-based Message Authentication, Reporting and Conformance (DMARC)](http://dmarc.org/)
+ * Sender Policy Framework (SPF)
+ * DomainKeys Identified Mail (DKIM)
 
 <a name="network-countermeasures-spoofing-website"/>
 ##### Website
-![Average](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionAVERAGE.png)
+![Average](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionAVERAGE.png)
 
 There's nothing to stop someone cloning and hosting a website. The vital part to getting someone to visit an attackers illegitimate website is to either social engineer them to visit it, or just clone a website that you know they are likely to visit. An Intranet at your work place for example. Then you will need to carry out ARP and/or DNS spoofing. Again
 tools such as free and open source [ArpON (ARP handler inspection)](http://arpon.sourceforge.net/) cover website spoofing and a lot more.
@@ -760,7 +804,15 @@ tools such as free and open source [ArpON (ARP handler inspection)](http://arpon
 <a name="network-countermeasures-tls-downgrade"/>
 #### TLS Downgrade
 
-<br>
+* [Defeating XSS with CSP](http://www.slideshare.net/fmarier/owaspnzday2012): _Todo_
+* Subresource Integrity. Also check the http://www.w3.org/TR/SRI/ _Todo_
+* HTTP Strict Transport Security Preload _Todo_
+
+<a name="network-countermeasures-firewall-router"/>
+#### Firewall/Router
+I don't trust commercial proprietary routers. I've seen too many vulnerabilities in them to take them seriously for any network I have control of. Yes open source hardware and software routers can and do have vulnerabilities, but they can be patched. There are a few good choices here. Some of which also come with enterprise support if you want it. This means the software and the hardware, if you choose to obtain the hardware as well is open to inspection. The vendor also supplies regular firmware updates which is crucial for there to be any hope of having a system that in some way resembles a device that places a priority on your networks security.
+
+Most closed routers suffer from the [same problems](https://securityevaluators.com/knowledge/case_studies/routers/soho_service_hacks.php) I illustrate on my blog. They have active unsecured services that have little to nothing to do with routing and in many cases, you can not [Disable](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#disable-services-we-dont-need), [Remove](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#remove-services), or [Harden](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#secure-services) them.
 
 #### Network Intrusion Detection Systems (NIDS)
 Similar to [HIDS](#host-intrusion-detection-systems-hids) but acting as a network spy with its network interface (NIC) in promiscuous mode, capturing all traffic crossing the specific network segment that the NIDS is on.
@@ -777,15 +829,11 @@ Some NIDS go further to not only detect but prevent. They are know as Network In
 
 It's a good idea to have both Host and Network IDS/IPS in place at a minimum. I personally like to have more than one tool doing the same job but with different areas of strength covering the weaker areas of its sibling. An example of this is with HIDS. Having one HIDS on the system it's protecting and another somewhere else on the network or even on another network completely looking into the host and performing its checks. This makes discoverability difficult for an attacker.
 
-<a name="network-countermeasures-firewall-router"/>
-#### Firewall/Router
-I don't trust commercial proprietary routers. I've seen too many vulnerabilities in them to take them seriously for any network I have control of. Yes open source hardware and software routers can and do have vulnerabilities, but they can be patched. There are a few good choices here. Some of which also come with enterprise support if you want it. This means the software and the hardware, if you choose to obtain the hardware as well is open to inspection. The vendor also supplies regular firmware updates which is crucial for there to be any hope of having a system that in some way resembles a device that places a priority on your networks security.
-
-Most closed routers suffer from the [same problems](https://securityevaluators.com/knowledge/case_studies/routers/soho_service_hacks.php) I illustrate on my blog. They have active unsecured services that have little to nothing to do with routing and in many cases, you can not [Disable](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#disable-services-we-dont-need), [Remove](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#remove-services), or [Harden](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#secure-services) them.
-
 #### Vulnerability Scanners
 
-For infrastructure scanning use OpenVAS which is a free fork from Nessus after the tool went proprietary in 2005. _Todo_
+For infrastructure scanning use OpenVAS which is a free fork from Nessus after the tool went proprietary in 2005. I wrote about it [here](http://blog.binarymist.net/2014/03/29/up-and-running-with-kali-linux-and-friends/#vulnerability-scanners).
+
+_Todo_ document others.
 
 ### 4. SSM Risks that Solution Causes
 > Are there any? If so what are they?
@@ -800,7 +848,7 @@ _Todo_
 
 <!--- Web Application -->
 <a name="web-application"/>
-![10,000' view of Web Application Security](BinaryMist-Approach-To-Threat-Modeling-Assets/10000WebApp.gif)
+![10,000' view of Web Application Security](BinaryMist-Approach-To-Threat-Modelling-Assets/10000WebApp.gif)
 
 ### Development Practices
 
@@ -812,7 +860,7 @@ Let's look at some of the practices we can use as developers to lift the level o
 
 #### Security Test-Driven Development (STDD)
 
-![red green refactor](BinaryMist-Approach-To-Threat-Modeling-Assets/red_green_refactor.jpg)
+![red green refactor](BinaryMist-Approach-To-Threat-Modelling-Assets/red_green_refactor.jpg)
 
 What's so good about STDD and SBDD (B's Behaviour) is that it roles up Specifications, Design, Implementation and Verification all into one process. Driving development with tests is not about testing right? It's about creating code that's testable. Testable code is inherently well designed and gives us the ability to reason about the state at any given time.  
 OpenSSL Heartbleed and Apples Goto Fail could have been prevented if (S)TDD was used. Check out Mike Bland's [excellent study and POC](http://martinfowler.com/articles/testing-culture.html).
@@ -836,6 +884,8 @@ http://www.continuumsecurity.net/services.html#testing
 [Coding standards and conventions](http://blog.binarymist.net/2012/12/19/javascript-coding-standards-and-guidelines/) to help remove some of the "wild west" attitudes and behaviours.
    Decide how you're going to do things before you do them. Making sure whole team is on the same page.
 
+[Callback Hell Alternatives](http://blog.binarymist.net/2014/07/26/node-js-asynchronicity-and-callback-nesting/) for example
+
 Automated and manual approaches.
 
 [BSIMM Code Review](https://www.bsimm.com/online/ssdl/cr/)
@@ -856,7 +906,7 @@ Static code analysis. What do we have here and how much does it help?
    (JSPrime: https://www.youtube.com/watch?v=Vk5SPGpqiLc)
 Dynamic code analysis.
 
-##### Desing by Contract (DbC)
+##### Design by Contract (DbC)
 
 Enforcing preconditions, postconditions and invariants in our routines.
 That's right, we can even employ this design principle in JavaScript. I wrote about DbC in a [previous post](http://blog.binarymist.net/2010/10/11/lsp-dbc-and-nets-support/#dbc) in regards to usage in .Net.  
@@ -887,14 +937,14 @@ Go through same process as we did at the [top level](#2-ssm-identify-risks), but
   http://blog.beefproject.com/2015/01/hooked-browser-meshed-networks-with_26.html
 * SQLi:
 
-![Hands On Hack](BinaryMist-Approach-To-Threat-Modeling-Assets/HandsOnHack.png)
+![Hands On Hack](BinaryMist-Approach-To-Threat-Modelling-Assets/HandsOnHack.png)
 
  One of the simplest and quickest vulnerabilities to fix, yet it's still top of the hit lists.  
   _Todo_: Lets hammer this home some more.
 
 <a name="web-application-identify-risks-consuming-free-and-open-source"/>
 #### Consuming Free and Open Source
-![Average WideSpread Difficult Moderate](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/average-widespread-difficult-moderate.png)
+![Average WideSpread Difficult Moderate](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/average-widespread-difficult-moderate.png)
 
 This is where [A9 (Using Components with Known Vulnerabilities)](https://www.owasp.org/index.php/Top_10_2013-A9-Using_Components_with_Known_Vulnerabilities) of the 2013 OWASP Top 10 comes in.
 
@@ -914,10 +964,6 @@ See Justin Searls [talk](http://blog.testdouble.com/posts/2014-12-02-the-social-
 * Untrusted Crypto (Web Crypto API). Is this really a good idea? _Todo_
  * https://www.hackinparis.com/node/309
  * http://tonyarcieri.com/whats-wrong-with-webcrypto
-
-* [Defeating XSS with CSP](http://www.slideshare.net/fmarier/owaspnzday2012): _Todo_
-* Subresource Integrity. Also check the http://www.w3.org/TR/SRI/ _Todo_
-* HTTP Strict Transport Security Preload _Todo_
 
 * [MS Application Threats and Countermeasures](https://msdn.microsoft.com/en-us/library/ff648641.aspx#c02618429_008)
 * [Web Application Firewall (WAF)](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#wafs).  
@@ -941,7 +987,7 @@ more than a dozen response actions are described.
 
 <a name="web-application-countermeasures-consuming-free-and-open-source"/>
 #### Consuming Free and Open Source
-![Easy](BinaryMist-Approach-To-Threat-Modeling-Assets/ThreatTags/PreventionEASY.png)
+![Easy](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionEASY.png)
 
 Dibbe Edwards [discusses](https://soundcloud.com/owasp-podcast/dibbe-edwards-devops-and-open-source-at-ibm) some excellent initiatives on how they do it at IBM. I'll attempt to paraphrase some of them here:
 
