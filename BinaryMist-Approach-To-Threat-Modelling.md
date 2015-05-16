@@ -693,6 +693,7 @@ There are also [on-line services](http://www.anonymailer.net/) that allow the se
 
 Often the sender of a spoofed email will use a from address that you recognise in hope that you'll click on a link within the email thus satisfying their phish.
 
+<a name="network-identify-risks-spoofing-website"/>
 ##### Website
 ![Difficult Common Average Severe](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/difficult-common-average-severe.png)
 
@@ -702,17 +703,25 @@ An attacker can clone a legitimate website (with the likes of the Social Enginee
 
 Often a website is cloned that the victim visits regularly, which can even remove the need for social engineering, phishing, email spoofing. The victim visits the attackers cloned website due to ARP or DNS spoofing. The attacker can do any number of things at this point. Simply harvest credentials or launch many different types of attacks. For example Subterfuge to run a plethora of attacks against the victims browser through the likes of the Metasploit Browser AutoPwn module. If >0 attacks are successful, the attacker will usually get a remote command shell to the victims system. Then simply forward them onto the legitimate website without them even being aware of the attack.
 
+<a name="network-identify-risks-wrongfully-trusting-the-loading-of-untrusted-web-resources"/>
+#### Wrongfully Trusting the Loading of Untrusted Web Resources
+![Average VeryWidespread Easy Moderate](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/average-verywidespread-easy-moderate.png)
+
+By default, the browser allows all resources from all locations to be loaded. What would happen if one of those servers was compromised or an attacker was tampering with the payload potentially changing what was expected for something malicious to be executed once loaded?
+
 <a name="network-identify-risks-tls-downgrade"/>
 #### TLS Downgrade
+![Average Common Average Severe](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/average-common-average-severe.png)
+
+When ever a user browses to a website, an attacker can intercept the request before the TLS handshake is made and redirect the user to the same website but without the TLS.
+
+This is a danger for all websites that don't enforce TLS for every page. For example many websites are run over plain HTTP until the user wants to log-in. At which point the browser issues a request to an HTTPS resource (that's listed on an unencrypted page). These requests can easily be intercepted and downgraded to a plain HTTP request.
 
 <a name="network-identify-risks-firewall-router"/>
 #### Firewall/Router
 
 Routing Configurations
 _Todo_
-
-
-
 
 ### 3. SSM Countermeasures
 
@@ -769,19 +778,20 @@ Spoofing of Email is hard to trace and stop.
 
 Key-pair encryption helps somewhat. The headers can still be spoofed, but the message can not, thus providing secrecy and authenticity:
 
-GPG/PGP (uses "web of trust" for key-pairs)
-    Application Layer
-    Used to encrypt an email message body, any file for that matter and also signing.    
-    Email headers not encrypted
+* GPG/PGP (uses "web of trust" for key-pairs)  
+Application Layer  
+Used to encrypt an email message body, any file for that matter and also signing.  
+Email headers not encrypted
 
-S/MIME (uses Certificate Authorities (CA's)(Can be in-house) TLS using PKI)
-    Application Layer
-    Used to encrypt an email message body and also signing
-    Email headers not encrypted
+* S/MIME (uses Certificate Authorities (CA's)(Can be in-house) TLS using PKI)  
+Application Layer  
+Used to encrypt an email message body and also signing  
+Email headers not encrypted
 
 The way the industry is going currently it's looking like the above (same) key-pair encryption will probably be replaced with Forward Secrecy who's key changes on each exchange.
 
-GPG and S/MIME are similar concepts. Both allow the consumer to encrypt things inside an email.
+GPG/PGP and S/MIME are similar concepts. Both allow the consumer to encrypt things inside an email.  
+See my detailed post on GPG/PGP [here](http://blog.binarymist.net/2015/01/31/gnupg-key-pair-with-sub-keys/) for more details.
 
 I've noticed some confusion surrounding S/MIME vs TLS.
 TLS works at the transport & session layer as opposed to S/MIME at the Application Layer. The only similarity I see is that they both use CA's.
@@ -800,13 +810,82 @@ TLS works at the transport & session layer as opposed to S/MIME at the Applicati
 There's nothing to stop someone cloning and hosting a website. The vital part to getting someone to visit an attackers illegitimate website is to either social engineer them to visit it, or just clone a website that you know they are likely to visit. An Intranet at your work place for example. Then you will need to carry out ARP and/or DNS spoofing. Again
 tools such as free and open source [ArpON (ARP handler inspection)](http://arpon.sourceforge.net/) cover website spoofing and a lot more.
 
+<a name="network-countermeasures-wrongfully-trusting-the-loading-of-untrusted-web-resources"/>
+#### Wrongfully Trusting the Loading of Untrusted Web Resources
+
+[OWASP Top 10 A3 Cross Site Scripting (XSS)](https://www.owasp.org/index.php/Top_10_2013-A3-Cross-Site_Scripting_(XSS))
+
+##### Sanitising User Input
+
+See [Sanitising User Input](#web-application-countermeasures-sanitising-user-input) under [Web App](#web-application).
+
+<a name="network-countermeasures-wrongfully-trusting-the-loading-of-untrusted-web-resources-csp"/>
+##### Content Security Policy (CSP)
+![Average](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionEASY.png)
+
+By using CSP, we're providing the browser with a white-list of the types of resources and from where, that we allow to be loaded.  
+We do this by specifying particular response headers (more specifically directives).  
+Of course this is only as good as a clients connection is trusted. If the connection is not over TLS, then there is no real safety that the headers can't be changed. If the connection is over TLS, but the connection is intercepted before the TLS hand-shake, the same lack of trust applies. See the section on [TLS Downgrade](#network-countermeasures-tls-downgrade) for more information.  
+Not to be confused with Cross Origin Resource Sharing (CORS). CORS instructs the browser to over-ride the "same origin policy" thus allowing AJAX requests to be made to header specified alternative domains. For example: web site a allows restricted resources on its web page to be requested from another domain outside the domain from which the resource originated. Thus specifically knowing and allowing specific other domains access to its resources.
+
+* [Slide Deck](http://www.slideshare.net/fmarier/owaspnzday2012) from Francois Marier
+* [Another Slide Deck](https://speakerdeck.com/fmarier/integrity-protection-for-third-party-javascript) from Francois Marier. Also covering HTTP Strict Transport Security (HSTS)
+* Easy Reading: [OWASP](https://www.owasp.org/index.php/Content_Security_Policy)
+* [OWASP CSP Cheat Sheet](https://www.owasp.org/index.php/Content_Security_Policy_Cheat_Sheet) which also lists which directives are new in version 2
+* MDN easily digestible [help](https://developer.mozilla.org/en-US/docs/Web/Security/CSP) on using CSP
+* Easy, but more in-depth:
+ * [W3C specification 2](http://www.w3.org/TR/CSP2). It is the specification after all. Not sure about browser support here yet.  
+ _Todo: write script that performs feature detection of version 2 of the specification._
+ * [W3C specification 1.1](http://www.w3.org/TR/2014/WD-CSP11-20140211/). Most browsers currently [support](http://caniuse.com/contentsecuritypolicy) this version. IE 11 has partial support.
+
+<a name="network-countermeasures-wrongfully-trusting-the-loading-of-untrusted-web-resources-sri"/>
+##### Sub-resource Integrity (SRI)
+![Easy](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionEASY.png)
+
+Provides the browser with the ability to verify that fetched resources (the actual content) haven't been tampered with, potentially swapping the expected resource or modifying it for a malicious resource, no matter where it comes from.
+
+How it plays out:  
+Requested resources also have an attribute `integrity` with the cryptographic hash of the expected resource. The browser checks the actual hash against the expected hash. If they don't match the requested resource will be blocked.
+
+    <script src="https://example.com/example-framework.js"
+        integrity="sha256-C6CB9UYIS9UJeqinPHWTHVqh/E1uhG5Twh+Y5qFQmYg="
+        crossorigin="anonymous"></script>
+
+This is of course only useful for content that changes rarely or is under your control. Scripts that are dynamically generated and out of your control are not really a good fit for SRI. If they're dynamically generated as part of your build, then you can also embed the hash into the requesting resource as part of your build process. 
+Currently `script` and `link` tags are supported. Future versions of the specification are likely to expand this coverage to other tags.
+
+SRI is also useful for applying the hash of the likes of minified, concatenated and compressed resources to the name of them for invalidating browser cache.
+
+SRI can be used right now. Only the latest browsers are currently supporting SRI, but the extra attributes are simply ignored by browsers that don't currently provide support.
+
+Tools such as openssl and the standard sha[256|512]sum programmes normally supplied with your operating system will do the job. The hash value provided needs to be base64 encoded.
+
+* [Slide Deck](https://speakerdeck.com/fmarier/integrity-protection-for-third-party-javascript) from Francois Marier. Covering other headers also
+* [W3C specification](http://www.w3.org/TR/SRI/)
 
 <a name="network-countermeasures-tls-downgrade"/>
 #### TLS Downgrade
 
-* [Defeating XSS with CSP](http://www.slideshare.net/fmarier/owaspnzday2012): _Todo_
-* Subresource Integrity. Also check the http://www.w3.org/TR/SRI/ _Todo_
-* HTTP Strict Transport Security Preload _Todo_
+<a name="network-countermeasures-tls-downgrade-hsts"/>
+##### HTTP Strict Transport Security (HSTS)
+![Easy](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionEASY.png)
+
+Trust the browser to do something to stop these downgrades.  
+By using the HSTS header, you're telling the browser that your website should never be reached over plain HTTP.  
+There is however still a problem with this. The very first request for the websites page. At this point the browser has no idea about HSTS because it still hasn't fetched that first page that will come with the header. Welcome to [HSTS Preload](#network-countermeasures-tls-downgrade-hsts-preload)
+
+* [Another Slide Deck](https://speakerdeck.com/fmarier/integrity-protection-for-third-party-javascript) from Francois Marier. Also covering HTTP Strict Transport Security (HSTS)
+* MDN easily digestible [help](https://developer.mozilla.org/en-US/docs/Web/Security/CSP) on using HSTS
+* Easy Reading: [OWASP](https://www.owasp.org/index.php/HTTP_Strict_Transport_Security)
+* [IETF specification](https://tools.ietf.org/html/draft-ietf-websec-strict-transport-sec-14). Most browsers currently have support. IE < 12 doesn't. 12 is [expected to](http://blogs.msdn.com/b/ie/archive/2015/02/16/http-strict-transport-security-comes-to-internet-explorer.aspx).
+
+<a name="network-countermeasures-tls-downgrade-hsts-preload"/>
+##### HTTP Strict Transport Security (HSTS) Preload
+![Easy](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionEASY.png)
+
+This includes a list that browsers have with any domains that have been submitted. When a use requests one of the pages from a domain on the browsers HSTS preload list, the browser will always initiate all requests to that domain over TLS.
+
+In order to have your domain added to the browsers preload list, submit it [here](https://hstspreload.appspot.com/).
 
 <a name="network-countermeasures-firewall-router"/>
 #### Firewall/Router
@@ -837,6 +916,43 @@ _Todo_ document others.
 
 ### 4. SSM Risks that Solution Causes
 > Are there any? If so what are they?
+
+<a name="network-risks-that-solution-causes-wrongfully-trusting-the-loading-of-untrusted-web-resources"/>
+#### Wrongfully Trusting the Loading of Untrusted Web Resources
+
+<a name="network-risks-that-solution-causes-wrongfully-trusting-the-loading-of-untrusted-web-resources-csp"/>
+##### Content Security Policy (CSP)
+
+Trusting the (all supported) browser(s) to do the right thing.  
+Don't. Remember defence in depth. Expect each layer to fail, but do your best to make sure it doesn't. Check the likes of the OWASP <a href="https://www.owasp.org/index.php/Top_10_2013-A3-Cross-Site_Scripting_(XSS)">How Do I Prevent Cross-Site Scripting (XSS)</a> for taking the responsibility yourself rather than deferring to trust the clients browser.
+
+Take care in making sure all requests are to HTTPS URLs. You could also automate this as part of your linting procedure on a pre-commit hook or source control.
+
+Make sure your web server only ever responds over HTTPS, including the very first response.
+
+<a name="network-risks-that-solution-causes-wrongfully-trusting-the-loading-of-untrusted-web-resources-sri"/>
+##### Sub-resource Integrity (SRI)
+
+Similar to the above with trusting the browser to support the SRI header. All requests should be made over HTTPS. The server should not respond to any requests for unencrypted data.
+
+Take care in making sure all requests are to HTTPS URLs. You could also automate this as part of your linting procedure on a pre-commit hook or source control.
+
+Make sure your web server only ever responds over HTTPS, including the very first response.
+
+<a name="network-risks-that-solution-causes-tls-downgrade"/>
+#### TLS Downgrade
+
+<a name="network-risks-that-solution-causes-tls-downgrade-hsts"/>
+##### HTTP Strict Transport Security (HSTS)
+
+Unless the browsers know about your domain and have it added to their HSTS Preload list, then the connection is still not safe.
+
+Make sure your web server only ever responds over HTTPS, including the very first response.
+
+<a name="network-risks-that-solution-causes-tls-downgrade-hsts-preload"/>
+##### HTTP Strict Transport Security (HSTS) Preload
+
+Again your trusting the browser.
 
 ### 5. SSM Costs and Trade-offs
 > An exercise for the reader. What are they?
@@ -960,7 +1076,15 @@ See Justin Searls [talk](http://blog.testdouble.com/posts/2014-12-02-the-social-
 
 ### 3. SSM Countermeasures
 
-* Sanitising User Input _Todo_:
+<a name="web-application-countermeasures-sanitising-user-input"/>
+#### Sanitising User Input
+![Average](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionAVERAGE.png)
+
+
+*  _Todo_:
+
+<br>
+
 * Untrusted Crypto (Web Crypto API). Is this really a good idea? _Todo_
  * https://www.hackinparis.com/node/309
  * http://tonyarcieri.com/whats-wrong-with-webcrypto
