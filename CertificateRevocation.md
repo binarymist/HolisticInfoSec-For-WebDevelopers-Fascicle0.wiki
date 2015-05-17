@@ -1,4 +1,4 @@
-### An X.509 Certificate Revocation Evolution
+### The Condensed X.509 Certificate Revocation Evolution
 
 1. Server generates a public key pair.
 2. Keeps the private key for itself.
