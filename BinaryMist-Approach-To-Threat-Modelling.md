@@ -646,7 +646,7 @@ Many load testing tools also use this technique to stress a server or applicatio
 ##### ARP (Address Resolution Protocol)
 ![Easy Common Average Severe](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/easy-common-average-severe.png)
 
-Taking the IP spoofing attack further. The MitM sends out ARP messages across the LAN to the target telling it that the legitimate IP address that the target associates with the MitM box has now changed to the routers IP address. This way when the target wants to send a message to say the router, it looks up its ARP table for the routers IP address in order to find its MAC address and now gets the MitM MAC address for the routers IP address, thus the targets ARP cache is said to be poisoned with the MitM MAC address. The target goes ahead and sends its messages to the MitM box which can do what ever it likes with the data. Choose to drop the message or to forward it on to the router in its original or altered state.  
+Taking the IP spoofing attack further. The MitM sends out ARP messages across the LAN to the target telling it that the legitimate IP address that the target associates with the MitM box has now changed to say the routers IP address. This way when the target wants to send a message to say the router, it looks up its ARP table for the routers IP address in order to find its MAC address and now gets the MitM MAC address for the routers IP address, thus the targets ARP cache is said to be poisoned with the MitM MAC address. The target goes ahead and sends its messages to the MitM box which can do what ever it likes with the data. Choose to drop the message or to forward it on to the router in its original or altered state.  
 This attack only works on a LAN.  
 The attack is often used as a component of larger attacks, harvesting credentials, cookies, CSRF tokens, hijacking. Even using TLS, in many cases TLS can be [downgraded](network-identify-risks-tls-downgrade). 
 
@@ -754,13 +754,15 @@ Thoughts on [mitigations](http://www.jaringankita.com/blog/defense-arp-spoofing)
 ##### DNS
 ![Average](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionAVERAGE.png)
 
-Many cache poisoning attacks can be prevented on DNS servers by being less trusting of the information passed to them by other DNS servers, and ignoring any DNS records passed back which are not directly relevant to the query.  
-DNS cache poisoning
-Origin authentication of DNS data
-Data integrity
-Authenticated denial of existence
+Many cache poisoning attacks can be prevented on DNS servers by being less trusting of the information passed to them by other DNS servers, and ignoring any DNS records passed back which are not directly relevant to the query.
 
-[DNS Security Extensions](http://www.dnssec.net/) does this for us. You'll probably need to configure it though on your name server(s). I did. Make sure your [Name Server](http://www.dnssec.net/software) supports DNSSEC.
+[DNS Security Extensions](http://www.dnssec.net/) does the following for us. You'll probably need to configure it though on your name server(s). I did.
+* DNS cache poisoning
+* Origin authentication of DNS data
+* Data integrity
+* Authenticated denial of existence
+
+Make sure your [Name Server](http://www.dnssec.net/software) supports DNSSEC.
 
 <a name="network-countermeasures-spoofing-referrer"/>
 ##### Referrer
@@ -872,12 +874,15 @@ Tools such as openssl and the standard sha[256|512]sum programmes normally suppl
 
 Trust the browser to do something to stop these downgrades.  
 By using the HSTS header, you're telling the browser that your website should never be reached over plain HTTP.  
-There is however still a problem with this. The very first request for the websites page. At this point the browser has no idea about HSTS because it still hasn't fetched that first page that will come with the header. Welcome to [HSTS Preload](#network-countermeasures-tls-downgrade-hsts-preload)
+There is however still a problem with this. The very first request for the websites page. At this point the browser has no idea about HSTS because it still hasn't fetched that first page that will come with the header. Once the browser does receive the header, if it does, it records this information against the domain.  
+Welcome to [HSTS Preload](#network-countermeasures-tls-downgrade-hsts-preload)
 
 * [Another Slide Deck](https://speakerdeck.com/fmarier/integrity-protection-for-third-party-javascript) from Francois Marier. Also covering HTTP Strict Transport Security (HSTS)
 * MDN easily digestible [help](https://developer.mozilla.org/en-US/docs/Web/Security/CSP) on using HSTS
 * Easy Reading: [OWASP](https://www.owasp.org/index.php/HTTP_Strict_Transport_Security)
 * [IETF specification](https://tools.ietf.org/html/draft-ietf-websec-strict-transport-sec-14). Most browsers currently have support. IE < 12 doesn't. 12 is [expected to](http://blogs.msdn.com/b/ie/archive/2015/02/16/http-strict-transport-security-comes-to-internet-explorer.aspx).
+
+[Online Certificate Status Protocol (OCSP)](BinaryMist-Approach-To-Threat-Modelling.md/#online-certificate-status-protocol-ocsp) is very similar to HSTS, but at the X.509 certificate level.
 
 <a name="network-countermeasures-tls-downgrade-hsts-preload"/>
 ##### HTTP Strict Transport Security (HSTS) Preload
@@ -886,6 +891,8 @@ There is however still a problem with this. The very first request for the websi
 This includes a list that browsers have with any domains that have been submitted. When a use requests one of the pages from a domain on the browsers HSTS preload list, the browser will always initiate all requests to that domain over TLS.
 
 In order to have your domain added to the browsers preload list, submit it [here](https://hstspreload.appspot.com/).
+
+[OCSP Must-Staple](BinaryMist-Approach-To-Threat-Modelling.md/#fix-to-the-ocsp-stapling-problem) is very similar to HSTS Preload, but at the X.509 certificate level.
 
 <a name="network-countermeasures-firewall-router"/>
 #### Firewall/Router
