@@ -102,8 +102,9 @@ For the sake of compatibility the browser must initiate the request for stapling
 Most web servers currently on the internet don't support OCSP stapling, because it's off by default on most non windows servers.
 
 The following websites will tell you if a website supports OCSP, CRL, OCSP stapling and lots of other goodies:
-[digicert](https://www.digicert.com/help/)
-[ssl labs](https://www.ssllabs.com/ssltest/)
+
+* [digicert](https://www.digicert.com/help/)
+* [ssl labs](https://www.ssllabs.com/ssltest/)
 
 #### OCSP Stapling Problem
 
