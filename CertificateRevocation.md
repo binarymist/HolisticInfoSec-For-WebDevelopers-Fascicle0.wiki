@@ -15,8 +15,8 @@ You can see the root, intermediate and your certificate as part of the certifica
 What happened with Heartbleed is that the server's private keys were able to be located and stolen from RAM before they expired, so those keys had to be revoked. So the attackers that now had the private keys could set-up a cloned website with the stolen private key(s), then divert traffic to the cloned website by:
 
 * phishing
-* [DNS spoofing](BinaryMist-Approach-To-Threat-Modelling.md/#network-identify-risks-spoofing-dns)
-* [ARP spoofing](BinaryMist-Approach-To-Threat-Modelling.md/#network-identify-risks-spoofing-arp)
+* [DNS spoofing](BinaryMist-Approach-To-Threat-Modelling#network-identify-risks-spoofing-dns)
+* [ARP spoofing](BinaryMist-Approach-To-Threat-Modelling#network-identify-risks-spoofing-arp)
 * Many other ways
 
 Users would be non the wiser.
@@ -118,7 +118,7 @@ So how this now plays out: The browser on its first request to the web server, t
 There are two ways that the "must staple" are being looked at for solution. Check the OCSP Must-Staple section [here](https://casecurity.org/2014/06/18/ocsp-must-staple/):
 
 1. [In the certificate](http://tools.ietf.org/html/draft-hallambaker-tlssecuritypolicy-03) as discussed above
-2. An [interim solution](https://wiki.mozilla.org/CA:ImprovingRevocation#OCSP_Must-Staple) that TBH, doesn't look like much of a solution to me. It's to add a `Must-Staple` header to the response, which of course can easily be stripped out by a MitM on the very first response. This solution is very similar to HSTS that I discussed [here](BinaryMist-Approach-To-Threat-Modelling.md/#network-countermeasures-tls-downgrade-hsts). Of course if you want similar behaviour to the [HSTS Preload](BinaryMist-Approach-To-Threat-Modelling.md/#network-countermeasures-tls-downgrade-hsts-preload), then the "must staple" must be part of the certificate.
+2. An [interim solution](https://wiki.mozilla.org/CA:ImprovingRevocation#OCSP_Must-Staple) that TBH, doesn't look like much of a solution to me. It's to add a `Must-Staple` header to the response, which of course can easily be stripped out by a MitM on the very first response. This solution is very similar to HSTS that I discussed [here](BinaryMist-Approach-To-Threat-Modelling#network-countermeasures-tls-downgrade-hsts). Of course if you want similar behaviour to the [HSTS Preload](BinaryMist-Approach-To-Threat-Modelling#network-countermeasures-tls-downgrade-hsts-preload), then the "must staple" must be part of the certificate.
 
 As far as I know Firefox and Chrome are both working toward implementing Must-Staple in certificates, but 
 
