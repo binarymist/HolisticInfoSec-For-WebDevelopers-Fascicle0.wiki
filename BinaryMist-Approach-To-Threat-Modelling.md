@@ -817,10 +817,6 @@ tools such as free and open source [ArpON (ARP handler inspection)](http://arpon
 
 [OWASP Top 10 A3 Cross Site Scripting (XSS)](https://www.owasp.org/index.php/Top_10_2013-A3-Cross-Site_Scripting_(XSS))
 
-##### Sanitising User Input
-
-See [Sanitising User Input](#web-application-countermeasures-sanitising-user-input) under [Web App](#web-application).
-
 <a name="network-countermeasures-wrongfully-trusting-the-loading-of-untrusted-web-resources-csp"/>
 ##### Content Security Policy (CSP)
 ![Average](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionEASY.png)
@@ -979,9 +975,15 @@ Let's look at some of the practices we can use as developers to lift the level o
 
 #### Architecture
 
-<br>
+There are no architects in Scrum. Just Developers. Some of those developers have architect qualities. They like to step back often to see the bigger picture and understand the interactions between the components and the people using the software. Including every aspect to do with the end product, the people intending to use it and the risks.
+
+Agile architecture does a little design up front in collaboration with the team and everyone that has a vested interest. Agile architecture is not siloed, because it's part of development, just as analysing requirements and testing. It's all done in parallel.
+
+So, we don't really separate the discipline of architecture from a software developer that excels at doing what a traditional architect does as well as engineering.
 
 #### Security Test-Driven Development (STDD)
+
+////////////////////////////////////////////////////////////////////
 
 ![red green refactor](BinaryMist-Approach-To-Threat-Modelling-Assets/red_green_refactor.jpg)
 
@@ -1000,18 +1002,34 @@ http://www.continuumsecurity.net/services.html#testing
 
 [BSIMM Security Testing](https://www.bsimm.com/online/ssdl/st/)
 
-
+////////////////////////////////////////////////////////////////////
 
 #### Code Review
 
-[Coding standards and conventions](http://blog.binarymist.net/2012/12/19/javascript-coding-standards-and-guidelines/) to help remove some of the "wild west" attitudes and behaviours.
-   Decide how you're going to do things before you do them. Making sure whole team is on the same page.
+If we can't get the simple things right like [Coding standards and conventions](http://blog.binarymist.net/2012/12/19/javascript-coding-standards-and-guidelines/) to help remove some of the "wild west" attitudes and behaviours, then how will we ever get the complicated things right? The whole team needs to abide by the standards, conventions and guidelines.
 
-[Callback Hell Alternatives](http://blog.binarymist.net/2014/07/26/node-js-asynchronicity-and-callback-nesting/) for example
+[Callback Hell Alternatives](http://blog.binarymist.net/2014/07/26/node-js-asynchronicity-and-callback-nesting/) for example.
 
-Automated and manual approaches.
+Manual and Automated.
 
-[BSIMM Code Review](https://www.bsimm.com/online/ssdl/cr/)
+Check out the [BSIMM Code Review](https://www.bsimm.com/online/ssdl/cr/) for some good ideas.
+
+##### Linting, Static Analysis
+
+Start with the likes of JSHint. There are lots of other good tooling options.
+
+Techniques and tools to assist with automating
+
+* [https://wiki.mozilla.org/Security/B2G/JavaScript_code_analysis](https://wiki.mozilla.org/Security/B2G/JavaScript_code_analysis)
+* [JSPrime](https://www.youtube.com/watch?v=Vk5SPGpqiLc) Security focused
+
+##### Dynamic Analysis
+
+Tooling is still immature here. We've got a way to go, but lets start getting our feet wet.
+
+* [Titanium Code Processor](https://theoreticalideations.com/tag/titanium-code-processor/)
+* [Slide Deck](https://speakerdeck.com/ariya/dynamic-code-analysis-for-javascript)
+* [Jalangi](https://www.eecs.berkeley.edu/~gongliang13/jalangi_ff/)
 
 #### Techniques for Asserting Discipline
 
@@ -1019,21 +1037,13 @@ JavaScript is an inherently flexible and undisciplined language. This quality is
 
 I've been involved in many JavaScript project rescue missions where a development team can no longer understand what the monster they have created is doing, what state it is in and why? In almost all occasions, the developers on the team do not have a deep understanding of the language and often of any language. Because of this I always try and push the fact that JavaScript developers must do everything they can to understand the language. In most cases this means taking their learning home and getting intimate with JavaScripts beauty.
 
-Because of the distinct lack of discipline within JavaScript (unlike most other languages) I try and bring as much understanding around techniques that can help impose the extra rigour where and when it's needed. The beautiful thing about JavaScript is that when you really need to do something unconventional, you can, but I like to weigh up the trade-offs of either approach.
-
-Static code analysis. What do we have here and how much does it help?
-   What offerings do we currently have at our disposal and how much do they help us?
-   I'll walk through some of the offerings that provide insight into where our code is falling short and ideas on how we can improve the code.
-   Techniques and tools to assist with automating
-   (https://wiki.mozilla.org/Security/B2G/JavaScript_code_analysis)
-   (JSPrime: https://www.youtube.com/watch?v=Vk5SPGpqiLc)
-Dynamic code analysis.
+Because of the distinct lack of discipline within JavaScript (unlike most other languages) I try and bring as much understanding around techniques that can help impose the extra rigour where and when it's needed. The beautiful thing about JavaScript is that when you really need to do something unconventional, you can, but I like to **weigh up the trade-offs** of either approach.
 
 ##### Design by Contract (DbC)
 
 Enforcing preconditions, postconditions and invariants in our routines.
 That's right, we can even employ this design principle in JavaScript. I wrote about DbC in a [previous post](http://blog.binarymist.net/2010/10/11/lsp-dbc-and-nets-support/#dbc) in regards to usage in .Net.  
-In JavaScript, I believe the DbC principle is even more important as part of adding discipline and keeping us on the straight and narrow. I believe DbC is the principle that helps us achieve the [Liskov Substitution Principle](http://blog.binarymist.net/2010/10/11/lsp-dbc-and-nets-support/#lsp), which is the 'L' in the SOLID design mnemonic. These are the offerings I've noticed:
+In JavaScript, I believe the DbC principle is even more important as part of adding discipline and keeping us on the straight and narrow. I believe DbC is the principle that helps us achieve the [Liskov Substitution Principle](http://blog.binarymist.net/2010/10/11/lsp-dbc-and-nets-support/#lsp), which is the 'L' in the SOLID design mnemonic. These are the offerings I've noticed that provide support:
 
 1. [ristretto-js](https://code.google.com/p/ristretto-js/w/list)
 2. [contract-js on NPM](https://www.npmjs.com/package/contracts-js)
@@ -1044,7 +1054,11 @@ In many cases you can implement your cross cutting code contracts using AOP. Thi
       
 #### Hand-crafted Penetration Testing
 
-As previously discussed, this can be costly when performed late in a projects life cycle, so by automating as much as possible, including high level scans which help to identify starting points to attack, it leaves the developers to do what they do best. Get creative. There is no reason why developers can not take even some of the manual penetration testing effort on as part of their daily development practices. In fact in most teams I've lead, this has been exactly how we've worked.  
+As previously discussed, this can be costly when performed late in a projects life cycle, so by automating as much as possible, including high level scans which help to identify starting points to attack, it leaves the developers to do what they do best...
+
+Get creative.
+
+There is no reason why developers can not take even some of the manual penetration testing effort on as part of their daily development practices. In fact in most teams I've lead, this has been exactly how we've worked.  
 
 Some developers gravitate toward security more than others, so it's important to have at least a none zero number of developers with a security focus within each team to:
  1. take the lead on the security front
@@ -1055,15 +1069,77 @@ Take results from [higher level Asset Identification](#1-ssm-asset-identificatio
 
 ### 2. SSM Identify Risks
 Go through same process as we did at the [top level](#2-ssm-identify-risks), but for Web Application.
+
 * [MS Application Threats and Countermeasures](https://msdn.microsoft.com/en-us/library/ff648641.aspx#c02618429_008)
-* WebRTC _Todo_ http://blog.beefproject.com/2015/01/hooked-browser-meshed-networks-with.html  
-  http://blog.beefproject.com/2015/01/hooked-browser-meshed-networks-with_26.html
-* SQLi:
+* _Todo_ Exploit WebRTC
+ * [Part 1](http://blog.beefproject.com/2015/01/hooked-browser-meshed-networks-with.html)
+ * [Part 2](http://blog.beefproject.com/2015/01/hooked-browser-meshed-networks-with_26.html)
+
+<a name="web-application-identify-risks-lack-of-input-sanitisation"/>
+#### Lack of Input Sanitisation
+
+<a name="web-application-identify-risks-buffer-overflows"/>
+##### Buffer Overflows
+
+_Todo_
+
+<a name="web-application-identify-risks-cross-site-scripting"/>
+##### Cross-Site Scripting (XSS)
+
+_Todo_
+
+<a name="web-application-identify-risks-sqli"/>
+##### SQLi
+![Easy Common Average Severe](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/easy-common-average-severe.png)
 
 ![Hands On Hack](BinaryMist-Approach-To-Threat-Modelling-Assets/HandsOnHack.png)
 
  One of the simplest and quickest vulnerabilities to fix, yet it's still top of the hit lists.  
   _Todo_: Lets hammer this home some more.
+
+<a name="web-application-identify-risks-command-injection"/>
+##### Command Injection
+
+_Todo_
+
+<a name="web-application-identify-risks-ldap-injection"/>
+##### LDAP Injection
+
+_Todo_
+
+<a name="web-application-identify-risks-xpath-injection"/>
+##### XPath Injection
+
+_Todo_
+
+<a name="web-application-identify-risks-xquery-injection"/>
+##### XQuery Injection
+
+_Todo_
+
+<a name="web-application-identify-risks-xslt-injection"/>
+##### XSLT Injection
+
+_Todo_
+
+<a name="web-application-identify-risks-xml-injection"/>
+##### XML Injection
+
+_Todo_
+
+<a name="web-application-identify-risks-lack-of-authentication"/>
+#### Lack of Authentication
+
+_Todo_  
+_Todo_  
+...
+
+<a name="web-application-identify-risks-cryptography-on-the-client"/>
+#### Cryptography on the Client (AKA Untrusted Crypto)
+
+* Untrusted Crypto (Web Crypto API). Is this really a good idea? _Todo_
+ * [https://www.hackinparis.com/node/309](https://www.hackinparis.com/node/309)
+ * [http://tonyarcieri.com/whats-wrong-with-webcrypto](http://tonyarcieri.com/whats-wrong-with-webcrypto)
 
 <a name="web-application-identify-risks-consuming-free-and-open-source"/>
 #### Consuming Free and Open Source
@@ -1083,38 +1159,68 @@ See Justin Searls [talk](http://blog.testdouble.com/posts/2014-12-02-the-social-
 
 ### 3. SSM Countermeasures
 
-<a name="web-application-countermeasures-sanitising-user-input"/>
-#### Sanitising User Input
+* [MS Application Threats and Countermeasures](https://msdn.microsoft.com/en-us/library/ff648641.aspx#c02618429_008)
+
+<a name="web-application-countermeasures-lack-of-input-sanitisation"/>
+#### Lack of Input Sanitisation
+
+<a name="web-application-countermeasures-buffer-overflows"/>
+##### Buffer Overflows
+
+_Todo_
+
+<a name="web-application-countermeasures-cross-site-scripting"/>
+##### Cross-Site Scripting (XSS)
+
+_Todo_
+
+<a name="web-application-countermeasures-sqli"/>
+##### SQLi
 ![Average](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionAVERAGE.png)
 
+_Todo_
 
-*  _Todo_:
+<a name="web-application-countermeasures-command-injection"/>
+##### Command Injection
 
-<br>
+_Todo_
 
-* Untrusted Crypto (Web Crypto API). Is this really a good idea? _Todo_
- * https://www.hackinparis.com/node/309
- * http://tonyarcieri.com/whats-wrong-with-webcrypto
+<a name="web-application-countermeasures-ldap-injection"/>
+##### LDAP Injection
 
-* [MS Application Threats and Countermeasures](https://msdn.microsoft.com/en-us/library/ff648641.aspx#c02618429_008)
-* [Web Application Firewall (WAF)](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#wafs).  
-WAFs are similar to Intrusion Prevention Systems except they operate at the [Application Layer](http://en.wikipedia.org/wiki/Application_layer)(HTTP), Layer 7 of the [OSI model](http://en.wikipedia.org/wiki/OSI_model). So they understand the concerns of your web application at a technical level. WAFs protect your application against the likes of XSS, CSRF, SQLi, [Local File Inclusion (LFI)](https://www.owasp.org/index.php/Testing_for_Local_File_Inclusion), session hijacking, invalid requests (requests to things that don't exist (think 404)). WAFs sit in-line between a gateway and the web application. They run as a proxy. Either on the physical web server or on another network node, but only the traffic directed to the web application is inspected, where as an IDS/IPS inspects all network traffic passed through it's interfaces. WAFs use signatures that look like specific vulnerabilities to compare the network traffic targeting the web application and apply the associated rule(s) when matches are detected. Although not only limited to dealing with known signatures, some WAFs can detect and prevent attacks they haven't seen before like responses containing larger than specified payloads.
+_Todo_
 
- 1. [Fusker](https://www.npmjs.com/package/fusker). Not sure if this is still actively maintained. At this point, there hasn't been any recent commits for about three years, but it does look like the best offering we have at this stage for NodeJS. So if your looking to help a security project out...
- 2. [express-waf](https://www.npmjs.com/package/express-waf) has recent commits, but there is only a single developer working on it when I checked.
- 3. [AppSensor](http://appsensor.org/) brings detection -> prevention to your domain level. The project defines a conceptual framework and methodology that offers prescriptive guidance to implement intrusion detection and automated response into your application. Providing attack awareness baked in, with real-time defences.  
- Most applications today just take attacks & fall over. I've heard so many times we want our applications to fail securely when they get bad input.
- Screw that. We don't want our applications being bullied and failing securely. We want them to not fail at all in production, but rather defend themselves.
+<a name="web-application-countermeasures-xpath-injection"/>
+##### XPath Injection
 
-   AppSensor provides > 50 (signature based) detection points.
-Provides guidance on how to respond once attack identified.  
-Possible actions include:
-logging out the user,
-locking the account or notifying an administrator,
-more than a dozen response actions are described.
+_Todo_
 
+<a name="web-application-countermeasures-xquery-injection"/>
+##### XQuery Injection
 
+_Todo_
 
+<a name="web-application-countermeasures-xslt-injection"/>
+##### XSLT Injection
+
+_Todo_
+
+<a name="web-application-countermeasures-xml-injection"/>
+##### XML Injection
+
+_Todo_
+
+<a name="web-application-countermeasures-lack-of-authentication"/>
+#### Lack of Authentication
+
+_Todo_  
+_Todo_   
+...
+
+<a name="web-application-countermeasures-cryptography-on-the-client"/>
+#### Cryptography on the Client (AKA Untrusted Crypto)
+
+_Todo_
 
 <a name="web-application-countermeasures-consuming-free-and-open-source"/>
 #### Consuming Free and Open Source
@@ -1145,6 +1251,23 @@ Leverage [**RetireJS**](https://github.com/RetireJS/retire.js) to help you work 
 Test your web site with the RetireJS [online tool](http://retire.insecurity.today/)
 
 For .Net developers, there is the likes of [OWASP **SafeNuGet**](https://github.com/OWASP/SafeNuGet)
+
+#### Web Application Firewall (WAF)
+
+[WAFs](http://blog.binarymist.net/2014/12/27/installation-hardening-of-debian-web-server/#wafs) are similar to Intrusion Prevention Systems (IPS) except they operate at the [Application Layer](http://en.wikipedia.org/wiki/Application_layer)(HTTP), Layer 7 of the [OSI model](http://en.wikipedia.org/wiki/OSI_model). So they understand the concerns of your web application at a technical level. WAFs protect your application against the likes of XSS, CSRF, SQLi, [Local File Inclusion (LFI)](https://www.owasp.org/index.php/Testing_for_Local_File_Inclusion), session hijacking, invalid requests (requests to things that don't exist (think 404)). WAFs sit in-line between a gateway and the web application. They run as a proxy. Either on the physical web server or on another network node, but only the traffic directed to the web application is inspected, where as an IDS/IPS inspects all network traffic passed through it's interfaces. WAFs use signatures that look like specific vulnerabilities to compare the network traffic targeting the web application and apply the associated rule(s) when matches are detected. Although not only limited to dealing with known signatures, some WAFs can detect and prevent attacks they haven't seen before like responses containing larger than specified payloads.
+
+ 1. [Fusker](https://www.npmjs.com/package/fusker). Not sure if this is still actively maintained. At this point, there hasn't been any recent commits for about three years, but it does look like the best offering we have at this stage for NodeJS. So if your looking to help a security project out...
+ 2. [express-waf](https://www.npmjs.com/package/express-waf) has recent commits, but there is only a single developer working on it when I checked.
+ 3. [AppSensor](http://appsensor.org/) brings detection -> prevention to your domain level. The project defines a conceptual framework and methodology that offers prescriptive guidance to implement intrusion detection and automated response into your application. Providing attack awareness baked in, with real-time defences.  
+ Most applications today just take attacks & fall over. I've heard so many times we want our applications to fail securely when they get bad input.
+ Screw that. We don't want our applications being bullied and failing securely. We want them to not fail at all in production, but rather defend themselves.
+
+   AppSensor provides > 50 (signature based) detection points.
+Provides guidance on how to respond once attack identified.  
+Possible actions include:
+logging out the user,
+locking the account or notifying an administrator,
+more than a dozen response actions are described.
 
 ### 4. SSM Risks that Solution Causes
 > Are there any? If so what are they?
