@@ -125,4 +125,7 @@ As far as I know Firefox and Chrome are both working toward implementing Must-St
 
 #### Other Resources:
 
-The excellent [Steve Gibson (Security Now) OCSP Must Staple](https://www.grc.com/revocation/ocsp-must-staple.htm) write-up.
+* The excellent [Steve Gibson (Security Now) OCSP Must Staple](https://www.grc.com/revocation/ocsp-must-staple.htm) write-up
+* [Security Now Certificate Revocation Podcast](http://twit.cachefly.net/audio/sn/sn0453/sn0453.mp3)
+* [Security Now Certificate Revocation Notes](https://www.grc.com/sn/sn-453-notes.pdf)
+* [Security Now Certificate Revocation Transcript](https://www.grc.com/sn/sn-453.htm)
