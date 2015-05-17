@@ -875,7 +875,7 @@ Tools such as openssl and the standard sha[256|512]sum programmes normally suppl
 Trust the browser to do something to stop these downgrades.  
 By using the HSTS header, you're telling the browser that your website should never be reached over plain HTTP.  
 There is however still a problem with this. The very first request for the websites page. At this point the browser has no idea about HSTS because it still hasn't fetched that first page that will come with the header. Once the browser does receive the header, if it does, it records this information against the domain.  
-Welcome to [HSTS Preload](#network-countermeasures-tls-downgrade-hsts-preload)
+Welcome to [HSTS Preload](#user-content-network-countermeasures-tls-downgrade-hsts-preload)
 
 * [Another Slide Deck](https://speakerdeck.com/fmarier/integrity-protection-for-third-party-javascript) from Francois Marier. Also covering HTTP Strict Transport Security (HSTS)
 * MDN easily digestible [help](https://developer.mozilla.org/en-US/docs/Web/Security/CSP) on using HSTS
