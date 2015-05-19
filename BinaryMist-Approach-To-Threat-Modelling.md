@@ -987,6 +987,7 @@ So, we don't really separate the discipline of architecture from a software deve
 ![red green refactor](BinaryMist-Approach-To-Threat-Modelling-Assets/red_green_refactor.jpg)
 
 There are a couple of aspects I'd like to focus on here. You can simply continue to use your existing automated test suites and frameworks. All you have to do is:
+
 1. Add a security focused test API into the mix of your existing automated acceptance test suites.  
  You're chosen (language specific) BDD framework of choice, putting legs to your test conditions with automatable "[Given, When, Thens](http://blog.binarymist.net/2012/03/24/how-to-optimise-your-testing-effort/#planningTheTestEffort)".
 2. Add security focused BDD/TDD/ATDD tests.
@@ -1111,7 +1112,8 @@ Go through same process as we did at the [top level](#2-ssm-identify-risks), but
 <a name="web-application-identify-risks-buffer-overflows"/>
 ##### Buffer Overflows
 
-_Todo_ <!--- https://msdn.microsoft.com/en-us/library/ff648641.aspx#c02618429_008 -->
+_Todo_
+<!--- https://msdn.microsoft.com/en-us/library/ff648641.aspx#c02618429_008 -->
 
 <a name="web-application-identify-risks-cross-site-scripting"/>
 ##### Cross-Site Scripting (XSS)
