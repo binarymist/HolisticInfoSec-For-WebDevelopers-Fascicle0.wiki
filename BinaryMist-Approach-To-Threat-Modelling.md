@@ -981,29 +981,69 @@ Agile architecture does a little design up front in collaboration with the team 
 
 So, we don't really separate the discipline of architecture from a software developer that excels at doing what a traditional architect does as well as engineering.
 
+<br>
 #### Security Test-Driven Development (STDD)
-
-////////////////////////////////////////////////////////////////////
 
 ![red green refactor](BinaryMist-Approach-To-Threat-Modelling-Assets/red_green_refactor.jpg)
 
-What's so good about STDD and SBDD (B's Behaviour) is that it roles up Specifications, Design, Implementation and Verification all into one process. Driving development with tests is not about testing right? It's about creating code that's testable. Testable code is inherently well designed and gives us the ability to reason about the state at any given time.  
+There are a couple of aspects I'd like to focus on here. You can simply continue to use your existing automated test suites and frameworks. All you have to do is:
+1. Add a security focused test API into the mix of your existing automated acceptance test suites.  
+ You're chosen (language specific) BDD framework of choice, putting legs to your test conditions with automatable "[Given, When, Thens](http://blog.binarymist.net/2012/03/24/how-to-optimise-your-testing-effort/#planningTheTestEffort)".
+2. Add security focused BDD/TDD/ATDD tests.
+ This is the same amount of work as any other automated TDD, but it has the huge benefit of bringing the finding of security faults from where it's very expensive to fix:
+
+ ![Costs Of Change](BinaryMist-Approach-To-Threat-Modelling-Assets/CostOfChange.png)  
+
+  to where it's the cheapest possible place to fix:
+
+ ![Cost Of Change with STDD](BinaryMist-Approach-To-Threat-Modelling-Assets/CostOfChange-WithSTDD.png)
+
+
+1. Continuing No. 1 from above: [OWASP ZAP](https://www.owasp.org/index.php/OWASP_Zed_Attack_Proxy_Project) (which also comes [pre-installed on Kali Linux](http://blog.binarymist.net/2014/03/29/up-and-running-with-kali-linux-and-friends/#zap) ) is a particularly useful tool for SBDD and regression testing. Because it not only provides a manual tool similar to the likes of Burp Suite + with many other features. ZAP also has the ability to run as a HTTP proxy:
+ 1. You can run ZAP manually then through the menu Tools -> Options... -> API turn the HTTP API on
+ 2. Run ZAP from the command line using the -daemon flag
+
+ This allows us to within our Behavioural, Acceptance tests, send requests programmatically directly to the ZAP HTTP API to do what ever we could do manually with the tool against the System Under Test (SUT). You can of course use Selenium 2 (WebDriver) also to drive browser tests and in parallel. I discussed this in ["Automating Specificatioin by Example"](http://blog.binarymist.net/2014/02/22/automating-specification-by-example-for-net/#scope).
+
+ The ZAP API can be accessed directly or by any of the client implementations
+
+ * Node.JS (by way of [zaproxy](https://www.npmjs.com/package/zaproxy))
+ * Python
+ * PHP
+ * Ruby
+ * .Net [write-up](http://www.codeproject.com/Articles/708129/Automated-penetration-testing-in-the-Microsoft-sta), [source](https://github.com/gustavorhm/ZapPenTester). It's easy to see how the API is started and used [here](https://github.com/gustavorhm/ZapPenTester/blob/master/ZAPPenTester/Zap.cs).  
+ There's also the [OWASP Secure TDD Project](https://www.owasp.org/index.php/OWASP_Secure_TDD_Project). A .Net solution. This project appears to either be abandoned or just very low activity. Feel free to offer to help though if you're a .Net developer. I'm not sure I agree with one of the opening statements: "they need to cover all tests prior development". The approach that I'd take would be to write some specification (test), execute it, (red) -> Write the smallest amount of code possible to make it pass (green) -> Add to the specification (test)(refactor). As you can see that's your red->green->refactor loop, with the smallest amount possible for each iteration.
+ * Java. A couple of client projects useful for seeing how to use the ZAP API: [zap-webdriver](https://github.com/continuumsecurity/zap-webdriver), [bdd-security](https://github.com/continuumsecurity/bdd-security) <!--- http://www.continuumsecurity.net/bdd-intro.html -->
+
+ For getting started with OWASP ZAPs API chcek the
+ * [regression testing](https://code.google.com/p/zaproxy/wiki/SecRegTests)
+ * [API details](https://code.google.com/p/zaproxy/wiki/ApiDetails)
+2. Continuing No. 2 from above: This is adding another aspect to your existing TDD/BDD thought process. Instead of the business waiting until go-live before contracting the experts to beat up your system. Then tell you your security sucks. We take a proactive approach and move a lot of the effort traditionally performed at go-live up front, where you yourself as the developer can test and fix. Thus saving embarrassment and the business a lot of money.  
+BSIMM has some good [guidance on security testing](https://www.bsimm.com/online/ssdl/st/)
+
+What's so good about STDD and SBDD, is that it roles up Specifications, Design, Implementation and Verification all into one process. Thus working toward delivering each increment that's truly ["Done"](http://blog.binarymist.net/2013/03/02/how-to-increase-software-developer-productivity/#definitionOfDone). Driving development with tests is not about testing right? It's about creating code that's testable. Testable code is inherently well designed and gives us the ability to reason about the state at any given time.  
 OpenSSL Heartbleed and Apples Goto Fail could have been prevented if (S)TDD was used. Check out Mike Bland's [excellent study and POC](http://martinfowler.com/articles/testing-culture.html).
 
-You're chosen BDD framework of choice (language specific), putting legs to your test conditions with automatable "Given, When, Thens".
+<!--- Other Resources: http://www.continuumsecurity.net/services.html#testing -->
 
-Selenium 2 (WebDriver) for UI tests.
+<br>
+#### Hand-crafted Penetration Testing
 
-[OWASP ZAP API](https://www.owasp.org/index.php/OWASP_Zed_Attack_Proxy_Project). Comes [pre-installed on Kali](http://blog.binarymist.net/2014/03/29/up-and-running-with-kali-linux-and-friends/#zap) Linux
+Sometimes known as "gorilla testing".
 
-_Todo_: Lets show how this is done.
+As previously discussed, this can be costly when performed late in a projects life cycle, so by automating as much as possible, including high level scans which help to identify starting points to attack, it leaves the developers to do what they do best...
 
-http://www.continuumsecurity.net/services.html#testing
+Get creative.
 
-[BSIMM Security Testing](https://www.bsimm.com/online/ssdl/st/)
+There is no reason why developers can not take a good chunk of the manual penetration testing effort on as part of their daily development practices. In fact in most teams I've lead, this has been exactly how we've worked. The gorilla testing needs to be performed in parallel with the PBIs in the Scrum Backlog as developers pull them into Work I Progress (WIP).
 
-////////////////////////////////////////////////////////////////////
+Some developers gravitate toward security more than others, so it's important to have at least a none zero number of developers with a security focus within each team to:
+ 1. take the lead on the security front
+ 2. mentor and pass on their knowledge and passion to others
 
+BSIMM againg has some [good guidance](https://www.bsimm.com/online/deployment/pt/) on hands on penetration testing.
+
+<br>
 #### Code Review
 
 If we can't get the simple things right like [Coding standards and conventions](http://blog.binarymist.net/2012/12/19/javascript-coding-standards-and-guidelines/) to help remove some of the "wild west" attitudes and behaviours, then how will we ever get the complicated things right? The whole team needs to abide by the standards, conventions and guidelines.
@@ -1031,6 +1071,7 @@ Tooling is still immature here. We've got a way to go, but lets start getting ou
 * [Slide Deck](https://speakerdeck.com/ariya/dynamic-code-analysis-for-javascript)
 * [Jalangi](https://www.eecs.berkeley.edu/~gongliang13/jalangi_ff/)
 
+<br>
 #### Techniques for Asserting Discipline
 
 JavaScript is an inherently flexible and undisciplined language. This quality is a double edged sword. It provides us with extreme power and also allows us to slaughter ourselves. Discipline is very much needed in order to stay safe and be able to reason about our applications as they grow larger.
@@ -1051,18 +1092,7 @@ In JavaScript, I believe the DbC principle is even more important as part of add
 3. [contractual on NPM](https://www.npmjs.com/package/contractual)
 
 In many cases you can implement your cross cutting code contracts using AOP. This gets it out of your code, so that it's not in your face.
-      
-#### Hand-crafted Penetration Testing
 
-As previously discussed, this can be costly when performed late in a projects life cycle, so by automating as much as possible, including high level scans which help to identify starting points to attack, it leaves the developers to do what they do best...
-
-Get creative.
-
-There is no reason why developers can not take even some of the manual penetration testing effort on as part of their daily development practices. In fact in most teams I've lead, this has been exactly how we've worked.  
-
-Some developers gravitate toward security more than others, so it's important to have at least a none zero number of developers with a security focus within each team to:
- 1. take the lead on the security front
- 2. mentor and pass on their knowledge and passion to others
 
 ### 1. SSM Asset Identification
 Take results from [higher level Asset Identification](#1-ssm-asset-identification). Remove any that are not applicable. Add any newly discovered.
@@ -1081,7 +1111,7 @@ Go through same process as we did at the [top level](#2-ssm-identify-risks), but
 <a name="web-application-identify-risks-buffer-overflows"/>
 ##### Buffer Overflows
 
-_Todo_
+_Todo_ <!--- https://msdn.microsoft.com/en-us/library/ff648641.aspx#c02618429_008 -->
 
 <a name="web-application-identify-risks-cross-site-scripting"/>
 ##### Cross-Site Scripting (XSS)
