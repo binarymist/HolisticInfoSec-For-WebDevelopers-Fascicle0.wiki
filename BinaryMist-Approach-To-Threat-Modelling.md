@@ -1052,6 +1052,7 @@ There are a couple of aspects I'd like to focus on here. You can simply continue
 
  ![Cost Of Change with STDD](BinaryMist-Approach-To-Threat-Modelling-Assets/CostOfChange-WithSTDD.png)  
 
+<br>
 
 1. Continuing No. 1 from above: [OWASP ZAP](https://www.owasp.org/index.php/OWASP_Zed_Attack_Proxy_Project) (which also comes [pre-installed on Kali Linux](http://blog.binarymist.net/2014/03/29/up-and-running-with-kali-linux-and-friends/#zap) ) is a particularly useful tool for SBDD and regression testing. Because it not only provides a manual tool similar to the likes of Burp Suite + with many other features. ZAP also has the ability to run as a HTTP proxy:
  1. You can run ZAP manually then through the menu Tools -> Options... -> API turn the HTTP API on
