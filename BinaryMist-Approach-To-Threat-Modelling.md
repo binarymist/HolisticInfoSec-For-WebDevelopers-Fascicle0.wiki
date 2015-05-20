@@ -822,9 +822,28 @@ tools such as free and open source [ArpON (ARP handler inspection)](http://arpon
 ![Average](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionEASY.png)
 
 By using CSP, we're providing the browser with a white-list of the types of resources and from where, that we allow to be loaded.  
-We do this by specifying particular response headers (more specifically directives).  
+We do this by specifying particular response headers (more specifically directives).
+
+
+Names removed to save embarrassment. Sadly most banks don't take their web security very seriously.
+
+    curl --head https://reputable.kiwi.bank.co.nz/
+
+    Content-Security-Policy: default-src 'self' secure.reputable.kiwi.bank.co.nz;
+    connect-src 'self' secure.reputable.kiwi.bank.co.nz;
+    frame-src 'self' secure.reputable.kiwi.bank.co.nz player.vimeo.com;
+    img-src 'self' secure.reputable.kiwi.bank.co.nz *.g.doubleclick.net www.google.com www.google.co.nz www.google-analytics.com seal.entrust.net;
+    object-src 'self' secure.reputable.kiwi.bank.co.nz seal.entrust.net;
+    <!-- In either case, authors SHOULD NOT include either 'unsafe-inline' or data: as valid sources in their policies. Both enable XSS attacks by allowing code to be included directly in the document itself -->
+    <!-- unsafe-eval should go without saying -->
+    script-src 'self' 'unsafe-eval' 'unsafe-inline' secure.reputable.kiwi.bank.co.nz seal.entrust.net www.googletagmanager.com www.googleadservices.com www.google-analytics.com;
+    style-src 'self' 'unsafe-inline' secure.reputable.kiwi.bank.co.nz seal.entrust.net;
+
+
 Of course this is only as good as a clients connection is trusted. If the connection is not over TLS, then there is no real safety that the headers can't be changed. If the connection is over TLS, but the connection is intercepted before the TLS hand-shake, the same lack of trust applies. See the section on [TLS Downgrade](#network-countermeasures-tls-downgrade) for more information.  
 Not to be confused with Cross Origin Resource Sharing (CORS). CORS instructs the browser to over-ride the "same origin policy" thus allowing AJAX requests to be made to header specified alternative domains. For example: web site a allows restricted resources on its web page to be requested from another domain outside the domain from which the resource originated. Thus specifically knowing and allowing specific other domains access to its resources.
+
+
 
 * [Slide Deck](http://www.slideshare.net/fmarier/owaspnzday2012) from Francois Marier
 * [Another Slide Deck](https://speakerdeck.com/fmarier/integrity-protection-for-third-party-javascript) from Francois Marier. Also covering HTTP Strict Transport Security (HSTS)
@@ -868,7 +887,12 @@ Tools such as openssl and the standard sha[256|512]sum programmes normally suppl
 ##### HTTP Strict Transport Security (HSTS)
 ![Easy](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionEASY.png)
 
-Trust the browser to do something to stop these downgrades.  
+Trust the browser to do something to stop these **downgrades**.
+
+    curl --head https://reputable.kiwi.bank.co.nz/
+
+    Strict-Transport-Security: max-age=31536000
+
 By using the HSTS header, you're telling the browser that your website should never be reached over plain HTTP.  
 There is however still a problem with this. The very first request for the websites page. At this point the browser has no idea about HSTS because it still hasn't fetched that first page that will come with the header. Once the browser does receive the header, if it does, it records this information against the domain.  
 Welcome to [HSTS Preload](#user-content-network-countermeasures-tls-downgrade-hsts-preload)
@@ -1324,7 +1348,7 @@ For .Net developers, there is the likes of [OWASP **SafeNuGet**](https://github.
  We don't want our applications being bullied and failing securely.  
  We want them to not fail at all in production, but rather defend themselves.
  
- The project defines a conceptual framework and methodology that offers prescriptive guidance to implement intrusion detection and automated response into your application. Providing attack awareness baked in, with real-time defences.
+ The project defines a conceptual framework and methodology that offers prescriptive guidance to implement intrusion detection and automated response into your applications. Providing attack awareness baked in, with real-time defences.
   
  AppSensor provides > 50 (signature based) detection points.
 Provides guidance on how to respond once attack identified.  
