@@ -1108,6 +1108,32 @@ Go through same process as we did at the [top level](#2-ssm-identify-risks), but
  * [Part 1](http://blog.beefproject.com/2015/01/hooked-browser-meshed-networks-with.html)
  * [Part 2](http://blog.beefproject.com/2015/01/hooked-browser-meshed-networks-with_26.html)
 
+This slide was from a talk I did at OWASP NZ Day 2013. The top 10 vulnerabilities don’t change a lot
+
+<br>
+
+![OWASP Top 10 2013](BinaryMist-Approach-To-Threat-Modelling-Assets/2013OWASPTop10.jpg)
+
+<br>
+
+They were actually very similar 10 years ago.
+   
+The unchangeable vulnerabilities are:
+
+* No. 1 Injection (and the easiest to fix)
+* No. 2 Broken Authentication and Session Management
+* No. 3 XSS
+* No. 4 Insecure Direct Object References
+* No. 5 Security Misconfiguration
+* No. 8 Frameworks are helping with CSRF
+* No. 9 is new, because we’re now consuming a lot more packages without vetting them.
+
+<br>
+
+![Some Things Dont Change](BinaryMist-Approach-To-Threat-Modelling-Assets/OWASPTop10SomeThingsDontChange.jpg)
+
+<br>
+
 <a name="web-application-identify-risks-lack-of-input-sanitisation"/>
 #### Lack of Input Sanitisation
 
@@ -1292,11 +1318,15 @@ For .Net developers, there is the likes of [OWASP **SafeNuGet**](https://github.
 
  1. [Fusker](https://www.npmjs.com/package/fusker). Not sure if this is still actively maintained. At this point, there hasn't been any recent commits for about three years, but it does look like the best offering we have at this stage for NodeJS. So if your looking to help a security project out...
  2. [express-waf](https://www.npmjs.com/package/express-waf) has recent commits, but there is only a single developer working on it when I checked.
- 3. [AppSensor](http://appsensor.org/) brings detection -> prevention to your domain level. The project defines a conceptual framework and methodology that offers prescriptive guidance to implement intrusion detection and automated response into your application. Providing attack awareness baked in, with real-time defences.  
- Most applications today just take attacks & fall over. I've heard so many times we want our applications to fail securely when they get bad input.
- Screw that. We don't want our applications being bullied and failing securely. We want them to not fail at all in production, but rather defend themselves.
-
-   AppSensor provides > 50 (signature based) detection points.
+ 3. [AppSensor](http://appsensor.org/) brings detection -> prevention to your domain level.  
+ Most applications today just take attacks & fall over.  
+ I've heard so many times we want our applications to fail securely when they get bad input.  
+ We don't want our applications being bullied and failing securely.  
+ We want them to not fail at all in production, but rather defend themselves.
+ 
+ The project defines a conceptual framework and methodology that offers prescriptive guidance to implement intrusion detection and automated response into your application. Providing attack awareness baked in, with real-time defences.
+  
+ AppSensor provides > 50 (signature based) detection points.
 Provides guidance on how to respond once attack identified.  
 Possible actions include:
 logging out the user,
