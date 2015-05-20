@@ -835,8 +835,8 @@ connect-src 'self' secure.reputable.kiwi.bank.co.nz;
 frame-src 'self' secure.reputable.kiwi.bank.co.nz player.vimeo.com;
 img-src 'self' secure.reputable.kiwi.bank.co.nz *.g.doubleclick.net www.google.com www.google.co.nz www.google-analytics.com seal.entrust.net;
 object-src 'self' secure.reputable.kiwi.bank.co.nz seal.entrust.net;
-<!-- In either case, authors SHOULD NOT include either 'unsafe-inline' or data: as valid sources in their policies. Both enable XSS attacks by allowing code to be included directly in the document itself -->
-<!-- unsafe-eval should go without saying -->
+# In either case, authors SHOULD NOT include either 'unsafe-inline' or data: as valid sources in their policies. Both enable XSS attacks by allowing code to be included directly in the document itself
+# unsafe-eval should go without saying
 script-src 'self' 'unsafe-eval' 'unsafe-inline' secure.reputable.kiwi.bank.co.nz seal.entrust.net www.googletagmanager.com www.googleadservices.com www.google-analytics.com;
 style-src 'self' 'unsafe-inline' secure.reputable.kiwi.bank.co.nz seal.entrust.net;
 ```
