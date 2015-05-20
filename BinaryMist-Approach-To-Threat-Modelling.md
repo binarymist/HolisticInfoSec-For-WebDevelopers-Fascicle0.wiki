@@ -827,6 +827,7 @@ We do this by specifying particular response headers (more specifically directiv
 
 Names removed to save embarrassment. Sadly most banks don't take their web security very seriously.
 
+    ```bash
     curl --head https://reputable.kiwi.bank.co.nz/
 
     Content-Security-Policy: default-src 'self' secure.reputable.kiwi.bank.co.nz;
@@ -838,6 +839,7 @@ Names removed to save embarrassment. Sadly most banks don't take their web secur
     <!-- unsafe-eval should go without saying -->
     script-src 'self' 'unsafe-eval' 'unsafe-inline' secure.reputable.kiwi.bank.co.nz seal.entrust.net www.googletagmanager.com www.googleadservices.com www.google-analytics.com;
     style-src 'self' 'unsafe-inline' secure.reputable.kiwi.bank.co.nz seal.entrust.net;
+    ```
 
 
 Of course this is only as good as a clients connection is trusted. If the connection is not over TLS, then there is no real safety that the headers can't be changed. If the connection is over TLS, but the connection is intercepted before the TLS hand-shake, the same lack of trust applies. See the section on [TLS Downgrade](#network-countermeasures-tls-downgrade) for more information.  
@@ -864,9 +866,11 @@ Provides the browser with the ability to verify that fetched resources (the actu
 How it plays out:  
 Requested resources also have an attribute `integrity` with the cryptographic hash of the expected resource. The browser checks the actual hash against the expected hash. If they don't match the requested resource will be blocked.
 
+    ```html
     <script src="https://example.com/example-framework.js"
         integrity="sha256-C6CB9UYIS9UJeqinPHWTHVqh/E1uhG5Twh+Y5qFQmYg="
         crossorigin="anonymous"></script>
+        ```
 
 This is of course only useful for content that changes rarely or is under your control. Scripts that are dynamically generated and out of your control are not really a good fit for SRI. If they're dynamically generated as part of your build, then you can also embed the hash into the requesting resource as part of your build process. 
 Currently `script` and `link` tags are supported. Future versions of the specification are likely to expand this coverage to other tags.
@@ -889,9 +893,11 @@ Tools such as openssl and the standard sha[256|512]sum programmes normally suppl
 
 Trust the browser to do something to stop these **downgrades**.
 
+    ```bash
     curl --head https://reputable.kiwi.bank.co.nz/
 
     Strict-Transport-Security: max-age=31536000
+    ```
 
 By using the HSTS header, you're telling the browser that your website should never be reached over plain HTTP.  
 There is however still a problem with this. The very first request for the websites page. At this point the browser has no idea about HSTS because it still hasn't fetched that first page that will come with the header. Once the browser does receive the header, if it does, it records this information against the domain.  
