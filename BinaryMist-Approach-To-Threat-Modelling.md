@@ -82,8 +82,8 @@ How they could be leaking IP.
  * Risk = Likelihood * Impact
 * Just as you would with any development features, create Product Backlog Items (PBI's) and order based on highest scoring risks.
 
- ![what to fix first](BinaryMist-Approach-To-Threat-Modelling-Assets/BobTheBuilder.png)
- <!---This is where the images live: https://raw.githubusercontent.com/wiki/binarymist/HolisticInfoSec-For-WebDevelopers/BinaryMist-Approach-To-Threat-Modelling-Assets/BobTheBuilder.png-->
+ ![what to fix first](BinaryMist-Approach-To-Threat-Modelling-Assets/BobTheBuilder.jpg)
+ <!---This is where the images live: https://raw.githubusercontent.com/wiki/binarymist/HolisticInfoSec-For-WebDevelopers/BinaryMist-Approach-To-Threat-Modelling-Assets/BobTheBuilder.jpg-->
 
 Keep your eye on the [vulnerability advisories](https://web.nvd.nist.gov/view/vuln/search)
 
