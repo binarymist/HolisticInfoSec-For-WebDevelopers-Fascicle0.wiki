@@ -25,6 +25,12 @@ Iterate on the 30,000' view, then iterate on each of the 10,000' views that are 
 
 _At this stage a lot of the content is in an external presentation to be delivered at [CampJS](http://v.campjs.com/#kim-carter)_
 
+<br>
+
+Where ever you see the following fiddling devil. It means there's a hands on attack demo coming up:
+
+![Hands On Hack](BinaryMist-Approach-To-Threat-Modelling-Assets/HandsOnHack.png)
+
 ## Starting with the 30,000' view
 
 ![30,000' view](BinaryMist-Approach-To-Threat-Modelling-Assets/30000View.gif)
@@ -281,7 +287,12 @@ The government that imprisoned Kevin Mitnick for nearly five years, later [sough
 ![Easy WideSpread Difficult Low](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/easy-widespread-difficult-low.png)
 
 This is arranging an impersonated identification (name or number) to be displayed on the receiving end of a phone that's in the state of receiving a call. The telephony providers don't perform authentication on whether the caller Id is valid or spoofed. To disambiguate, this is the caller Id and not the caller number.  
-This can be quite a useful confirmation for a social engineer to use as part of their pretexting. Caller Id spoofing has been around since at least 2004, with companies offering paid services like SpoofCard, SpoofTell, Jumblo and many more.
+This can be quite a useful confirmation for a social engineer to use as part of their pretexting. Caller Id spoofing has been around since at least 2004, with companies offering paid services like:
+
+* SpoofCard
+* SpoofTell
+* Jumblo
+* and many more.
 
 Or you can DIY with the likes of [Asterisk](http://www.asterisk.org/get-started) an open source framework providing all the tools anyone would need to spoof caller Ids and much more.
 
@@ -398,7 +409,7 @@ The following books have been influential for me and the above content should re
 <a name="cloud"/>
 ![10,000' view of Cloud and In-house Cloud Security](BinaryMist-Approach-To-Threat-Modelling-Assets/10000Cloud.gif)
 
-See [VPS](#vps), as it has a lot of similarities due to the fact that in many cases your VPS may be one someone else's hardware and in their control.
+See [VPS](#vps), as it has a lot of similarities due to the fact that in many cases your VPS may be on someone else's hardware and in their control.
 
 ### 1. SSM Asset Identification
 Take results from [higher level Asset Identification](#1-ssm-asset-identification). Remove any that are not applicable. Add any newly discovered.
@@ -679,6 +690,8 @@ This comes under the [OWASP Top 10 A7 Missing Function Level Access Control](htt
 Often websites will allow access to certain resources so long as the request was referred from a specific page defined by the `referer` header.  
 The referrer (spelled `referer`) field in HTTP requests can be intercepted and modified, so it's not a good idea to use it for authentication or authorisation.
 
+![Hands On Hack](BinaryMist-Approach-To-Threat-Modelling-Assets/HandsOnHack.png)
+
 <a name="network-identify-risks-spoofing-email-address"/>
 ##### E-Mail Address
 ![Easy Widespread Average Severe](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/easy-widespread-average-moderate.png)
@@ -703,11 +716,15 @@ An attacker can clone a legitimate website (with the likes of the Social Enginee
 
 Often a website is cloned that the victim visits regularly, which can even remove the need for social engineering, phishing, email spoofing. The victim visits the attackers cloned website due to ARP or DNS spoofing. The attacker can do any number of things at this point. Simply harvest credentials or launch many different types of attacks. For example Subterfuge to run a plethora of attacks against the victims browser through the likes of the Metasploit Browser AutoPwn module. If >0 attacks are successful, the attacker will usually get a remote command shell to the victims system. Then simply forward them onto the legitimate website without them even being aware of the attack.
 
+![Hands On Hack](BinaryMist-Approach-To-Threat-Modelling-Assets/HandsOnHack.png)
+
 <a name="network-identify-risks-wrongfully-trusting-the-loading-of-untrusted-web-resources"/>
 #### Wrongfully Trusting the Loading of Untrusted Web Resources
 ![Average VeryWidespread Easy Moderate](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/average-verywidespread-easy-moderate.png)
 
 By default, the browser allows all resources from all locations to be loaded. What would happen if one of those servers was compromised or an attacker was tampering with the payload potentially changing what was expected for something malicious to be executed once loaded?
+
+![Hands On Hack](BinaryMist-Approach-To-Threat-Modelling-Assets/HandsOnHack.png)
 
 <a name="network-identify-risks-tls-downgrade"/>
 #### TLS Downgrade
@@ -815,7 +832,13 @@ tools such as free and open source [ArpON (ARP handler inspection)](http://arpon
 <a name="network-countermeasures-wrongfully-trusting-the-loading-of-untrusted-web-resources"/>
 #### Wrongfully Trusting the Loading of Untrusted Web Resources
 
-[OWASP Top 10 A3 Cross Site Scripting (XSS)](https://www.owasp.org/index.php/Top_10_2013-A3-Cross-Site_Scripting_(XSS))
+* Escaping all untrusted data based on it's context (where and what it is)
+* White-list
+* Constrain to types where possibly
+* Constrain max / min lengths.
+* Basically think in terms of least privilege
+
+<a href="https://www.owasp.org/index.php/Top_10_2013-A3-Cross-Site_Scripting_(XSS)">OWASP Top 10 A3 Cross Site Scripting (XSS)</a>
 
 <a name="network-countermeasures-wrongfully-trusting-the-loading-of-untrusted-web-resources-csp"/>
 ##### Content Security Policy (CSP)
@@ -1027,7 +1050,7 @@ There are a couple of aspects I'd like to focus on here. You can simply continue
 
   to where it's the cheapest possible place to fix:
 
- ![Cost Of Change with STDD](BinaryMist-Approach-To-Threat-Modelling-Assets/CostOfChange-WithSTDD.png)
+ ![Cost Of Change with STDD](BinaryMist-Approach-To-Threat-Modelling-Assets/CostOfChange-WithSTDD.png)  
 
 
 1. Continuing No. 1 from above: [OWASP ZAP](https://www.owasp.org/index.php/OWASP_Zed_Attack_Proxy_Project) (which also comes [pre-installed on Kali Linux](http://blog.binarymist.net/2014/03/29/up-and-running-with-kali-linux-and-friends/#zap) ) is a particularly useful tool for SBDD and regression testing. Because it not only provides a manual tool similar to the likes of Burp Suite + with many other features. ZAP also has the ability to run as a HTTP proxy:
@@ -1038,19 +1061,21 @@ There are a couple of aspects I'd like to focus on here. You can simply continue
 
  The ZAP API can be accessed directly or by any of the client implementations
 
- * Node.JS (by way of [zaproxy](https://www.npmjs.com/package/zaproxy))
- * Python
- * PHP
- * Ruby
- * .Net [write-up](http://www.codeproject.com/Articles/708129/Automated-penetration-testing-in-the-Microsoft-sta), [source](https://github.com/gustavorhm/ZapPenTester). It's easy to see how the API is started and used [here](https://github.com/gustavorhm/ZapPenTester/blob/master/ZAPPenTester/Zap.cs).  
+  * Node.JS (by way of [zaproxy](https://www.npmjs.com/package/zaproxy))
+  * Python
+  * PHP
+  * Ruby
+  * .Net [write-up](http://www.codeproject.com/Articles/708129/Automated-penetration-testing-in-the-Microsoft-sta), [source](https://github.com/gustavorhm/ZapPenTester). It's easy to see how the API is started and used [here](https://github.com/gustavorhm/ZapPenTester/blob/master/ZAPPenTester/Zap.cs).  
  There's also the [OWASP Secure TDD Project](https://www.owasp.org/index.php/OWASP_Secure_TDD_Project). A .Net solution. This project appears to either be abandoned or just very low activity. Feel free to offer to help though if you're a .Net developer. I'm not sure I agree with one of the opening statements: "they need to cover all tests prior development". The approach that I'd take would be to write some specification (test), execute it, (red) -> Write the smallest amount of code possible to make it pass (green) -> Add to the specification (test)(refactor). As you can see that's your red->green->refactor loop, with the smallest amount possible for each iteration.
- * Java. A couple of client projects useful for seeing how to use the ZAP API: [zap-webdriver](https://github.com/continuumsecurity/zap-webdriver), [bdd-security](https://github.com/continuumsecurity/bdd-security)
+  * Java. A couple of client projects useful for seeing how to use the ZAP API: [zap-webdriver](https://github.com/continuumsecurity/zap-webdriver), [bdd-security](https://github.com/continuumsecurity/bdd-security)
 
-<!--- http://www.continuumsecurity.net/bdd-intro.html -->
+  <!--- http://www.continuumsecurity.net/bdd-intro.html -->
 
  For getting started with OWASP ZAPs API chcek the
- * [regression testing](https://code.google.com/p/zaproxy/wiki/SecRegTests)
- * [API details](https://code.google.com/p/zaproxy/wiki/ApiDetails)
+
+  * [regression testing](https://code.google.com/p/zaproxy/wiki/SecRegTests)
+  * [API details](https://code.google.com/p/zaproxy/wiki/ApiDetails)
+
 2. Continuing No. 2 from above: This is adding another aspect to your existing TDD/BDD thought process. Instead of the business waiting until go-live before contracting the experts to beat up your system. Then tell you your security sucks. We take a proactive approach and move a lot of the effort traditionally performed at go-live up front, where you yourself as the developer can test and fix. Thus saving embarrassment and the business a lot of money.  
 BSIMM has some good [guidance on security testing](https://www.bsimm.com/online/ssdl/st/)
 
