@@ -1192,6 +1192,7 @@ The unchangeable vulnerabilities are:
 
 <a name="web-application-identify-risks-lack-of-input-sanitisation"/>
 #### Lack of Input Sanitisation
+![Easy Common Average Severe](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/easy-common-average-severe.png)
 
 <a name="web-application-identify-risks-buffer-overflows"/>
 ##### Buffer Overflows
@@ -1206,17 +1207,16 @@ _Todo_
 
 <a name="web-application-identify-risks-sqli"/>
 ##### SQLi
-![Easy Common Average Severe](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/easy-common-average-severe.png)
 
 ![Hands On Hack](BinaryMist-Approach-To-Threat-Modelling-Assets/HandsOnHack.png)
 
  One of the simplest and quickest vulnerabilities to fix, yet it's still top of the hit lists.  
-  _Todo_: Lets hammer this home some more.
+ Lets hammer this home some more.
 
 <a name="web-application-identify-risks-command-injection"/>
 ##### Command Injection
 
-_Todo_
+![Hands On Hack](BinaryMist-Approach-To-Threat-Modelling-Assets/HandsOnHack.png)
 
 <a name="web-application-identify-risks-ldap-injection"/>
 ##### LDAP Injection
@@ -1279,6 +1279,13 @@ See Justin Searls [talk](http://blog.testdouble.com/posts/2014-12-02-the-social-
 
 <a name="web-application-countermeasures-lack-of-input-sanitisation"/>
 #### Lack of Input Sanitisation
+![Average](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionAVERAGE.png)
+
+* All user input should be escaped
+* Ideally user input should conform to white lists
+* Database accounts (in fact all accounts) should use least privilege
+* I cover input sanitisation [here](http://blog.binarymist.net/2012/11/04/sanitising-user-input-from-browser-part-1/)
+* Well structured data, like dates, social security numbers, zip codes, e-mail addresses, etc. then the developer should be able to define a very strong validation pattern
 
 <a name="web-application-countermeasures-buffer-overflows"/>
 ##### Buffer Overflows
@@ -1292,21 +1299,18 @@ _Todo_
 
 <a name="web-application-countermeasures-sqli"/>
 ##### SQLi
-![Average](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionAVERAGE.png)
 
 There are a few options here:
 
 * Use prepared statements and/or parameterised queries
 * Consider using Stored Procedures
-* All user input should be escaped
-* Ideally user input should conform to white lists
-* Database accounts (in fact all accounts) should use least privilege
 * Read up on the [OWASP SQLi Prevention Cheat Sheet](https://www.owasp.org/index.php/SQL_Injection_Prevention_Cheat_Sheet)
 
 <a name="web-application-countermeasures-command-injection"/>
 ##### Command Injection
 
-_Todo_
+On top of the points mentioned above under [Lack of Input Sanitisation](#web-application-countermeasures-lack-of-input-sanitisation)
+[This article](http://www.golemtechnologies.com/articles/shell-injection) is quite good.
 
 <a name="web-application-countermeasures-ldap-injection"/>
 ##### LDAP Injection
