@@ -1041,9 +1041,9 @@ So, we don't really separate the discipline of architecture from a software deve
 
 There are a couple of aspects I'd like to focus on here. You can simply continue to use your existing automated test suites and frameworks. All you have to do is:
 
-1. Add a security focused test API into the mix of your existing automated acceptance test suites.  
+1. Add a **security focused test API** into the mix of your existing automated acceptance test suites.  
  You're chosen (language specific) BDD framework of choice, putting legs to your test conditions with automatable "[Given, When, Thens](http://blog.binarymist.net/2012/03/24/how-to-optimise-your-testing-effort/#planningTheTestEffort)".
-2. Add security focused BDD/TDD/ATDD tests.
+2. Add **security focused BDD/TDD/ATDD** tests.
  This is the same amount of work as any other automated TDD, but it has the huge benefit of bringing the finding of security faults from where it's very expensive to fix:
 
  ![Costs Of Change](BinaryMist-Approach-To-Threat-Modelling-Assets/CostOfChange.png)  
@@ -1060,7 +1060,7 @@ There are a couple of aspects I'd like to focus on here. You can simply continue
 
  This allows us to within our Behavioural, Acceptance tests, send requests programmatically directly to the ZAP HTTP API to do what ever we could do manually with the tool against the System Under Test (SUT). You can of course use Selenium 2 (WebDriver) also to drive browser tests and in parallel. I discussed this in ["Automating Specificatioin by Example"](http://blog.binarymist.net/2014/02/22/automating-specification-by-example-for-net/#scope).
 
- The ZAP API can be accessed directly or by any of the client implementations
+ The ZAP API can be accessed directly or by any of the following client implementations:
 
   * Node.JS (by way of [zaproxy](https://www.npmjs.com/package/zaproxy))
   * Python
@@ -1077,7 +1077,7 @@ There are a couple of aspects I'd like to focus on here. You can simply continue
   * [regression testing](https://code.google.com/p/zaproxy/wiki/SecRegTests)
   * [API details](https://code.google.com/p/zaproxy/wiki/ApiDetails)
 
-2. Continuing No. 2 from above: This is adding another aspect to your existing TDD/BDD thought process. Instead of the business waiting until go-live before contracting the experts to beat up your system. Then tell you your security sucks. We take a proactive approach and move a lot of the effort traditionally performed at go-live up front, where you yourself as the developer can test and fix. Thus saving embarrassment and the business a lot of money.  
+2. Continuing No. 2 from above: This is adding another aspect to your existing TDD/BDD thought process. Instead of the business waiting until go-live before contracting the experts to beat up your system. Then tell you **your security sucks**. We take a proactive approach and move a lot of the effort traditionally performed at go-live **up front**, where you yourself as the developer can test and fix. Thus saving embarrassment and the business a lot of money.  
 BSIMM has some good [guidance on security testing](https://www.bsimm.com/online/ssdl/st/)
 
 What's so good about STDD and SBDD, is that it roles up Specifications, Design, Implementation and Verification all into one process. Thus working toward delivering each increment that's truly ["Done"](http://blog.binarymist.net/2013/03/02/how-to-increase-software-developer-productivity/#definitionOfDone). Driving development with tests is not about testing right? It's about creating code that's testable. Testable code is inherently well designed and gives us the ability to reason about the state at any given time.  
@@ -1294,7 +1294,14 @@ _Todo_
 ##### SQLi
 ![Average](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionAVERAGE.png)
 
-_Todo_
+There are a few options here:
+
+* Use prepared statements and/or parameterised queries
+* Consider using Stored Procedures
+* All user input should be escaped
+* Ideally user input should conform to white lists
+* Database accounts (in fact all accounts) should use least privilege
+* Read up on the [OWASP SQLi Prevention Cheat Sheet](https://www.owasp.org/index.php/SQL_Injection_Prevention_Cheat_Sheet)
 
 <a name="web-application-countermeasures-command-injection"/>
 ##### Command Injection
