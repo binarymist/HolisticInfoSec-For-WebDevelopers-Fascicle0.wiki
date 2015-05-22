@@ -1139,6 +1139,12 @@ I've been involved in many JavaScript project rescue missions where a developmen
 
 Because of the distinct lack of discipline within JavaScript (unlike most other languages) I try and bring as much understanding around techniques that can help impose the extra rigour where and when it's needed. The beautiful thing about JavaScript is that when you really need to do something unconventional, you can, but I like to **weigh up the trade-offs** of either approach.
 
+##### Static Type Checking
+
+In JavaScript we need as much help as we can to fail fast. Static type checking gives us this. It also feels like the step before DbC.
+* [flow](http://flowtype.org/) looks to be a good option. Providing consumers with the option of introducing type checking progressivly and/or to certain parts that make the most sense. Or rather missing parts that require the extra flexibility.
+
+
 ##### Design by Contract (DbC)
 
 Enforcing preconditions, postconditions and invariants in our routines.
