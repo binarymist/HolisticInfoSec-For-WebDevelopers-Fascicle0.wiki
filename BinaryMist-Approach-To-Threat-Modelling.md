@@ -102,7 +102,7 @@ Keep your eye on the [vulnerability advisories](https://web.nvd.nist.gov/view/vu
 
 This is really dependent on the solution(s) you discover.
 
-* Make sure before you test that you have written permission for all the areas that your about to test, documenting what could possibly go wrong.
+* Make sure before you test that you have written permission for all the areas that you're about to test, documenting what could possibly go wrong.
 * Make sure you have backups and that they work.
 * Complacency?
 * Spending too much on technological solutions and ignoring the fact that the person on the front desk can easily be tricked to reveal information an attacker needs or lower the defences of a computer system. See the section on [People](#people).
@@ -220,7 +220,7 @@ There are at least a couple of strategies to deal with RFID tag cloning
     2. There are all sorts of methods that the chip manufacturers and security community are using to make the cloning more costly in terms of time and effort.
 2. Detecting, reacting when it does happen. Methods such as:
     1. writing a new random number on the tag's memory every time it's scanned. When a tag is scanned with the same id as another tag that's been issued a new random number which is also recorded by the back-end, the back-end knows there is a duplicate tag.
-    2. Video surveillance of the area where front-end (tag) to back-end (reader) are made
+    2. Video surveillance of the area where front-end (tag) to back-end (reader) communications are made
 
 Keep in mind though, as Bruce Schneier said: "_Detection works where prevention fails and detection is of no use without response_."  
 As part of Identify Risks, you'll need to apply the ranking techniques discussed in order to decide the Likelihood, Impact on what's important to your business and all the other factors that the threat modelling techniques walk you through.  
@@ -306,7 +306,7 @@ These attacks are the easiest to carry out on:
 * people with limited computer knowledge and skills, as they probably won't realise what value exists on the computer or network for the person that's just apparently helped them out
 
 <a name="people-identify-risks-the-new-employee"/>
-#### The new employee
+#### The New Employee
 ![Easy Common Average Severe](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/easy-common-average-severe.png)
 
 New employees won't intuitively know a lot of people in the organisation yet. They won't yet understand the hierarchical relationships and processes. They won't be aware of the security policies and culture in force. They'll be as keen as can be to make good impressions with everyone they relate with.
@@ -329,7 +329,7 @@ Grab your self a cleaners uniform and you've got access to just about everything
 
 Two effective ways at getting into a work premises.
 
-1. Mingle in with a crowd of people returning from a lunch break. You'll always get through the locked front door.
+1. Mingle in with a crowd of people returning from a lunch break. Be prepared to drop some names of people that work there but are not in the current group. Yes, that means you have to do your home work and know their faces. You'll get through the locked front door 99% of the time.
 2. Wait in the car park until you see someone close to the front door (inside or outside) and carry a large heavy **looking** box toward the door. 99% of the time, they will open the door for you. Just make sure you have thought about all possible questions that may get fired at you and have well researched answers ready to respond with.
 
 ### 3. SSM Countermeasures
@@ -356,10 +356,10 @@ Don't rely on caller Id. It's untrusted. I'm not aware of any way to successfull
 If someone you don't know does you a favour then asks for a favour. You're probably being played. Get suspicious. Start thinking hard about what they're actually asking for. 
 
 <a name="people-countermeasures-the-new-employee"/>
-#### The new employee
+#### The New Employee
 ![Average](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/PreventionAVERAGE.png)
 
-All employees must be educated in that they should never reveal their passwords. It doesn't matter who to. If a password is asked for, suspicions should be instantly raised to finding out the identity of the requester, as they're obviously malicious or extremely in-informed. This is often a good candidate to practise reverse social engineering on the requester, finding out as much about the person and what they're after as possible without raising suspicions that their disguise has been identified.
+All employees must be educated in that they should never reveal their passwords. It doesn't matter who to. If a password is asked for, suspicions should be instantly raised to finding out the identity of the requester, as they're obviously malicious or extremely ill-informed. This is often a good candidate to practise reverse social engineering on the requester, finding out as much about the person and what they're after as possible without raising suspicions that their disguise has been identified.
 
 <a name="people-countermeasures-we-have-a-problem"/>
 #### We Have a Problem
