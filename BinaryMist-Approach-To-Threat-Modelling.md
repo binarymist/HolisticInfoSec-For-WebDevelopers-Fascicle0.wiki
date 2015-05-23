@@ -681,7 +681,10 @@ DNS spoofing refers to an end goal rather than a specific type of attack. There 
 * Compromise the name server itself potentially through it's own vulnerabilities ([Kaminsky bug](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2008-1447) for example)
 * Poison the cache of the name server
 * Poison the cache of an upstream name server and wait for the downstream propagation
-* MitM attack
+* MitM attack. A good example of this is:
+ * cloning a website you hope your victim will visit
+ * offering a free wifi hot-spot attached to your gateway with DNS server provided.
+ Your DNS server provides your cloned website IP address. More than likely you will still have to deal with X.509 certificates though. If the potential victim already has the websites certificate they are wanting to visit in their browser, then you'll have to hope your victim will click through the warning or work out a TLS downgrade which is going to be harder.
 
 [dnschef](http://www.question-defense.com/2012/12/14/dnschef-backtrack-privilege-escalation-spoofing-attacks-network-spoofing-dnschef) is a flexible spoofing tool. Would be interesting to test on the likes of Arpon and Unbound.
 
