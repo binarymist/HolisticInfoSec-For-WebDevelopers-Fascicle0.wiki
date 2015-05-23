@@ -21,7 +21,7 @@ What happened with Heartbleed is that the server's private keys were able to be 
 
 Users would be non the wiser.
 
-#### Certification Revocation List (CRL)
+#### Initiative 1: Certification Revocation List (CRL)
 
 When you find that your private key has been compromised or you can no longer trust that it's still secret.  
 You tell the CA that created your certificate and bound your public key and identifying information to it.  
@@ -58,7 +58,7 @@ This wasn't such a big deal in the early days of the internet when there were so
 
 Conscientious CA's segment their CRLs, so that when you make a request to the CRL distribution point you get back a small list of serial numbers for revoked certificates.
 
-#### Online Certificate Status Protocol (OCSP)
+#### Initiative 2: Online Certificate Status Protocol (OCSP)
 
 The next stage of the evolution was [Online Certificate Status Protocol (OCSP)](http://en.wikipedia.org/wiki/Online_Certificate_Status_Protocol) which came about in [1998](http://tools.ietf.org/html/rfc6960#page-31). You can see the specification [here](http://tools.ietf.org/html/rfc6960).
 So with OCSP, another extension was added to certificates. Authority Information Access (AIA), whos value contains amongst other things `OCSP Responder: URI: http://<ocsp.specific-certificate-authorities-domain.com>`
@@ -83,7 +83,7 @@ The `thisUpdate` and the `nextUpdate` define the recommended validity interval. 
 
 So all CAs now support both CRLs and OCSP. One problem that we've seen is that some responses for both CRLs and OCSP have been very slow or non-existent. In which case the browsers have just continued to trust the validity of the certificate. So if the revocation response can be blocked by an attacker, then the browser just continues to trust a certificate that was valid last time it managed to get a response of `good`.
 
-#### Welcome to [OCSP Stapling](http://en.wikipedia.org/wiki/OCSP_stapling)
+#### Initiative 3: Welcome to [OCSP Stapling](http://en.wikipedia.org/wiki/OCSP_stapling)
 
 In the case of OCSP stapling, the web server is responsible for making the OCSP requests to the CA at regular intervals (not per client request)(generally several times per day) rather than the browser. The web server then "staples" the signed time-stamped OCSP response (which generally expires daily) to the certificate supplied as part of the response from the web server to the browser.
 
@@ -112,7 +112,7 @@ The following websites will tell you if a website supports OCSP, CRL, OCSP stapl
 
 The client doesn't know whether the web server supports OCSP stapling or not. When the client asks if it does, the legitimate web server may support stapling, but the fraudulent web site that the client may be dealing with just says "no I don't support stapling". So the browser falls back to using OCSP or CRL.
 
-#### Fix to the OCSP Stapling Problem
+#### Initiative 4: Fix to the OCSP Stapling Problem
 
 [OCSP Must-Staple](https://wiki.mozilla.org/CA:ImprovingRevocation) now provides us with hard-fail. The idea with this is that when you submit a certificate request to the CA, there will be an option for "must staple". Not sure of what it's actually going to be called yet. So if you request your new certificate to have the "must staple" option listed on it, it can't be removed by an attacker because again that would break the signature that the browser knows about.
 
