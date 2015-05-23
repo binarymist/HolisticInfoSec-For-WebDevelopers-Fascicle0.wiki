@@ -123,7 +123,7 @@ There are two ways that the "must staple" are being looked at for solution. Chec
 1. [In the certificate](http://tools.ietf.org/html/draft-hallambaker-tlssecuritypolicy-03) as discussed above
 2. An [interim solution](https://wiki.mozilla.org/CA:ImprovingRevocation#OCSP_Must-Staple) that TBH, doesn't look like much of a solution to me. It's to add a `Must-Staple` header to the response, which of course can easily be stripped out by a MitM on the very first response. This solution is very similar to HSTS that I discussed [here](BinaryMist-Approach-To-Threat-Modelling#user-content-network-countermeasures-tls-downgrade-hsts). Of course if you want similar behaviour to the [HSTS Preload](BinaryMist-Approach-To-Threat-Modelling#user-content-network-countermeasures-tls-downgrade-hsts-preload), then the "must staple" must be part of the certificate.
 
-As far as I know Firefox and Chrome are both working toward implementing Must-Staple in certificates, but 
+As far as I know Firefox and Chrome are both working toward implementing Must-Staple in certificates, but I haven't seen or heard anything yet for Internet Explorer.
 
 #### Other Resources:
 
