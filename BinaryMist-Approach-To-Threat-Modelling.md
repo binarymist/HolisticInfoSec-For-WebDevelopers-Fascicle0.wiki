@@ -615,7 +615,7 @@ I recently performed an [in-depth evaluation](http://blog.binarymist.net/2015/06
 ### 4. SSM Risks that Solution Causes
 > Are there any? If so what are they?
 
-* Just beware that if your intending to break the infrastructure or even what's running on your VPS(s) if they're hosted on someone else's infrastructure, that you make sure you have all the tests you intend to carry out documented including what could possibly go wrong, accepted and signed by your provider. Good luck with this. That's why I usually recommend self hosting.
+* Just beware that if you're intending to break the infrastructure or even what's running on your VPS(s) if they're hosted on someone else's infrastructure, that you make sure you have all the tests you intend to carry out documented including what could possibly go wrong, accepted and signed by your provider. Good luck with this. That's why I usually recommend self hosting.
 * Keep in mind: that if you don't break your system(s), someone else will.
 * Possible time constraints: It takes time to find skilled workers, gain expertise, set-up and configure.
 * Many of the points I've raised around VPS hardening require maintenance.
@@ -647,6 +647,8 @@ The following are some of the different types of network spoofing
 <a name="network-identify-risks-spoofing-ip"/>
 ##### [IP](http://en.wikipedia.org/wiki/IP_address_spoofing)
 ![Easy Common Average Severe](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/easy-common-average-severe.png)
+
+Setting the IP address in your header to the victims IP address.
 
 This is where a sending node will spoof its public IP address (not actually change its IP address) (by forging the header) to look like someone else's. When the message is received and a reply crafted, the entity creating the reply will look up its ARP table and send the reply to the impersonated entity because the MAC address is still associated with the IP address of the message it received. This sort of play is commonly used in Denial of Service (DoS) attacks, because the attacker does not need or want the response.
 
