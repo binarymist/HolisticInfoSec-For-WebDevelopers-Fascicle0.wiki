@@ -1064,8 +1064,16 @@ There are a couple of aspects I'd like to focus on here. You can simply continue
 1. Continuing No. 1 from above: [OWASP ZAP](https://www.owasp.org/index.php/OWASP_Zed_Attack_Proxy_Project) (which also comes [pre-installed on Kali Linux](http://blog.binarymist.net/2014/03/29/up-and-running-with-kali-linux-and-friends/#zap) ) is a particularly useful tool for SBDD and regression testing. Because it not only provides a manual tool similar to the likes of Burp Suite + with many other features. ZAP also has the ability to run as a HTTP proxy:
  1. You can run ZAP manually then through the menu Tools -> Options... -> API turn the HTTP API on
  2. Run ZAP from the command line using the -daemon flag
-
- This allows us to within our Behavioural, Acceptance tests, send requests programmatically directly to the ZAP HTTP API to do what ever we could do manually with the tool against the System Under Test (SUT). You can of course use Selenium 2 (WebDriver) also to drive browser tests and in parallel. I discussed this in ["Automating Specificatioin by Example"](http://blog.binarymist.net/2014/02/22/automating-specification-by-example-for-net/#scope).
+ ```bash
+ owasp-zap -daemon
+ ```
+ You can then access the API like this:  
+ ```bash
+ curl http://localhost:8080 # Providing ZAP is listening on port 8080
+ ```
+  
+ This allows us to within our Behavioural, Acceptance tests, send requests programmatically directly to the ZAP HTTP API to do what ever we could do manually with the tool against the System Under Test (SUT).
+ You can of course use Selenium 2 (WebDriver) also to drive browser tests and in parallel. I discussed this in ["Automating Specificatioin by Example"](http://blog.binarymist.net/2014/02/22/automating-specification-by-example-for-net/#scope).
 
  The ZAP API can be accessed directly or by any of the following client implementations:
 
@@ -1177,7 +1185,7 @@ Go through same process as we did at the [top level](#2-ssm-identify-risks), but
  * [Part 1](http://blog.beefproject.com/2015/01/hooked-browser-meshed-networks-with.html)
  * [Part 2](http://blog.beefproject.com/2015/01/hooked-browser-meshed-networks-with_26.html)
 
-This slide was from a talk I did at OWASP NZ Day 2013. The top 10 vulnerabilities don’t change a lot
+This slide was from a talk I did at OWASP NZ Day 2013. The top 10 vulnerabilities don't change a lot
 
 <br>
 
