@@ -29,7 +29,7 @@ The CA then adds the serial number of the key your requesting to be revoked to a
 Now bound into each certificate, including the one you just requested revocation of, is a URL to a revocation list that will contain your certificates serial number if it's ever revoked.  
 This URL is known as the [Certification Revocation List (CRL)](http://en.wikipedia.org/wiki/Revocation_list) distribution point. You can see the specification [here](http://tools.ietf.org/html/rfc5280).
 
-So, the browser trusts the certificate by default.  
+So, the browser **trusts** the **certificate by default**.  
 If the browser decides to check the CRL and finds your revoked certificates serial number then it may issue a warning to you.  
 The certificate can't be tampered with because if it is, then the signature that the browser knows about wouldn't match that of the certificate being presented by the web server.
 

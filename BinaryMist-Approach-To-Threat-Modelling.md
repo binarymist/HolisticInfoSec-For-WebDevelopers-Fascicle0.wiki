@@ -967,7 +967,7 @@ As HIDS, NIDS also operate with signatures.
 
 Quotes from the excellent [Survey of Current Network Intrusion Detection Techniques](http://www1.cse.wustl.edu/~jain/cse571-07/ftp/ids/index.html)
 
-Some NIDS go further to not only detect but prevent. They are know as Network Intrusion Prevention Systems NIPS.
+Some NIDS go further to not only detect but prevent. They are known as Network Intrusion Prevention Systems NIPS.
 
 It's a good idea to have both Host and Network IDS/IPS in place at a minimum. I personally like to have more than one tool doing the same job but with different areas of strength covering the weaker areas of its sibling. An example of this is with HIDS. Having one HIDS on the system it's protecting and another somewhere else on the network or even on another network completely looking into the host and performing its checks. This makes discoverability difficult for an attacker.
 
@@ -989,7 +989,7 @@ _Todo_ document others.
 Trusting the (all supported) browser(s) to do the right thing.  
 Don't. Remember defence in depth. Expect each layer to fail, but do your best to make sure it doesn't. Check the likes of the OWASP <a href="https://www.owasp.org/index.php/Top_10_2013-A3-Cross-Site_Scripting_(XSS)">How Do I Prevent Cross-Site Scripting (XSS)</a> for taking the responsibility yourself rather than deferring to trust the clients browser.
 
-Take care in making sure all requests are to HTTPS URLs. You could also automate this as part of your linting procedure on a pre-commit hook or source control.
+Take care in making sure all requests are to HTTPS URLs. You could also automate this as part of your linting procedure or on a pre-commit hook on source control.
 
 Make sure your web server only ever responds over HTTPS, including the very first response.
 
