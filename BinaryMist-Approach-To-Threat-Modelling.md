@@ -938,7 +938,7 @@ Welcome to [HSTS Preload](#user-content-network-countermeasures-tls-downgrade-hs
 * Easy Reading: [OWASP](https://www.owasp.org/index.php/HTTP_Strict_Transport_Security)
 * [IETF specification](https://tools.ietf.org/html/draft-ietf-websec-strict-transport-sec-14). Most browsers currently have support. IE < 12 doesn't. 12 is [expected to](http://blogs.msdn.com/b/ie/archive/2015/02/16/http-strict-transport-security-comes-to-internet-explorer.aspx).
 
-[Online Certificate Status Protocol (OCSP)](CertificateRevocation#online-certificate-status-protocol-ocsp) is very similar to HSTS, but at the X.509 certificate level.
+[Online Certificate Status Protocol (OCSP)](CertificateRevocation#initiative-2-online-certificate-status-protocol-ocsp) is very similar to HSTS, but at the X.509 certificate level.
 
 <a name="network-countermeasures-tls-downgrade-hsts-preload"/>
 ##### HTTP Strict Transport Security (HSTS) Preload
@@ -948,7 +948,7 @@ This includes a list that browsers have with any domains that have been submitte
 
 In order to have your domain added to the browsers preload list, submit it [here](https://hstspreload.appspot.com/).
 
-[OCSP Must-Staple](CertificateRevocation#fix-to-the-ocsp-stapling-problem) is very similar to HSTS Preload, but at the X.509 certificate level.
+[OCSP Must-Staple](CertificateRevocation#initiative-4-fix-to-the-ocsp-stapling-problem) is very similar to HSTS Preload, but at the X.509 certificate level.
 
 <a name="network-countermeasures-firewall-router"/>
 #### Firewall/Router
