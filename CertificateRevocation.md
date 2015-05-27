@@ -99,7 +99,7 @@ You can read the specification for OCSP stapling (officially known as the TLS "C
 
 OCSP stapling has been available since at least 2003. Windows Server 2003 onwards all have it enabled by default. Most of the other web servers have it disabled by default.
 
-For the sake of compatibility the browser must initiate the request for stapling. This happens after the transports TCP connection is established. Next the presentations TLS  
+For the sake of compatibility the browser must initiate the request for stapling. This happens after the transports TCP connection is established. Next the presentations TLS.  
 
 Most web servers currently on the internet don't support OCSP stapling, because it's off by default on most non windows servers.
 

@@ -969,7 +969,7 @@ Quotes from the excellent [Survey of Current Network Intrusion Detection Techniq
 
 Some NIDS go further to not only detect but prevent. They are known as Network Intrusion Prevention Systems NIPS.
 
-It's a good idea to have both Host and Network IDS/IPS in place at a minimum. I personally like to have more than one tool doing the same job but with different areas of strength covering the weaker areas of its sibling. An example of this is with HIDS. Having one HIDS on the system it's protecting and another somewhere else on the network or even on another network completely looking into the host and performing its checks. This makes discoverability difficult for an attacker.
+It's a good idea to have both Host and Network IDS/IPS in place at a minimum. I personally like to have more than one tool doing the same job but with different areas of strength covering the weaker areas of its sibling. An example of this is with HIDS. Having one HIDS on the system it's protecting and another somewhere else on the network, or even on another network completely, looking into the host and performing its checks. This makes discoverability difficult for an attacker.
 
 #### Vulnerability Scanners
 
