@@ -244,7 +244,25 @@ _Todo_
 <a name="mobile"/>
 ![10,000' view of Mobile Security](BinaryMist-Approach-To-Threat-Modelling-Assets/10000Mobile.gif)
 
-_Todo_
+
+Verint (a USA company) sells a cell phone tracking system called [SkyLock](http://apps.washingtonpost.com/g/page/business/skylock-product-description-2013/1276/) with a subtitle of "Locate. Track. Manipulate" to both corporations and governments worldwide. SkyLock not only finds people but also tracks them over time periods.
+
+*The UK company Cobham sells a system that allows someone to send a "blind" call to a phone*. A blind call doesn't ring and is not detectable by casual visual inspection of the phone. "The blind call forces the phone to transmit on a certain frequency, allowing the sender to track that phone to within one meter"
+
+Then there's [Infiltrator](http://infiltrator.mobi/defentek_infiltrator_real-time_global_tracking_technologies.html) from Defentek, a real-time global tracking system that *enables the end-user to monitor the targeted individual(s) activities and collect geo-location data to profile the subject(s) pattern of life and habits. This allows one too to derive to a plan of action or a motion for a warrant for further surveillance, investigation, apprehension, or decommissioning.* Infiltrator claims to be able to *locate and track any phone number in the world.* with abilities such as being able to infiltrate and be undetected by the network, carrier or the target.
+
+Many of the applications installed on our phones are collecting your personal information such as location, sex and your phones unique identification number (UID). Applications such as Angry Birds and even the flash-light app. Even apps that deliver bible quotes.
+
+Tobias Engel discussed in his [presentation](http://events.ccc.de/congress/2008/Fahrplan/events/2997.en.html) at the 25th Chaos Communication Congress how to locate mobile phones using SS7. His slide deck is [here](http://berlin.ccc.de/~tobias/25c3-locating-mobile-phones.pdf). Recording of the presentation [here](https://www.youtube.com/watch?v=lQ0I5tl0YLY). There are various open implementations that use the same technique such as Nicholas Skinner's [PHP application](http://www.ns-tech.co.uk/products/track-any-mobile/).
+
+There are many offerings available to allow people to spy on other individuals activities and location in regards to mobile phones. Even though the CEO and maker of StealthGenie which was a mobile app used for spying, was [indicted and arrested](http://www.washingtonpost.com/business/technology/make-of-app-used-for-spying-indicted-in-virginia/2014/09/29/816b45b8-4805-11e4-a046-120a8a855cca_story.html) for selling it in the USA, there are many other options for doing the same like [HelloSpy](http://hellospy.com/homepage.aspx?lang=en-US), [Highster](http://www.highstermobi.com/), [MySpy](http://www.mspy.com/), [FlexiSPY](http://www.flexispy.com/)
+
+The USA National Security Agency (NSA) and its UK counterpart, Government Communications Headquarters (GCHQ), use location data to track people.
+
+
+
+
+
 Some resources to start with:  
 https://bluebox.com/business/bluebox-and-nist-addressing-mobile-threats/  
 https://media.blackhat.com/bh-us-12/Briefings/C_Miller/BH_US_12_Miller_NFC_attack_surface_WP.pdf
@@ -1437,3 +1455,40 @@ more than a dozen response actions are described.
 
 * [MS Security Development Lifecycle](http://www.microsoft.com/en-us/SDL/process/design.aspx) is actually pretty good.
 * Although not specifically referred to in this model, the [Building Security In Maturity Model (BSIMM)](https://www.bsimm.com/online/) resources are very helpful. They don't really tell you how to implement secure software, but they do provide scales to measure the maturity of your development processes on many dimensions.
+
+## References
+
+**Sells cell phone tracking systems** to both corporations and governments worldwide.
+Bruce Schneier: Data and Goliath: Introduction
+
+**Locate. Track. Manipulate**
+http://www.washingtonpost.com/business/technology/for-sale-systems-that-can-secretly-track-where-cellphone-users-go-around-the-globe/2014/08/24/f0700e8a-f003-11e3-bf76-447a5df6411f_story.html
+
+**SkyLock not only finds people**
+http://apps.washingtonpost.com/g/page/business/skylock-product-description-2013/1276/
+
+**UK company Cobham sells a system** that allows someone to send a "blind" call to a phone
+Bruce Schneier: Data and Goliath: Introduction
+
+**The blind call forces the phone** to transmit on a certain frequency
+Bruce Schneier: Data and Goliath: Introduction. Also blog posted: https://www.schneier.com/blog/archives/2014/12/nsa_hacking_of_.html
+
+**Infiltrator** the global real-time tracking system http://infiltrator.mobi/defentek_infiltrator_real-time_global_tracking_technologies.html
+Also discussed in Bruce Schneier: Data and Goliath: Introduction. Bruce Schneier's blog: https://www.schneier.com/blog/archives/2014/12/nsa_hacking_of_.html and the Washington Post: http://www.washingtonpost.com/business/technology/for-sale-systems-that-can-secretly-track-where-cellphone-users-go-around-the-globe/2014/08/24/f0700e8a-f003-11e3-bf76-447a5df6411f_story.html
+The website also claims: "*It is a strategic solution that infiltrates and is undetected and unknown by the network, carrier, or the target.*"
+
+**Many of the applications installed on our phones** are collecting your personal information: http://www.nytimes.com/2012/10/29/technology/mobile-apps-have-a-ravenous-ability-to-collect-personal-data.html
+
+**locate mobile phones using SS7** Initial findings from Bruce Schneier: Data and Goliath: Introduction. Other resources found:
+Tobias Engel's presentation at the 25th Chaos Communication Congress: http://events.ccc.de/congress/2008/Fahrplan/events/2997.en.html
+Tobias Engel's slide-deck: http://berlin.ccc.de/~tobias/25c3-locating-mobile-phones.pdf
+Wikipedia entry for Signalling System No. 7: http://en.wikipedia.org/wiki/Signalling_System_No._7
+Tobias Engel's video of his presentation: https://www.youtube.com/watch?v=lQ0I5tl0YLY
+Nicholas Skiller's implementation of Tobias Engel's research: http://www.ns-tech.co.uk/products/track-any-mobile/
+
+**many offerings available to allow people to spy** on other individuals activities and location in regards to mobile phones. 
+News story discussed in Bruce Schneie: Data and Goliath: Introduction. Along with http://hellospy.com/homepage.aspx?lang=en-US Also reported on by Craig Timberg and Matt Zapotosky: http://www.washingtonpost.com/business/technology/make-of-app-used-for-spying-indicted-in-virginia/2014/09/29/816b45b8-4805-11e4-a046-120a8a855cca_story.html
+
+**use location data to track people**
+Bruce Schneier: Data and Goliath: Introduction: USA National Security Agency (NSA) and its UK counterpart, Government Communications Headquarters (GCHQ), use location data to track people. http://www.washingtonpost.com/world/national-security/nsa-tracking-cellphone-locations-worldwide-snowden-documents-show/2013/12/04/5492873a-5cf2-11e3-bc56-c6ca94801fac_story.html http://www.washingtonpost.com/blogs/the-switch/wp/2013/12/10/new-documents-show-how-the-nsa-infers-relationships-based-on-mobile-location-data
+
