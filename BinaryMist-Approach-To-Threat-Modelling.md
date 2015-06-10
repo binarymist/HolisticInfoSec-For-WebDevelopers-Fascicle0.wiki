@@ -300,6 +300,9 @@ Or you can DIY with the likes of [Asterisk](http://www.asterisk.org/get-started)
 #### Favour for a Favour
 ![Easy Common Average Severe](BinaryMist-Approach-To-Threat-Modelling-Assets/ThreatTags/easy-common-average-severe.png)
 
+How this works:
+An Attacker (Pretexter) calls someone at the target organisation (often an employee). Then explains to them that something has just happened that will stop them from doing their work. Ideally something that the victim can not immediately verify. Attacker suggests that they may be able to fix the problem for the employee, but it'll be a big favour. Victim agrees and is very appreciative. Once the attacker has pretended to fix the employees issue, they get the victim to confirm that it is now working (of course it always was working). Victim confirms it's now working and is very appreciative. Now the victim essentially ows the attacker a favour. The attacker can use this favour that's essentially owed to them immediately or often more effectively the next day (next day seems more genuine).
+
 These attacks are the easiest to carry out on:
 
 * new people
