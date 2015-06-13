@@ -1459,13 +1459,14 @@ more than a dozen response actions are described.
 * Although not specifically referred to in this model, the [Building Security In Maturity Model (BSIMM)](https://www.bsimm.com/online/) resources are very helpful. They don't really tell you how to implement secure software, but they do provide scales to measure the maturity of your development processes on many dimensions.
 
 ## Attributions
-
+<a name="attributions-the-30000-foot-view"/>
 ### [The 30,000' View](#starting-with-the-30000-view)
 
 **Vulnerability advisories**  
 [kitploit.com](http://www.kitploit.com/) did a small [explanation](http://www.kitploit.com/2015/06/the-exploit-database-git-repository.html) of using the [Exploit Database](https://www.exploit-db.com/) from [Offensive Security](https://www.offensive-security.com/)
- 
-### [Mobile](#user-content-mobile)
+
+<a name="attributions-mobile"/>
+### [Mobile](#mobile)
 
 **Sells cell phone tracking systems** to both corporations and governments worldwide.
 Bruce Schneier: Data and Goliath: Introduction
