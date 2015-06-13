@@ -1466,7 +1466,7 @@ more than a dozen response actions are described.
 [kitploit.com](http://www.kitploit.com/) did a small [explanation](http://www.kitploit.com/2015/06/the-exploit-database-git-repository.html) of using the [Exploit Database](https://www.exploit-db.com/) from [Offensive Security](https://www.offensive-security.com/)
 
 <a name="attributions-mobile"/>
-### [Mobile](#user-content-mobile)
+### [Mobile](#mobile)
 
 **Sells cell phone tracking systems** to both corporations and governments worldwide.
 Bruce Schneier: Data and Goliath: Introduction
