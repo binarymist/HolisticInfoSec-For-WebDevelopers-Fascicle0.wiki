@@ -1460,12 +1460,12 @@ more than a dozen response actions are described.
 
 ## Attributions
 
-### [The 30,000' View](ch01.md)
+### [The 30,000' View](#starting-with-the-30000-view)
 
 **Vulnerability advisories**  
 [kitploit.com](http://www.kitploit.com/) did a small [explanation](http://www.kitploit.com/2015/06/the-exploit-database-git-repository.html) of using the [Exploit Database](https://www.exploit-db.com/) from [Offensive Security](https://www.offensive-security.com/)
  
-### [Mobile](ch05.md)
+### [Mobile](#mobile)
 
 **Sells cell phone tracking systems** to both corporations and governments worldwide.
 Bruce Schneier: Data and Goliath: Introduction
