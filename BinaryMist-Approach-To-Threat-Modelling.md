@@ -1,4 +1,4 @@
-For best results: To be consumed as part of the BinaryMist ltd workshop with other content supplied.
+sells a cFor best results: To be consumed as part of the BinaryMist ltd workshop with other content supplied.
 
 Target Audience:
 * Software Architects
@@ -1465,7 +1465,7 @@ more than a dozen response actions are described.
 **Vulnerability advisories**  
 [kitploit.com](http://www.kitploit.com/) did a small [explanation](http://www.kitploit.com/2015/06/the-exploit-database-git-repository.html) of using the [Exploit Database](https://www.exploit-db.com/) from [Offensive Security](https://www.offensive-security.com/)
  
-### [Mobile](#mobile)
+### [Mobile](#user-content-mobile)
 
 **Sells cell phone tracking systems** to both corporations and governments worldwide.
 Bruce Schneier: Data and Goliath: Introduction
