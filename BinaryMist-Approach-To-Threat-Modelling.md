@@ -1,4 +1,4 @@
-sells a cFor best results: To be consumed as part of the BinaryMist ltd workshop with other content supplied.
+For best results: To be consumed as part of the BinaryMist ltd workshop with other content supplied.
 
 Target Audience:
 * Software Architects
@@ -243,7 +243,7 @@ Bruce Schneier has good [insight](http://www.networkworld.com/article/2909212/se
 
 _Todo_
 <!--- Mobile -->
-<a name="mobile"/>
+<a name="10000-foot-mobile"/>
 ![10,000' view of Mobile Security](BinaryMist-Approach-To-Threat-Modelling-Assets/10000Mobile.gif)
 
 
@@ -1466,7 +1466,7 @@ more than a dozen response actions are described.
 [kitploit.com](http://www.kitploit.com/) did a small [explanation](http://www.kitploit.com/2015/06/the-exploit-database-git-repository.html) of using the [Exploit Database](https://www.exploit-db.com/) from [Offensive Security](https://www.offensive-security.com/)
 
 <a name="attributions-mobile"/>
-### [Mobile](#mobile)
+### [Mobile](#10000-foot-mobile)
 
 **Sells cell phone tracking systems** to both corporations and governments worldwide.
 Bruce Schneier: Data and Goliath: Introduction
@@ -1504,4 +1504,3 @@ News story discussed in Bruce Schneie: Data and Goliath: Introduction. Along wit
 Bruce Schneier: Data and Goliath: Introduction: USA National Security Agency (NSA) and its UK counterpart, Government Communications Headquarters (GCHQ), use location data to track people.  
 http://www.washingtonpost.com/world/national-security/nsa-tracking-cellphone-locations-worldwide-snowden-documents-show/2013/12/04/5492873a-5cf2-11e3-bc56-c6ca94801fac_story.html  
 http://www.washingtonpost.com/blogs/the-switch/wp/2013/12/10/new-documents-show-how-the-nsa-infers-relationships-based-on-mobile-location-data
-
