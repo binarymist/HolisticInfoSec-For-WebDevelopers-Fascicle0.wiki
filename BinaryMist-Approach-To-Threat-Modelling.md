@@ -686,7 +686,7 @@ Telling your target that the MAC address it associates with a particular legitim
 
 Taking the IP spoofing attack further. The MitM sends out ARP replies across the LAN to the target, telling it that the legitimate MAC address that the target associates with the MitM box has now changed to say the routers IP address. This way when the target wants to send a message to say the router, it looks up its ARP table for the routers IP address in order to find its MAC address and now gets the MitM MAC address for the routers IP address, thus the targets ARP cache is said to be poisoned with the MitM MAC address. The target goes ahead and sends its messages to the MitM box which can do what ever it likes with the data. Choose to drop the message or to forward it on to the router in its original or altered state.  
 This attack only works on a LAN.  
-The attack is often used as a component of larger attacks, harvesting credentials, cookies, CSRF tokens, hijacking. Even using TLS (in many cases TLS can be [downgraded](network-identify-risks-tls-downgrade)). 
+The attack is often used as a component of larger attacks, harvesting credentials, cookies, CSRF tokens, hijacking. Even using TLS (in many cases TLS can be [downgraded](#network-identify-risks-tls-downgrade)). 
 
 ![Hands On Hack](BinaryMist-Approach-To-Threat-Modelling-Assets/HandsOnHack.png)
 
@@ -957,7 +957,7 @@ There is however still a problem with this. The very first request for the websi
 Welcome to [HSTS Preload](#user-content-network-countermeasures-tls-downgrade-hsts-preload)
 
 * [Another Slide Deck](https://speakerdeck.com/fmarier/integrity-protection-for-third-party-javascript) from Francois Marier. Also covering HTTP Strict Transport Security (HSTS)
-* MDN easily digestible [help](https://developer.mozilla.org/en-US/docs/Web/Security/CSP) on using HSTS
+* MDN easily digestible [help](https://developer.mozilla.org/en-US/docs/Web/Security/HTTP_strict_transport_security) on using HSTS
 * Easy Reading: [OWASP](https://www.owasp.org/index.php/HTTP_Strict_Transport_Security)
 * [IETF specification](https://tools.ietf.org/html/draft-ietf-websec-strict-transport-sec-14). Most browsers currently have support. IE < 12 doesn't. 12 is [expected to](http://blogs.msdn.com/b/ie/archive/2015/02/16/http-strict-transport-security-comes-to-internet-explorer.aspx).
 
